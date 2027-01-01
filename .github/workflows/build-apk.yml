@@ -1,0 +1,145 @@
+# Builds an arm64 APK on GitHub's hosted runner (no self-hosted runner needed),
+# so a phone without Flutter/Android SDK can still get a signed-enough install
+# artifact. Manual dispatch only: it does not publish anywhere, the APK lives
+# as a run artifact (and an optional release asset).
+#
+#   Actions → Build APK → Run workflow
+#
+# The build is release-mode and unsigned (debug-signed by Gradle), which is
+# fine for sideloading. For a store-signed build use release-apk.yml instead.
+name: Build APK
+
+on:
+  workflow_dispatch:
+    inputs:
+      flavor:
+        description: ABI flavor
+        required: false
+        default: arm64
+        type: choice
+        options: [arm64, x64]
+      debug:
+        description: Build a debug APK instead of release
+        required: false
+        default: false
+        type: boolean
+      version:
+        description: Version name (defaults to app/pubspec.yaml)
+        required: false
+        type: string
+        default: ''
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-apk-${{ github.ref }}-${{ inputs.flavor }}
+  cancel-in-progress: false
+
+env:
+  TZ: Asia/Shanghai
+  FLUTTER_VERSION: 3.47.7
+  GRADLE_VERSION: 9.3.1
+  # Aliyun mirrors are fast from a runner in Asia; the US host pays for them.
+  DSH_MAVEN_MIRRORS: 0
+
+jobs:
+  apk:
+    name: Build the ${{ inputs.flavor }} APK
+    runs-on: ubuntu-24.04
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
+        with:
+          persist-credentials: false
+
+      - name: Setup Java 17
+        uses: actions/setup-java@b843ebf9b913146b38da2eaa7aeddf76074ae1ad # v6.1.0
+        with:
+          distribution: temurin
+          java-version: '17'
+
+      - name: Setup Flutter
+        uses: subosito/flutter-action@1a449444c387b1966244ae4d4f8c696479add0b2 # v2
+        with:
+          flutter-version: ${{ env.FLUTTER_VERSION }}
+          channel: stable
+          cache: true
+
+      - name: Cache pub packages
+        uses: actions/cache@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: ~/.pub-cache
+          key: pub-cache-${{ runner.os }}-${{ runner.arch }}-${{ env.FLUTTER_VERSION }}-${{ hashFiles('app/pubspec.lock', 'packages/*/pubspec.lock') }}
+          restore-keys: |
+            pub-cache-${{ runner.os }}-${{ runner.arch }}-${{ env.FLUTTER_VERSION }}-
+
+      - name: Setup Gradle
+        uses: gradle/actions/setup-gradle@8da46b539cd8fe6ab27ca75128919a18d757604c # v6.4.1
+        with:
+          gradle-version: ${{ env.GRADLE_VERSION }}
+
+      - name: Runtime download cache
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: runtime/.cache
+          key: runtime-downloads-v1-${{ hashFiles('runtime/build-runtime.sh', 'runtime/locks/**') }}
+          restore-keys: runtime-downloads-v1-
+
+      - name: Build the arm64 runtime
+        if: inputs.flavor == 'arm64'
+        run: bash runtime/build-runtime.sh arm64-v8a
+
+      - name: Save the runtime download cache
+        if: ${{ always() && inputs.flavor == 'arm64' }}
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
+        with:
+          path: runtime/.cache
+          key: ${{ hashFiles('runtime/build-runtime.sh', 'runtime/locks/**') }}-runtime
+
+      - name: Flutter plugins and local.properties
+        working-directory: app
+        run: |
+          set -euo pipefail
+          flutter pub get --enforce-lockfile
+          printf 'sdk.dir=%s\nflutter.sdk=%s\n' "$ANDROID_HOME" "$FLUTTER_ROOT" > android/local.properties
+
+      - name: Build the APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          args=(--no-companion --no-star --flavor "${{ inputs.flavor }}")
+          if [ "${{ inputs.debug }}" = "true" ]; then args+=(--debug); else args+=(--release); fi
+          if [ -n "${{ inputs.version }}" ]; then args+=(--build-name "${{ inputs.version }}"); fi
+          bash tooling/build-apk.sh "${args[@]}"
+
+      - name: Name the artifact
+        id: artifact
+        run: |
+          set -euo pipefail
+          out=app/build/app/outputs/flutter-apk
+          ls -la "$out"
+          apk=$(ls -t "$out"/app-*.apk | head -1)
+          name="kacrai-${{ inputs.flavor }}-${{ inputs.debug == 'true' && 'debug' || 'release' }}.apk"
+          mv "$apk" "$out/$name"
+          (cd "$out" && sha256sum "$name" > "$name.sha256")
+          echo "apk=$out/$name" >> "$GITHUB_OUTPUT"
+          echo "name=$name" >> "$GITHUB_OUTPUT"
+
+      - name: Keep the APK as a run artifact
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: ${{ steps.artifact.outputs.name }}
+          path: |
+            ${{ steps.artifact.outputs.apk }}
+            ${{ steps.artifact.outputs.apk }}.sha256
+
+      - name: Publish to a release when one is asked for
+        if: ${{ inputs.version != '' && !inputs.debug }}
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          tag="v${{ inputs.version }}"
+          gh release view "$tag" >/dev/null 2>&1 || gh release create "$tag" --title "KacrAi ${{ inputs.version }}" --notes "Built from ${{ github.sha }}"
+          gh release upload "$tag" "${{ steps.artifact.outputs.apk }}" "${{ steps.artifact.outputs.apk }}.sha256" --clobber

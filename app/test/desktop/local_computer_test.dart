@@ -148,7 +148,7 @@ void main() {
       if (home.existsSync()) home.deleteSync(recursive: true);
     });
     server.listen((request) async {
-      if (request.uri.path == '/dsh-go/v1/agent-host') {
+      if (request.uri.path == '/kacrai/v1/agent-host') {
         request.response
           ..statusCode = 200
           ..headers.contentType = ContentType.json
@@ -156,7 +156,7 @@ void main() {
         await request.response.close();
         return;
       }
-      if (request.uri.path == '/dsh-go/v1/gateway' && request.method == 'GET') {
+      if (request.uri.path == '/kacrai/v1/gateway' && request.method == 'GET') {
         request.response
           ..bufferOutput = false
           ..headers.contentType = ContentType('text', 'event-stream', charset: 'utf-8')
@@ -165,7 +165,7 @@ void main() {
         sseClients.add(request.response);
         return;
       }
-      if (request.uri.path == '/dsh-go/v1/gateway' && request.method == 'POST') {
+      if (request.uri.path == '/kacrai/v1/gateway' && request.method == 'POST') {
         final body = jsonDecode(await utf8.decoder.bind(request).join()) as Map<String, Object?>;
         firewallRefreshes.add(body['action'] as String);
         request.response
@@ -179,7 +179,7 @@ void main() {
     });
 
     const reportedNode = r'C:\Program Files\nodejs\node.exe';
-    const bundledNode = r'C:\Program Files\DSH Go\data\node\node.exe';
+    const bundledNode = r'C:\Program Files\KacrAi\data\node\node.exe';
 
     Future<({WindowsFirewallResult result, List<String?> elevated})> runCase({
       required String? bundled,
@@ -241,7 +241,7 @@ void main() {
     expect(firewallRefreshes, ['firewall', 'firewall']);
   });
 
-  for (final missing in ['versions/old/bin/dsh-go-agents.js', 'run.mjs']) {
+  for (final missing in ['versions/old/bin/kacrai-agents.js', 'run.mjs']) {
     test('a cold start repairs missing $missing even at the current version', () async {
       final place = RealHost.placeIn(home);
       final root = '${place.root.path}/host';
@@ -251,7 +251,7 @@ void main() {
           'current': {'id': '2.0.0+1', 'hash': 'old'},
         }),
       );
-      for (final file in ['versions/old/bin/dsh-go-agents.js', 'run.mjs']) {
+      for (final file in ['versions/old/bin/kacrai-agents.js', 'run.mjs']) {
         if (file != missing) File('$root/$file').createSync();
       }
       final host = LocalHost(
@@ -262,7 +262,7 @@ void main() {
       addTearDown(() => discard(host));
       await host.ensure();
       final installed = AgentHostInstalled.parse(File('$root/state.json').readAsStringSync())!;
-      expect(File('$root/versions/${installed.hash}/bin/dsh-go-agents.js').existsSync(), isTrue);
+      expect(File('$root/versions/${installed.hash}/bin/kacrai-agents.js').existsSync(), isTrue);
       expect(File('$root/run.mjs').existsSync(), isTrue);
       expect(host.program, '${Process.runSync('node', ['-p', 'process.execPath']).stdout}'.trim());
       expect(place.root.listSync().where((f) => f.path.contains('incoming-')), isEmpty);
@@ -273,7 +273,7 @@ void main() {
     final host = RealHost.hostIn(home);
     addTearDown(() => discard(host));
     final first = await host.ensure();
-    expect(File('${home.path}/.dsh-go/host/state.json').existsSync(), isTrue);
+    expect(File('${home.path}/.kacrai/host/state.json').existsSync(), isTrue);
     final second = await host.ensure();
     expect((second.port, second.token), (first.port, first.token), reason: 'the one that runs is used');
     final connection = first.connection(Uri(scheme: 'http', host: '127.0.0.1', port: first.port));
@@ -285,7 +285,7 @@ void main() {
     final first = RealHost.hostIn(home, id: '2.0.0+1');
     addTearDown(() => discard(first));
     await first.ensure();
-    File state() => File('${home.path}/.dsh-go/host/state.json');
+    File state() => File('${home.path}/.kacrai/host/state.json');
     final before = state().readAsStringSync();
     await RealHost.hostIn(home, id: '2.0.0+1').ensure();
     expect(state().readAsStringSync(), before);
@@ -334,7 +334,7 @@ void main() {
 
     await controller.pair();
     final pairing = container.read(localComputerProvider).gateway!.pairing!;
-    expect(pairing.link, startsWith('dshgo://pair?'));
+    expect(pairing.link, startsWith('kacrai://pair?'));
     expect(container.read(localComputerProvider).gateway!.listening, isTrue);
     expect(container.read(localComputerProvider).gateway!.firewall, isNull, reason: 'on the loopback it is not asked');
     await controller.rename('Desk');
@@ -436,8 +436,8 @@ void main() {
     expect(stopFile.readAsStringSync(), isEmpty);
     expect(received, hasLength(1));
     expect(received.single.method, 'POST');
-    expect(received.single.path, '/dsh-go/v1/agent-host');
-    expect(received.single.cookie, 'dsh-go-agents-auth=tok-stop');
+    expect(received.single.path, '/kacrai/v1/agent-host');
+    expect(received.single.cookie, 'kacrai-agents-auth=tok-stop');
     expect(jsonDecode(received.single.body), {'action': 'stop'});
   });
 
@@ -474,7 +474,7 @@ void main() {
     var watchRequests = 0;
     var remoteWatchRequests = 0;
     server.listen((request) async {
-      if (request.uri.path == '/dsh-go/v1/remote-account') {
+      if (request.uri.path == '/kacrai/v1/remote-account') {
         remoteWatchRequests++;
         final res = remoteWatch = request.response..bufferOutput = false;
         res.write('data: {"signedIn":false,"status":"signed_out"}\n\n');
@@ -522,7 +522,7 @@ void main() {
     final openWatches = <HttpResponse>[];
     var remoteAttempts = 0;
     server.listen((request) async {
-      if (request.uri.path == '/dsh-go/v1/remote-account') {
+      if (request.uri.path == '/kacrai/v1/remote-account') {
         remoteAttempts++;
         if (remoteAttempts == 1) {
           // 1st attempt: transient 503 error -> should auto-retry.
@@ -572,12 +572,12 @@ void main() {
     expect(remoteAttempts, 3);
     expect(container.read(localComputerProvider).remoteAccount?.signedIn, isTrue);
 
-    // Separate server returning 404 for /dsh-go/v1/remote-account must NOT retry.
+    // Separate server returning 404 for /kacrai/v1/remote-account must NOT retry.
     final legacyServer = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     addTearDown(() => legacyServer.close(force: true));
     var legacyRemoteHits = 0;
     legacyServer.listen((request) async {
-      if (request.uri.path == '/dsh-go/v1/remote-account') {
+      if (request.uri.path == '/kacrai/v1/remote-account') {
         legacyRemoteHits++;
         request.response.statusCode = 404;
         await request.response.close();

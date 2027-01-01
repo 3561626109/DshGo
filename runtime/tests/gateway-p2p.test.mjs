@@ -84,7 +84,7 @@ const relayOnlyLink = link => {
   return parsed.toString();
 };
 
-// ── minimal in-process RFC 6455 + dsh-go-relay/1 test server (with iceServers) ─
+// ── minimal in-process RFC 6455 + kacrai-relay/1 test server (with iceServers) ─
 
 function wsFrame(opcode, payload) {
   const body = Buffer.isBuffer(payload) ? payload : Buffer.from(payload);
@@ -228,7 +228,7 @@ async function startTestRelay(undo, { iceServers = null } = {}) {
           const eph = generateKey();
           const shared = dh(eph.privateKey, pubBuf);
           expectedProof = createHmac('sha256', shared)
-            .update(`dsh-go-relay/1:register:${nonce}:${msg.publicKey}`)
+            .update(`kacrai-relay/1:register:${nonce}:${msg.publicKey}`)
             .digest('base64url');
           step = 'prove';
           ws.sendText({ type: 'challenge', nonce, serverPublicKey: eph.publicKey.toString('base64url') });
@@ -343,8 +343,8 @@ async function startHost(undo, { name = 'host', gateway } = {}) {
     token,
     url,
     api,
-    state: () => api('/dsh-go/v1/gateway'),
-    post: body => api('/dsh-go/v1/gateway', body),
+    state: () => api('/kacrai/v1/gateway'),
+    post: body => api('/kacrai/v1/gateway', body),
   };
 }
 
@@ -737,7 +737,7 @@ test('p2p mock-RTC: relay upgrades to p2p seamlessly, replaces relay without red
     httpStream.on('data', chunk => chunks.push(chunk));
     httpStream.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
     httpStream.on('error', reject);
-    httpStream.end(`GET /dsh-go/v1/gateway HTTP/1.1\r\nHost: 127.0.0.1\r\nAuthorization: Bearer ${p2pDial.reply.token}\r\nConnection: close\r\n\r\n`);
+    httpStream.end(`GET /kacrai/v1/gateway HTTP/1.1\r\nHost: 127.0.0.1\r\nAuthorization: Bearer ${p2pDial.reply.token}\r\nConnection: close\r\n\r\n`);
   });
   assert.match(httpResp, /^HTTP\/1\.1 200 OK/);
   const body = JSON.parse(httpResp.split('\r\n\r\n')[1]);

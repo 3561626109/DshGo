@@ -1,4 +1,4 @@
-// HTTP + WebSocket server wiring for dsh-go-relay/1 with optional BASE_PATH subpath support.
+// HTTP + WebSocket server wiring for kacrai-relay/1 with optional BASE_PATH subpath support.
 import http from 'node:http';
 import { PROTOCOL } from './crypto.js';
 import { DEFAULT_MAX_FRAME_BYTES, RelayHub } from './hub.js';

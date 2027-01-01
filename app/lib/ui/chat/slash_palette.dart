@@ -1,7 +1,7 @@
 // The slash palette: the same catalog as DSH Web's "/" menu, Chinese faces
 // for the first-party commands, prefix-first filtering.
 
-import 'package:dsh_client/dsh_client.dart' show DshGoScope;
+import 'package:dsh_client/dsh_client.dart' show KacrAiScope;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -42,7 +42,7 @@ Future<void> runNativeSlashCommand(
   String backend = 'dsh',
   NativeComposerHost? composer,
 }) async {
-  final scope = DshGoScope(sessionId: sessionId, backend: backend);
+  final scope = KacrAiScope(sessionId: sessionId, backend: backend);
   if (command.panel != null || command.effects.isNotEmpty) {
     await runNativeAction(
       context,

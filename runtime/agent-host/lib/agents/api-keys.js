@@ -1,15 +1,15 @@
-// Keys configured from DSH Go live in the DSH credential store. Claude Code
+// Keys configured from KacrAi live in the DSH credential store. Claude Code
 // and Codex use dsh-TUI relay channels; agy keeps its own key metadata and
 // receives GEMINI_API_KEY at spawn. Existing processes keep their route.
 // With no active key, the CLI keeps its own environment and sign-in.
 // A key never leaves the host: views carry its last four characters.
 //
-// Token refs are DSH Go's own (CHANNEL_DSH_GO_<BACKEND>_<ID>_TOKEN): dsh-TUI
+// Token refs are KacrAi's own (CHANNEL_DSH_GO_<BACKEND>_<ID>_TOKEN): dsh-TUI
 // keeps its channels elsewhere but shares the credential store, and removing
 // a key here must not erase a token one of its channels still uses.
 //
-// pi keeps compatible endpoints in its own models.json, key included; DSH Go's
-// live there under provider ids it owns (`dsh-go-<id>`), the rest of the file
+// pi keeps compatible endpoints in its own models.json, key included; KacrAi's
+// live there under provider ids it owns (`kacrai-<id>`), the rest of the file
 // is the user's. pi picks a model per session, so none is active.
 import { createHash, randomUUID } from 'node:crypto';
 import { mkdirSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -33,7 +33,7 @@ const VALID_ENV_KEY = /^[A-Za-z_][A-Za-z0-9_]*$/u;
 
 // The protocols models-configuration.md names for a compatible endpoint.
 export const PI_APIS = new Set(['openai-completions', 'openai-responses', 'anthropic-messages', 'google-generative-ai']);
-const PI_OWNED = 'dsh-go-';
+const PI_OWNED = 'kacrai-';
 
 const text = (value, max) => (typeof value === 'string' && value.trim() && value.length <= max ? value.trim() : undefined);
 export const storeFailed = () => new AgentError('api-key-store-failed', 'the API key could not be read or saved on this host');
@@ -95,9 +95,9 @@ function storesOf(module, backend, dir, debug, scope) {
   if (!API_KEY_BACKENDS.has(backend)) throw new AgentError('unsupported', `${backend} takes no API key here`);
   const claude = backend === 'claude';
   const agy = backend === 'acp:agy';
-  const legacyRef = id => module.channelTokenRef(`dsh-go-${backend}-${id}`);
+  const legacyRef = id => module.channelTokenRef(`kacrai-${backend}-${id}`);
   const derivedScope = scope ?? credentialScopeOf(dirname(dirname(dir)));
-  const scopedRef = id => module.channelTokenRef(`dsh-go-${derivedScope}-${backend}-${id}`);
+  const scopedRef = id => module.channelTokenRef(`kacrai-${derivedScope}-${backend}-${id}`);
   return {
     backend, dir,
     channels: agy ? agyMetadata(dir) : claude ? module.fileClaudeChannels(dir, debug) : module.fileCodexChannels(dir, debug),
@@ -400,7 +400,7 @@ function piView() {
   return { backend: 'acp:pi', active: null, keys: piRows().map(({ models, ...row }) => tailed({ ...row, model: models.join(', ') })) };
 }
 
-/** Adds or replaces the hub-owned provider `dsh-go-<id>`. */
+/** Adds or replaces the hub-owned provider `kacrai-<id>`. */
 export function putPiEndpoint({ id, name, key, url, api, models }) {
   if (typeof key !== 'string' || !key) throw new AgentError('missing-key', 'the channel API key is missing on this host');
   const file = piModelsFile();

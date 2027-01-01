@@ -8,7 +8,7 @@ export const REMOTE_PROTOCOL_CLIENT_VERSION = '0.6.12';
 /**
  * Formats a `ds-harness-remote` compatible `clientVersion` that always satisfies
  * hosted server `modernHost >= 0.2.15` detection even when agent-host's own
- * package version is `< 0.2.15` (e.g. `0.1.0` -> `0.6.12+dsh-go.0.1.0`).
+ * package version is `< 0.2.15` (e.g. `0.1.0` -> `0.6.12+kacrai.0.1.0`).
  */
 export function remoteClientVersion(hostVersion = '0.1.0') {
   const raw = String(hostVersion ?? '').trim();
@@ -20,7 +20,7 @@ export function remoteClientVersion(hostVersion = '0.1.0') {
     if (major > 0 || minor > 2 || (minor === 2 && patch >= 15)) return raw;
   }
   const clean = raw.replace(/[^0-9A-Za-z.-]/g, '').slice(0, 24);
-  return clean ? `${REMOTE_PROTOCOL_CLIENT_VERSION}+dsh-go.${clean}` : `${REMOTE_PROTOCOL_CLIENT_VERSION}+dsh-go`;
+  return clean ? `${REMOTE_PROTOCOL_CLIENT_VERSION}+kacrai.${clean}` : `${REMOTE_PROTOCOL_CLIENT_VERSION}+kacrai`;
 }
 export const MAX_CONTROL_FRAME_BYTES = 64 * 1024;
 export const MAX_RELAY_FRAME_BYTES = 1024 * 1024;

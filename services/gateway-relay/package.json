@@ -1,14 +1,14 @@
 {
-  "name": "dsh-go-gateway-relay",
+  "name": "kacrai-gateway-relay",
   "version": "1.0.0",
   "private": true,
-  "description": "Zero-knowledge blind WebSocket relay for dsh-Go (dsh-go-relay/1)",
+  "description": "Zero-knowledge blind WebSocket relay for dsh-Go (kacrai-relay/1)",
   "type": "module",
   "engines": {
     "node": ">=22"
   },
   "bin": {
-    "dsh-go-relay": "./bin/dsh-go-relay.js"
+    "kacrai-relay": "./bin/kacrai-relay.js"
   },
   "exports": {
     ".": "./src/server.js",
@@ -18,7 +18,7 @@
     "./ws": "./src/ws.js"
   },
   "scripts": {
-    "start": "node ./bin/dsh-go-relay.js",
+    "start": "node ./bin/kacrai-relay.js",
     "test": "node --test test/*.test.mjs"
   }
 }

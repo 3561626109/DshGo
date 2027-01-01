@@ -2,7 +2,7 @@
 // up, and one quiet status line — problems, the last view's size, the last tap's round trip — that opens the
 // problems with their paths. Plugins without a native part get nothing here.
 
-import 'package:dsh_client/dsh_client.dart' show DshGoPanel, PluginBundle;
+import 'package:dsh_client/dsh_client.dart' show KacrAiPanel, PluginBundle;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -84,14 +84,14 @@ class NativePluginPanels extends ConsumerWidget {
     final panels = panelsOn
         ? ref.watch(
             nativeContributionsProvider.select(
-              (c) => c.plugin(package)?.panels.where((p) => p.placement.contains(DshGoPanel.pluginPage)).toList(),
+              (c) => c.plugin(package)?.panels.where((p) => p.placement.contains(KacrAiPanel.pluginPage)).toList(),
             ),
           )
         : null;
     final canvases = canvasesOn
         ? ref.watch(
             nativeContributionsProvider.select(
-              (c) => c.plugin(package)?.canvases.where((x) => x.placement.contains(DshGoPanel.pluginPage)).toList(),
+              (c) => c.plugin(package)?.canvases.where((x) => x.placement.contains(KacrAiPanel.pluginPage)).toList(),
             ),
           )
         : null;

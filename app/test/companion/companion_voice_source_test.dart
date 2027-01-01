@@ -1182,7 +1182,7 @@ void main() {
       final host = await NotesPeer.open();
       addTearDown(host.close);
       host.respond = (request, body) => NotesPeer.json(request, {'received': body?['text']});
-      const path = '/dsh-go/v1/speech/tts';
+      const path = '/kacrai/v1/speech/tts';
       final socket = await Socket.connect(InternetAddress.loopbackIPv4, host.server.port);
       addTearDown(socket.destroy);
       socket.write('POST $path HTTP/1.1\r\nHost: localhost\r\nContent-Length: 42\r\n\r\n{');

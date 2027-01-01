@@ -1,5 +1,5 @@
 // What a computer's agent host says of the gateway and of the DSH on that computer
-// (docs/design/desktop.md): `/dsh-go/v1/gateway` and `/dsh-go/v1/dsh`.
+// (docs/design/desktop.md): `/kacrai/v1/gateway` and `/kacrai/v1/dsh`.
 
 import 'connection.dart';
 import 'errors.dart';
@@ -30,8 +30,8 @@ class DshOnComputer {
 }
 
 extension ComputerApi on DshConnection {
-  static const _gateway = '/dsh-go/v1/gateway';
-  static const _dsh = '/dsh-go/v1/dsh';
+  static const _gateway = '/kacrai/v1/gateway';
+  static const _dsh = '/kacrai/v1/dsh';
 
   Future<GatewayState> gatewayState() async =>
       GatewayState.fromJson(_answer(await get(_gateway, timeout: const Duration(seconds: 20))));
@@ -51,7 +51,7 @@ extension ComputerApi on DshConnection {
     return json.containsKey('id') ? GatewayState.fromJson(json) : gatewayState();
   }
 
-  /// Updates the host's gateway relay settings (`POST /dsh-go/v1/gateway` with `action: 'relay'`).
+  /// Updates the host's gateway relay settings (`POST /kacrai/v1/gateway` with `action: 'relay'`).
   ///
   /// Omit [token] to keep the existing relay token; pass [clearToken] `true` to clear it.
   /// Pass [clearUrl] `true` to clear the configured relay URL.

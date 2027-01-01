@@ -2,7 +2,7 @@
   "v": 1,
   "revision": "2026-12-21.0.4.0",
   "asOf": "2026-12-21",
-  "contract": "dsh-go/media/catalog",
+  "contract": "kacrai/media/catalog",
   "capabilities": {
     "tools": [
       "generate_image",

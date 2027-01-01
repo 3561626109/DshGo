@@ -57,7 +57,7 @@ final class PresetCodec {
         (outer['preset']! as Map<String, Object?>).remove('data');
         if (!_sameJson(saved, outer)) {
           validation.add(
-            r'$.preset.data.extensions.dshgo.presetEnvelope',
+            r'$.preset.data.extensions.kacrai.presetEnvelope',
             'conflicting-envelope-carrier',
             '内嵌载体与当前分享外壳不同，无法无损确定外壳来源。',
           );
@@ -75,7 +75,7 @@ final class PresetCodec {
   }
 
   /// A retained envelope is descriptive data: its old prefill switch never
-  /// overrides the edited document's current extensions.dshgo configuration.
+  /// overrides the edited document's current extensions.kacrai configuration.
   DecodedPreset validate(Map<String, Object?> raw, {Map<String, Object?>? envelope}) {
     final value = _jsonCopy(raw);
     final wrapper = envelope == null ? null : _jsonCopy(envelope);
@@ -106,9 +106,9 @@ final class PresetCodec {
       if (extensions != null && extensions is! Map<String, Object?>) {
         validation.add(r'$.extensions', 'object-required', '保存分享外壳需要对象类型的 extensions。');
       }
-      final dshgo = extensions is Map<String, Object?> ? extensions['dshgo'] : null;
-      if (dshgo != null && dshgo is! Map<String, Object?>) {
-        validation.add(r'$.extensions.dshgo', 'object-required', '保存分享外壳需要对象类型的 dshgo。');
+      final kacrai = extensions is Map<String, Object?> ? extensions['kacrai'] : null;
+      if (kacrai != null && kacrai is! Map<String, Object?>) {
+        validation.add(r'$.extensions.kacrai', 'object-required', '保存分享外壳需要对象类型的 kacrai。');
       }
       validation.throwIfInvalid();
       (retained['preset']! as Map<String, Object?>).remove('data');
@@ -149,20 +149,20 @@ final class _Validation {
     if (extension != null && extension is! Map<String, Object?>) {
       add('$path.extensions', 'object-required', 'extensions 必须是对象或 null。');
     }
-    final dshgo = extension is Map<String, Object?> ? extension['dshgo'] : null;
-    if (dshgo != null && dshgo is! Map<String, Object?>) {
-      add('$path.extensions.dshgo', 'object-required', 'dshgo 扩展必须是对象或 null。');
+    final kacrai = extension is Map<String, Object?> ? extension['kacrai'] : null;
+    if (kacrai != null && kacrai is! Map<String, Object?>) {
+      add('$path.extensions.kacrai', 'object-required', 'kacrai 扩展必须是对象或 null。');
     }
-    if (dshgo is Map<String, Object?> && dshgo.containsKey('prefill')) {
-      final prefill = dshgo['prefill'];
+    if (kacrai is Map<String, Object?> && kacrai.containsKey('prefill')) {
+      final prefill = kacrai['prefill'];
       if (prefill is! Map<String, Object?>) {
-        add('$path.extensions.dshgo.prefill', 'object-required', '增强预填充设置必须是对象。');
+        add('$path.extensions.kacrai.prefill', 'object-required', '增强预填充设置必须是对象。');
       } else {
         if (prefill.containsKey('enabled') && prefill['enabled'] is! bool) {
-          add('$path.extensions.dshgo.prefill.enabled', 'boolean-required', 'enabled 必须是布尔值。');
+          add('$path.extensions.kacrai.prefill.enabled', 'boolean-required', 'enabled 必须是布尔值。');
         }
         if (prefill.containsKey('target') && !const ['content', 'reasoning'].contains(prefill['target'])) {
-          add('$path.extensions.dshgo.prefill.target', 'invalid-prefill-target', 'target 必须为 content 或 reasoning。');
+          add('$path.extensions.kacrai.prefill.target', 'invalid-prefill-target', 'target 必须为 content 或 reasoning。');
         }
       }
     }
@@ -384,26 +384,26 @@ final class _Validation {
     if (issues.any((issue) => issue.severity == TavernPresetIssueSeverity.error)) {
       return;
     }
-    final dshgo = _namespace(raw);
-    final previous = dshgo['prefill'];
+    final kacrai = _namespace(raw);
+    final previous = kacrai['prefill'];
     final current = previous is Map<String, Object?> ? previous : <String, Object?>{};
     final enabled = attached['enabled'];
     final target = raw['dsh_prefill_target'] ?? 'content';
     if ((current.containsKey('enabled') && current['enabled'] != enabled) ||
         (current.containsKey('target') && current['target'] != target)) {
-      normalized(r'$.preset.data.extensions.dshgo.prefill', '附带的接口开关与目标已替换旧增强配置；未知增强字段保留。');
+      normalized(r'$.preset.data.extensions.kacrai.prefill', '附带的接口开关与目标已替换旧增强配置；未知增强字段保留。');
     }
-    dshgo['prefill'] = {...current, 'enabled': enabled, 'target': target};
+    kacrai['prefill'] = {...current, 'enabled': enabled, 'target': target};
   }
 
   Map<String, Object?>? savedEnvelope(Map<String, Object?> raw, {bool reportFeatures = true, String rawPath = r'$'}) {
     final extension = raw['extensions'];
-    final dshgo = extension is Map<String, Object?> ? extension['dshgo'] : null;
-    if (dshgo is! Map<String, Object?> || !dshgo.containsKey('presetEnvelope')) {
+    final kacrai = extension is Map<String, Object?> ? extension['kacrai'] : null;
+    if (kacrai is! Map<String, Object?> || !kacrai.containsKey('presetEnvelope')) {
       return null;
     }
-    final saved = dshgo['presetEnvelope'];
-    final path = '$rawPath.extensions.dshgo.presetEnvelope';
+    final saved = kacrai['presetEnvelope'];
+    final path = '$rawPath.extensions.kacrai.presetEnvelope';
     if (saved is! Map<String, Object?>) {
       add(path, 'object-required', '保存的分享外壳必须是对象。');
       return null;
@@ -453,8 +453,8 @@ bool _sameJson(Object? left, Object? right) {
 
 Map<String, Object?> _namespace(Map<String, Object?> raw) {
   final extensions = raw['extensions'] ??= <String, Object?>{};
-  final dshgo = (extensions as Map<String, Object?>)['dshgo'] ??= <String, Object?>{};
-  return dshgo as Map<String, Object?>;
+  final kacrai = (extensions as Map<String, Object?>)['kacrai'] ??= <String, Object?>{};
+  return kacrai as Map<String, Object?>;
 }
 
 void _syncEnvelope(Map<String, Object?>? envelope, Map<String, Object?> raw) {

@@ -80,7 +80,7 @@ class _QuestionCardState extends State<QuestionCard> {
 
   bool _isScheduleAuthorization(int i) =>
       widget.request.raw['purpose'] == 'schedule-authorization' &&
-      widget.request.questions[i].id.startsWith('dsh-go-schedule-authorization-');
+      widget.request.questions[i].id.startsWith('kacrai-schedule-authorization-');
 
   bool _isApprovalIntent(int i) => widget.request.questions[i].intent?['kind'] == 'approval';
 

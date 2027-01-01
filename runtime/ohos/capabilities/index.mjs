@@ -2,7 +2,7 @@ import { STATUS_CODES } from 'node:http';
 import { randomUUID } from 'node:crypto';
 import { runtimeCapabilities } from './snapshot.mjs';
 
-export const name = 'dsh-go-ohos-runtime-capabilities';
+export const name = 'kacrai-ohos-runtime-capabilities';
 const simulationSymbol = Symbol.for('dsh.go.ohos.sim');
 let bootId;
 
@@ -12,7 +12,7 @@ export function apply(ctx) {
   ctx.inject(['webServer'], webCtx => {
     webCtx.effect(() => webCtx.webServer.register({
       kind: 'exact',
-      path: '/dsh-go/v1/runtime-capabilities',
+      path: '/kacrai/v1/runtime-capabilities',
       auth: 'required',
       handler(req, res) {
         // WebServer admits the authenticated Peer before this read-only handler.

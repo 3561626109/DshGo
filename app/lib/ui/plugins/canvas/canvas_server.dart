@@ -450,7 +450,7 @@ int _findTagEnd(String html, int start) {
 /// - Neutralizes browser persistent storage (`localStorage`, `sessionStorage`,
 ///   `indexedDB`, `caches`, `document.cookie`) to prevent cross-plugin leaks.
 /// - Installs an eval-free off-screen quiet shim pausing timers/rAF/media.
-/// - Exposes `window.dshCanvas` over `DshGoCanvas` with private closure nonce + monotonic seq.
+/// - Exposes `window.dshCanvas` over `KacrAiCanvas` with private closure nonce + monotonic seq.
 String buildCanvasBootScript({required String rpcNonce, bool hidden = false}) {
   final nonceJson = jsonEncode(rpcNonce);
   final channelJson = jsonEncode(canvasJsChannel);

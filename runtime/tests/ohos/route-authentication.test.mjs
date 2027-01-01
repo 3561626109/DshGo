@@ -68,9 +68,9 @@ test('platform routes delegate admission to the real authenticated WebServer', {
   registerLinuxControlRoutes(ctx, { status: () => result('linux'), command: async () => result('command') });
   await mount(capabilities);
   const origin = ctx.webServer.getOrigin();
-  const paths = ['/dsh-go/v1/runtime-capabilities', '/dsh-go/v1/lifecycle',
-    '/dsh-go/v1/lifecycle/result', '/dsh-go/v1/linux',
-    ...['next', 'claim', 'result', 'cancel'].map(action => '/dsh-go/v1/phone/' + action)];
+  const paths = ['/kacrai/v1/runtime-capabilities', '/kacrai/v1/lifecycle',
+    '/kacrai/v1/lifecycle/result', '/kacrai/v1/linux',
+    ...['next', 'claim', 'result', 'cancel'].map(action => '/kacrai/v1/phone/' + action)];
   await t.test('all eight registrations explicitly require authentication', () => {
     for (const path of paths) assert.equal(ctx.webServer.exact.get(path).auth, 'required', path);
   });

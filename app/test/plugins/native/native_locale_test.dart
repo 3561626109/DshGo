@@ -33,13 +33,13 @@ class _LocaleBridge extends FakeBridge {
   final streams = <String?>[];
 
   @override
-  Future<DshGoContributions?> contributions(DshGoCaps caps, {DshGoContributions? previous}) {
+  Future<KacrAiContributions?> contributions(KacrAiCaps caps, {KacrAiContributions? previous}) {
     asked.add(caps.locale);
     return super.contributions(caps, previous: previous);
   }
 
   @override
-  DshGoStream openStream({String? locale}) {
+  KacrAiStream openStream({String? locale}) {
     streams.add(locale);
     return super.openStream(locale: locale);
   }
@@ -59,7 +59,7 @@ void main() {
 
   // A stream made while the app is away keeps the 60 s background grace (the
   // ping at 30 s keeps the silence timeout, also 60 s, from closing it first).
-  Future<void> closesAfterGrace(WidgetTester tester, _LocaleBridge bridge, DshGoStream stream) async {
+  Future<void> closesAfterGrace(WidgetTester tester, _LocaleBridge bridge, KacrAiStream stream) async {
     final held = stream.hold();
     await tester.pump();
     await held;
@@ -67,7 +67,7 @@ void main() {
     bridge.socket.push({'t': 'ping'});
     await tester.pump();
     await tester.pump(const Duration(seconds: 31));
-    expect(stream.link, DshGoLink.background);
+    expect(stream.link, KacrAiLink.background);
     expect(bridge.socket.closedWith, 1000);
     stream.release();
   }

@@ -14,12 +14,12 @@ import { promisify } from 'node:util';
 import { startAgentHost } from '../agent-host/lib/server.js';
 import { contentHash } from '../agent-host/lib/service/install.js';
 
-const cli = fileURLToPath(new URL('../agent-host/bin/dsh-go-agents.js', import.meta.url));
-const imagePath = '/dsh-go/v1/agent-backends/image?key=not-live&id=missing';
+const cli = fileURLToPath(new URL('../agent-host/bin/kacrai-agents.js', import.meta.url));
+const imagePath = '/kacrai/v1/agent-backends/image?key=not-live&id=missing';
 
 function channel(url, headers, t) {
   return new Promise((resolve, reject) => {
-    const req = request(new URL('/dsh-go/v1/agent-backends/channel', url), {
+    const req = request(new URL('/kacrai/v1/agent-backends/channel', url), {
       headers: {
         connection: 'Upgrade', upgrade: 'websocket',
         'sec-websocket-version': '13', 'sec-websocket-key': randomBytes(16).toString('base64'),
@@ -62,7 +62,7 @@ async function login(url, signal) {
   assert.equal(response.status, 303);
   assert.equal(response.headers.get('location'), '/');
   const cookie = response.headers.get('set-cookie');
-  assert.ok(cookie?.startsWith('dsh-go-agents-auth='));
+  assert.ok(cookie?.startsWith('kacrai-agents-auth='));
   assert.ok(/;\s*HttpOnly\b/i.test(cookie));
   return cookie.split(';', 1)[0];
 }
@@ -100,13 +100,13 @@ test('HTTP and WebSocket accept the host cookie or bearer, with same-origin WebS
   assert.equal((await channel(url, { cookie, origin: 'http://other.invalid' }, t)).status, 403);
 });
 
-test('GET /dsh-go/v1/agent-host?ping=1 answers liveness without querying autostart or installed state', { timeout: 10_000 }, async t => {
+test('GET /kacrai/v1/agent-host?ping=1 answers liveness without querying autostart or installed state', { timeout: 10_000 }, async t => {
   const dataRoot = await mkdtemp(join(tmpdir(), 'agent-host-ping-'));
   let host;
   t.after(async () => { await host?.close(); await rm(dataRoot, { recursive: true, force: true }); });
   host = await startAgentHost({ dataRoot, build: 'test-build-hash' });
   const url = new URL(host.url), token = url.searchParams.get('token');
-  const response = await fetch(new URL('/dsh-go/v1/agent-host?ping=1', url), {
+  const response = await fetch(new URL('/kacrai/v1/agent-host?ping=1', url), {
     headers: { authorization: `Bearer ${token}` },
     signal: t.signal,
   });

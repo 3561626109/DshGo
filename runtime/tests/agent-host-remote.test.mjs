@@ -34,7 +34,7 @@ import { startAgentHost } from '../agent-host/lib/server.js';
 import { acceptUpgrade } from '../agent-host/lib/ws.js';
 
 const execFileAsync = promisify(execFile);
-const CLI = fileURLToPath(new URL('../agent-host/bin/dsh-go-agents.js', import.meta.url));
+const CLI = fileURLToPath(new URL('../agent-host/bin/kacrai-agents.js', import.meta.url));
 const PAIRING_VECTORS = JSON.parse(
   readFileSync(new URL('../../packages/dsh_remote/test/fixtures/pairing/proof_v1.json', import.meta.url), 'utf8'),
 );
@@ -1048,12 +1048,12 @@ test('protocol conformance: Noise prologue, DSHF 17-byte framing, and golden pai
   assert.throws(() => normalizeServerUrl('https://dsh.r2049.cn/extra'));
 
   // 5. Protocol clientVersion normalization (>= 0.2.15 so hosted server never treats host as legacy)
-  assert.equal(remoteClientVersion('0.1.0'), `${REMOTE_PROTOCOL_CLIENT_VERSION}+dsh-go.0.1.0`);
-  assert.equal(remoteClientVersion('0.2.14'), `${REMOTE_PROTOCOL_CLIENT_VERSION}+dsh-go.0.2.14`);
+  assert.equal(remoteClientVersion('0.1.0'), `${REMOTE_PROTOCOL_CLIENT_VERSION}+kacrai.0.1.0`);
+  assert.equal(remoteClientVersion('0.2.14'), `${REMOTE_PROTOCOL_CLIENT_VERSION}+kacrai.0.2.14`);
   assert.equal(remoteClientVersion('0.2.15'), '0.2.15');
   assert.equal(remoteClientVersion('1.2.3'), '1.2.3');
-  assert.equal(remoteClientVersion(undefined), `${REMOTE_PROTOCOL_CLIENT_VERSION}+dsh-go.0.1.0`);
-  assert.equal(remoteClientVersion(''), `${REMOTE_PROTOCOL_CLIENT_VERSION}+dsh-go`);
+  assert.equal(remoteClientVersion(undefined), `${REMOTE_PROTOCOL_CLIENT_VERSION}+kacrai.0.1.0`);
+  assert.equal(remoteClientVersion(''), `${REMOTE_PROTOCOL_CLIENT_VERSION}+kacrai`);
 });
 
 test('password login (+2FA), OAuth QR login, same-key unification, rotation on 409/revocation, and HTTP/SSE secrecy', TIMEOUT, async t => {
@@ -1073,16 +1073,16 @@ test('password login (+2FA), OAuth QR login, same-key unification, rotation on 4
   const url = new URL(host.url), token = url.searchParams.get('token');
 
   // Unauthenticated request refused
-  assert.equal((await apiGet(url, null, '/dsh-go/v1/remote-account')).status, 401);
+  assert.equal((await apiGet(url, null, '/kacrai/v1/remote-account')).status, 401);
 
   // Providers check
-  const prov = await apiPost(url, token, '/dsh-go/v1/remote-account', { action: 'providers', serverUrl: mock.state.url });
+  const prov = await apiPost(url, token, '/kacrai/v1/remote-account', { action: 'providers', serverUrl: mock.state.url });
   assert.equal(prov.status, 200);
   assert.equal(prov.body.supportsPairing, true);
   assert.equal(prov.body.providers[0].id, 'github');
 
   // Password login with 2FA challenge
-  const step1 = await apiPost(url, token, '/dsh-go/v1/remote-account', {
+  const step1 = await apiPost(url, token, '/kacrai/v1/remote-account', {
     action: 'login-password', email: 'alice@example.test', password: 'secret-password-99', serverUrl: mock.state.url,
   });
   assert.equal(step1.status, 200);
@@ -1090,7 +1090,7 @@ test('password login (+2FA), OAuth QR login, same-key unification, rotation on 4
   assert.ok(step1.body.challengeToken);
 
   // Verify 2FA completes login using hosted wire `{ challenge, code }`
-  const step2 = await apiPost(url, token, '/dsh-go/v1/remote-account', {
+  const step2 = await apiPost(url, token, '/kacrai/v1/remote-account', {
     action: 'login-2fa', challengeToken: step1.body.challengeToken, code: '654321',
   });
   assert.equal(step2.status, 200);
@@ -1109,7 +1109,7 @@ test('password login (+2FA), OAuth QR login, same-key unification, rotation on 4
   const gwPub = toBase64Url(host.gateway.key.publicKey);
   assert.equal(step2.body.hostIdentityKey, gwPub);
   assert.equal(step2.body.gatewayId, host.gateway.id);
-  await until(async () => (await apiGet(url, token, '/dsh-go/v1/remote-account')).body.status === 'connected');
+  await until(async () => (await apiGet(url, token, '/kacrai/v1/remote-account')).body.status === 'connected');
 
   // Companion client registered via register-owned-role with distinct deviceId & key and modern clientVersion!
   const regDevices = [...mock.state.devices.values()].map(d => d.descriptor);
@@ -1123,7 +1123,7 @@ test('password login (+2FA), OAuth QR login, same-key unification, rotation on 4
   assert.notEqual(clientDev.identityKey, hostDev.identityKey);
 
   // HTTP GET secrecy: ZERO tokens/privateKey/password anywhere in JSON!
-  const getRes = await apiGet(url, token, '/dsh-go/v1/remote-account');
+  const getRes = await apiGet(url, token, '/kacrai/v1/remote-account');
   const serialized = JSON.stringify(getRes.body);
   assert.equal(serialized.includes('accessToken'), false);
   assert.equal(serialized.includes('refreshToken'), false);
@@ -1133,10 +1133,10 @@ test('password login (+2FA), OAuth QR login, same-key unification, rotation on 4
   assert.equal(serialized.includes('ref-'), false);
 
   // Logout, then test 409 PEER_IDENTITY_MISMATCH triggers automatic host key rotation while keeping gatewayId!
-  await apiPost(url, token, '/dsh-go/v1/remote-account', { action: 'logout' });
+  await apiPost(url, token, '/kacrai/v1/remote-account', { action: 'logout' });
   mock.state.require2fa = false;
   mock.state.rejectRegisterOnce = { status: 409, code: 'PEER_IDENTITY_MISMATCH' };
-  const rotated = await apiPost(url, token, '/dsh-go/v1/remote-account', {
+  const rotated = await apiPost(url, token, '/kacrai/v1/remote-account', {
     action: 'login-password', email: 'alice@example.test', password: 'secret-password-99',
   });
   assert.equal(rotated.status, 200);
@@ -1145,10 +1145,10 @@ test('password login (+2FA), OAuth QR login, same-key unification, rotation on 4
   assert.equal(rotated.body.gatewayId, host.gateway.id, 'gatewayId remains unchanged after key rotation');
 
   // OAuth QR login + SSE stream verification
-  await apiPost(url, token, '/dsh-go/v1/remote-account', { action: 'logout' });
+  await apiPost(url, token, '/kacrai/v1/remote-account', { action: 'logout' });
   const sseChunks = [];
   const sseAc = new AbortController();
-  const sseRes = await fetch(new URL('/dsh-go/v1/remote-account?watch=1', url), {
+  const sseRes = await fetch(new URL('/kacrai/v1/remote-account?watch=1', url), {
     headers: { authorization: `Bearer ${token}` },
     signal: sseAc.signal,
   });
@@ -1166,7 +1166,7 @@ test('password login (+2FA), OAuth QR login, same-key unification, rotation on 4
     } catch { /* aborted */ }
   })();
 
-  const oauthStart = await apiPost(url, token, '/dsh-go/v1/remote-account', { action: 'oauth-start', providerId: 'github' });
+  const oauthStart = await apiPost(url, token, '/kacrai/v1/remote-account', { action: 'oauth-start', providerId: 'github' });
   assert.equal(oauthStart.status, 200);
   assert.ok(oauthStart.body.oauth?.loginUrl);
   const qrId = oauthStart.body.oauth.loginUrl.split('/').at(-1);
@@ -1193,7 +1193,7 @@ test('dsh-pairing-v1 host flow: pair-start -> phone claim -> 8-digit confirm -> 
   undo(() => host.close());
   const url = new URL(host.url), token = url.searchParams.get('token');
 
-  const started = await apiPost(url, token, '/dsh-go/v1/remote-account', {
+  const started = await apiPost(url, token, '/kacrai/v1/remote-account', {
     action: 'pair-start', serverUrl: mock.state.url,
   });
   assert.equal(started.status, 200);
@@ -1207,17 +1207,17 @@ test('dsh-pairing-v1 host flow: pair-start -> phone claim -> 8-digit confirm -> 
     verificationCode: '00123456',
   });
   await until(async () => {
-    const s = (await apiGet(url, token, '/dsh-go/v1/remote-account')).body;
+    const s = (await apiGet(url, token, '/kacrai/v1/remote-account')).body;
     return s.pairing?.status === 'claimed' && s.pairing?.mobileName === 'Pixel 9 Pro';
   });
 
   // Host submits 8-digit verification code: transient 503 retry must reuse identical submissionId!
   mock.state.failConfirmOnce = true;
-  const firstTry = await apiPost(url, token, '/dsh-go/v1/remote-account', {
+  const firstTry = await apiPost(url, token, '/kacrai/v1/remote-account', {
     action: 'pair-confirm', code: verificationCode,
   });
   assert.equal(firstTry.status, 503);
-  const confirmed = await apiPost(url, token, '/dsh-go/v1/remote-account', {
+  const confirmed = await apiPost(url, token, '/kacrai/v1/remote-account', {
     action: 'pair-confirm', code: verificationCode,
   });
   assert.equal(confirmed.status, 200);
@@ -1230,7 +1230,7 @@ test('dsh-pairing-v1 host flow: pair-start -> phone claim -> 8-digit confirm -> 
   assert.equal(confirmed.body.hostOnly, true);
   assert.equal(confirmed.body.provider, 'pairing');
   assert.equal(confirmed.body.pairing, null);
-  await until(async () => (await apiGet(url, token, '/dsh-go/v1/remote-account')).body.status === 'connected');
+  await until(async () => (await apiGet(url, token, '/kacrai/v1/remote-account')).body.status === 'connected');
 });
 
 for (const mode of ['control-relay', 'relay-attach', 'webrtc']) {
@@ -1281,11 +1281,11 @@ for (const mode of ['control-relay', 'relay-attach', 'webrtc']) {
     undo(() => host.close());
     const url = new URL(host.url), token = url.searchParams.get('token');
 
-    const login = await apiPost(url, token, '/dsh-go/v1/remote-account', {
+    const login = await apiPost(url, token, '/kacrai/v1/remote-account', {
       action: 'login-password', email: 'alice@example.test', password: 'secret-password-99', serverUrl: mock.state.url,
     });
     assert.equal(login.body.signedIn, true);
-    await until(async () => (await apiGet(url, token, '/dsh-go/v1/remote-account')).body.status === 'connected');
+    await until(async () => (await apiGet(url, token, '/kacrai/v1/remote-account')).body.status === 'connected');
 
     const client = await connectNoiseTestClient(mock.state, {
       hostDeviceId: login.body.hostDeviceId,
@@ -1302,7 +1302,7 @@ for (const mode of ['control-relay', 'relay-attach', 'webrtc']) {
     assert.ok(desc.capabilities.includes('harness.remote.v3'));
     assert.ok(desc.capabilities.includes('agent.backends.v1'));
     assert.ok(desc.capabilities.includes('dsh.go.agents.v1'));
-    assert.ok(desc.capabilities.includes('dshgo.agents-only.v1'));
+    assert.ok(desc.capabilities.includes('kacrai.agents-only.v1'));
 
     // 2. Synthetic $events ready frame
     const evStreamId = uuidV7();
@@ -1396,11 +1396,11 @@ test('multi-host concurrent Hive across Remote tunnels (A -> B & C simultaneousl
     });
     undo(() => h.close());
     const url = new URL(h.url), token = url.searchParams.get('token');
-    const login = await apiPost(url, token, '/dsh-go/v1/remote-account', {
+    const login = await apiPost(url, token, '/kacrai/v1/remote-account', {
       action: 'login-password', email: 'alice@example.test', password: 'secret-password-99', serverUrl: mock.state.url,
     });
     assert.equal(login.body.signedIn, true);
-    await until(async () => (await apiGet(url, token, '/dsh-go/v1/remote-account')).body.status === 'connected');
+    await until(async () => (await apiGet(url, token, '/kacrai/v1/remote-account')).body.status === 'connected');
     return { name, dataRoot, host: h, url, token, hostDeviceId: login.body.hostDeviceId };
   };
 
@@ -1418,7 +1418,7 @@ test('multi-host concurrent Hive across Remote tunnels (A -> B & C simultaneousl
   a.host.hub.node.feed('s/claude/private-a').append({ type: 'user.message', text: 'A secret' });
 
   // Refresh hosts on A: must list B and C (excluding A itself) with fingerprints!
-  const refreshed = await apiPost(a.url, a.token, '/dsh-go/v1/remote-account', { action: 'refresh-hosts' });
+  const refreshed = await apiPost(a.url, a.token, '/kacrai/v1/remote-account', { action: 'refresh-hosts' });
   assert.equal(refreshed.status, 200);
   assert.equal(refreshed.body.hosts.length, 2);
   const hostB = refreshed.body.hosts.find(h => h.id === b.hostDeviceId);
@@ -1428,9 +1428,9 @@ test('multi-host concurrent Hive across Remote tunnels (A -> B & C simultaneousl
   assert.equal(hostC.online, true);
 
   // Connect A -> B AND A -> C CONCURRENTLY!
-  const connB = await apiPost(a.url, a.token, '/dsh-go/v1/remote-account', { action: 'connect-host', hostId: b.hostDeviceId });
+  const connB = await apiPost(a.url, a.token, '/kacrai/v1/remote-account', { action: 'connect-host', hostId: b.hostDeviceId });
   assert.equal(connB.status, 200);
-  const connC = await apiPost(a.url, a.token, '/dsh-go/v1/remote-account', { action: 'connect-host', hostId: c.hostDeviceId });
+  const connC = await apiPost(a.url, a.token, '/kacrai/v1/remote-account', { action: 'connect-host', hostId: c.hostDeviceId });
   assert.equal(connC.status, 200);
   assert.deepEqual(new Set(connC.body.connectedHostIds), new Set([b.hostDeviceId, c.hostDeviceId]));
   assert.equal(connC.body.hosts.every(h => h.connected), true);
@@ -1499,10 +1499,10 @@ test('single-flight token refresh on TOKEN_EXPIRED and auto-reconnect on host re
     gateway: { listen: { host: '127.0.0.1', discoveryPort: null } },
   });
   const url1 = new URL(host1.url), token1 = url1.searchParams.get('token');
-  await apiPost(url1, token1, '/dsh-go/v1/remote-account', {
+  await apiPost(url1, token1, '/kacrai/v1/remote-account', {
     action: 'login-password', email: 'alice@example.test', password: 'secret-password-99', serverUrl: mock.state.url,
   });
-  await until(async () => (await apiGet(url1, token1, '/dsh-go/v1/remote-account')).body.status === 'connected');
+  await until(async () => (await apiGet(url1, token1, '/kacrai/v1/remote-account')).body.status === 'connected');
   await host1.close();
 
   // Expire access tokens on server before host2 restarts from persisted account.json!
@@ -1515,9 +1515,9 @@ test('single-flight token refresh on TOKEN_EXPIRED and auto-reconnect on host re
   const url2 = new URL(host2.url), token2 = url2.searchParams.get('token');
 
   // Host2 auto-restores account.json, hits TOKEN_EXPIRED on hello, refreshes once, and connects!
-  await until(async () => (await apiGet(url2, token2, '/dsh-go/v1/remote-account')).body.status === 'connected');
+  await until(async () => (await apiGet(url2, token2, '/kacrai/v1/remote-account')).body.status === 'connected');
   assert.equal(mock.state.refreshCount, 1);
-  assert.equal((await apiGet(url2, token2, '/dsh-go/v1/remote-account')).body.account, 'alice@example.test');
+  assert.equal((await apiGet(url2, token2, '/kacrai/v1/remote-account')).body.account, 'alice@example.test');
 });
 
 test('ClientHivePool falls back from { node, hiveOnly: true } to { node } on strict upstream plugin host while keeping local allowedFeed fence', TIMEOUT, async t => {
@@ -1651,12 +1651,12 @@ test('ClientHivePool falls back from { node, hiveOnly: true } to { node } on str
   });
   undo(() => hostA.close());
   const url = new URL(hostA.url), token = url.searchParams.get('token');
-  await apiPost(url, token, '/dsh-go/v1/remote-account', {
+  await apiPost(url, token, '/kacrai/v1/remote-account', {
     action: 'login-password', email: 'alice@example.test', password: 'secret-password-99', serverUrl: mock.state.url,
   });
-  await until(async () => (await apiGet(url, token, '/dsh-go/v1/remote-account')).body.status === 'connected');
+  await until(async () => (await apiGet(url, token, '/kacrai/v1/remote-account')).body.status === 'connected');
 
-  const connected = await apiPost(url, token, '/dsh-go/v1/remote-account', {
+  const connected = await apiPost(url, token, '/kacrai/v1/remote-account', {
     action: 'connect-host', hostId: strictDeviceId,
   });
   assert.equal(connected.status, 200);
@@ -1953,10 +1953,10 @@ test('ClientHivePool.disconnect/close and RemoteManager.logout abort in-flight p
   });
   undo(() => hostB.close());
   const bUrl = new URL(hostB.url), bTok = bUrl.searchParams.get('token');
-  const bLogin = await apiPost(bUrl, bTok, '/dsh-go/v1/remote-account', {
+  const bLogin = await apiPost(bUrl, bTok, '/kacrai/v1/remote-account', {
     action: 'login-password', email: 'alice@example.test', password: 'secret-password-99', serverUrl: mock.state.url,
   });
-  await until(async () => (await apiGet(bUrl, bTok, '/dsh-go/v1/remote-account')).body.status === 'connected');
+  await until(async () => (await apiGet(bUrl, bTok, '/kacrai/v1/remote-account')).body.status === 'connected');
 
   const hostA = await startAgentHost({
     dataRoot: rootA,
@@ -1965,10 +1965,10 @@ test('ClientHivePool.disconnect/close and RemoteManager.logout abort in-flight p
   });
   undo(() => hostA.close());
   const aUrl = new URL(hostA.url), aTok = aUrl.searchParams.get('token');
-  await apiPost(aUrl, aTok, '/dsh-go/v1/remote-account', {
+  await apiPost(aUrl, aTok, '/kacrai/v1/remote-account', {
     action: 'login-password', email: 'alice@example.test', password: 'secret-password-99', serverUrl: mock.state.url,
   });
-  await until(async () => (await apiGet(aUrl, aTok, '/dsh-go/v1/remote-account')).body.status === 'connected');
+  await until(async () => (await apiGet(aUrl, aTok, '/kacrai/v1/remote-account')).body.status === 'connected');
 
   blockPeerLookup = true;
   const inflightConnect = hostA.remote.connectHost(bLogin.body.hostDeviceId);
@@ -2101,10 +2101,10 @@ test('HostTunnel local DSH proxy rejects path traversal, returns DSH_PROXY_ERROR
   });
   undo(() => host.close());
   const url = new URL(host.url), token = url.searchParams.get('token');
-  const login = await apiPost(url, token, '/dsh-go/v1/remote-account', {
+  const login = await apiPost(url, token, '/kacrai/v1/remote-account', {
     action: 'login-password', email: 'alice@example.test', password: 'secret-password-99', serverUrl: mock.state.url,
   });
-  await until(async () => (await apiGet(url, token, '/dsh-go/v1/remote-account')).body.status === 'connected');
+  await until(async () => (await apiGet(url, token, '/kacrai/v1/remote-account')).body.status === 'connected');
 
   const client = await connectNoiseTestClient(mock.state, {
     hostDeviceId: login.body.hostDeviceId,
@@ -2114,7 +2114,7 @@ test('HostTunnel local DSH proxy rejects path traversal, returns DSH_PROXY_ERROR
 
   // 1. Path traversal / malformed endpoints are rejected before touching local DSH HTTP
   for (const bad of [
-    '../dsh-go/v1/plugin-config',
+    '../kacrai/v1/plugin-config',
     'a/../b',
     './session/list',
     '/session/list',
@@ -2533,7 +2533,7 @@ test('RemoteManager removeHost revokes membership host-authoritatively and updat
       role: 'host',
       platform: 'win32',
       identityKey: staleKey,
-      clientVersion: '0.6.12+dsh-go.test',
+      clientVersion: '0.6.12+kacrai.test',
     },
     revoked: false,
     account: 'alice@example.test',

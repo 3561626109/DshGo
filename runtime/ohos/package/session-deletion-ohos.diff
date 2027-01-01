@@ -35,8 +35,8 @@
      // Schedule notices are explicitly detached from the management operation.
      // Register only that queue continuation outside its mutation token; the
      // notice's first live persistence then acquires its own ordinary fence.
---- a/runtime/bridge/dsh-go-bridge/lib/session-deletion.js
-+++ b/runtime/bridge/dsh-go-bridge/lib/session-deletion.js
+--- a/runtime/bridge/kacrai-bridge/lib/session-deletion.js
++++ b/runtime/bridge/kacrai-bridge/lib/session-deletion.js
 @@ -52,6 +52,8 @@
            ctx.logger?.warn?.(`session deletion: hive cleanup failed (${error?.message ?? error})`);
          }

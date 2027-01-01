@@ -1,5 +1,5 @@
 // What a computer's agent host says of its built-in ds-harness-remote account
-// (`/dsh-go/v1/remote-account`): sign-in, pairing, OAuth, sibling hosts and SSE updates.
+// (`/kacrai/v1/remote-account`): sign-in, pairing, OAuth, sibling hosts and SSE updates.
 
 import 'dart:async';
 import 'dart:convert';
@@ -288,12 +288,12 @@ final class RemotePasswordNeeds2fa extends RemotePasswordLoginResult {
 }
 
 extension RemoteAccountApi on DshConnection {
-  static const _remoteAccount = '/dsh-go/v1/remote-account';
+  static const _remoteAccount = '/kacrai/v1/remote-account';
 
   Future<RemoteAccountState> remoteAccountState() async =>
       RemoteAccountState.fromJson(_answer(await get(_remoteAccount, timeout: const Duration(seconds: 20))));
 
-  /// Watches `/dsh-go/v1/remote-account?watch=1` SSE updates until the stream closes or is cancelled.
+  /// Watches `/kacrai/v1/remote-account?watch=1` SSE updates until the stream closes or is cancelled.
   Stream<RemoteAccountState> watchRemoteAccount() {
     late final StreamController<RemoteAccountState> controller;
     HttpClient? client;

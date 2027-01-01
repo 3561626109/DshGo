@@ -2291,7 +2291,7 @@ export class AgentHub {
     for (const id of this.#detected.keys()) recent.push(...(await this.sessions(id, { cached: true }).catch(() => [])).map(({ cwd }) => cwd));
     const known = name && recent.find(cwd => cwd && nameOf(cwd) === name);
     if (known) return known;
-    const own = join(homedir(), 'dsh-go-work', (name ?? 'room').replace(/[^\w.-]/g, '-'));
+    const own = join(homedir(), 'kacrai-work', (name ?? 'room').replace(/[^\w.-]/g, '-'));
     await mkdir(own, { recursive: true });
     return own;
   }

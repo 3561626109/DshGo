@@ -13,7 +13,7 @@
 import 'dart:async';
 import 'dart:convert';
 
-import 'package:dsh_client/dsh_client.dart' show DshGoFenceResult, DshGoScope;
+import 'package:dsh_client/dsh_client.dart' show KacrAiFenceResult, KacrAiScope;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -33,19 +33,19 @@ import 'native_taps.dart';
 const _maxFenceContentBytes = 16384;
 const _maxFenceCacheEntries = 64;
 
-final _fenceCache = <String, DshGoFenceResult>{};
+final _fenceCache = <String, KacrAiFenceResult>{};
 
 /// Clears the in-memory rendered fence LRU cache (used by tests).
 @visibleForTesting
 void clearNativeFenceCache() => _fenceCache.clear();
 
-DshGoFenceResult? _cacheGet(String key) {
+KacrAiFenceResult? _cacheGet(String key) {
   final hit = _fenceCache.remove(key);
   if (hit != null) _fenceCache[key] = hit;
   return hit;
 }
 
-void _cachePut(String key, DshGoFenceResult result) {
+void _cachePut(String key, KacrAiFenceResult result) {
   _fenceCache.remove(key);
   _fenceCache[key] = result;
   while (_fenceCache.length > _maxFenceCacheEntries) {
@@ -121,7 +121,7 @@ class _NativeFenceBlockState extends ConsumerState<NativeFenceBlock> {
   bool _showSource = false;
   bool _loading = false;
   bool _failed = false;
-  DshGoFenceResult? _result;
+  KacrAiFenceResult? _result;
   String? _loadedKey;
   int _generation = 0;
 
@@ -156,12 +156,12 @@ class _NativeFenceBlockState extends ConsumerState<NativeFenceBlock> {
     super.dispose();
   }
 
-  DshGoScope _scope() {
+  KacrAiScope _scope() {
     final msg = NativeMessageScope.maybeOf(context);
-    return DshGoScope(sessionId: msg?.sessionId, messageId: msg?.messageId, backend: msg?.backend ?? 'dsh');
+    return KacrAiScope(sessionId: msg?.sessionId, messageId: msg?.messageId, backend: msg?.backend ?? 'dsh');
   }
 
-  String _cacheKey(HostRef host, String locale, DshGoScope scope) =>
+  String _cacheKey(HostRef host, String locale, KacrAiScope scope) =>
       '${uiHostKey(host)}|${widget.fence.package}|${widget.fence.id}|'
       '${widget.language.toLowerCase()}|${scope.sessionId ?? ''}|${scope.messageId ?? ''}|'
       '${scope.backend ?? ''}|$locale\u0000${widget.source}';
@@ -199,7 +199,7 @@ class _NativeFenceBlockState extends ConsumerState<NativeFenceBlock> {
     unawaited(_fetch(bridge, key, scope, locale, gen));
   }
 
-  Future<void> _fetch(NativeBridge bridge, String key, DshGoScope scope, String locale, int gen) async {
+  Future<void> _fetch(NativeBridge bridge, String key, KacrAiScope scope, String locale, int gen) async {
     try {
       final result = await bridge.renderFence(
         pkg: widget.fence.package,

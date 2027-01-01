@@ -64,12 +64,12 @@ class _SystemLocales with WidgetsBindingObserver {
 }
 
 /// What the app tells the bridge it can do (protocol §3.1).
-final nativeCapsProvider = Provider<DshGoCaps>(
-  (ref) => DshGoCaps(
+final nativeCapsProvider = Provider<KacrAiCaps>(
+  (ref) => KacrAiCaps(
     // The bridge reads x.y.z; a beta (1.3.0-beta.1) counts as its release.
     app: AppInfo.version.split('+').first.split('-').first,
     locale: ref.watch(nativeLocaleProvider),
-    surfaces: DshGoSurfaces.all,
+    surfaces: KacrAiSurfaces.all,
     components: ref.watch(nativeViewComponentsProvider),
     // v1.2: empty (nothing sent) until a plugin declares a capability.
     features: ref.watch(nativeFeatureStateProvider),
@@ -81,58 +81,58 @@ final nativeClockProvider = Provider<DateTime Function()>((ref) => DateTime.now)
 
 // ── Contributions ────────────────────────────────────────────────────────────
 
-/// The host's dsh-go bridge as the app uses it (tests swap in a fake).
+/// The host's kacrai bridge as the app uses it (tests swap in a fake).
 abstract interface class NativeBridge {
-  Future<DshGoContributions?> contributions(DshGoCaps caps, {DshGoContributions? previous});
+  Future<KacrAiContributions?> contributions(KacrAiCaps caps, {KacrAiContributions? previous});
 
-  Future<DshGoView> view(String pkg, String id, {DshGoScope scope = DshGoScope.none, required DshGoCaps caps});
+  Future<KacrAiView> view(String pkg, String id, {KacrAiScope scope = KacrAiScope.none, required KacrAiCaps caps});
 
-  Future<DshGoInvokeResult> invoke(DshGoInvocation invocation);
+  Future<KacrAiInvokeResult> invoke(KacrAiInvocation invocation);
 
-  DshGoStream openStream({String? locale});
+  KacrAiStream openStream({String? locale});
 
   /// A plugin image (`asset:<path>` in a view) from the bridge's assets
   /// route, with the session's credentials; null when there is no route.
   ImageProvider? asset(String pkg, String path);
 
   /// NA v1.5: fetches `@` mention candidates from matching plugins.
-  Future<DshGoMentionResult> queryMentions({
+  Future<KacrAiMentionResult> queryMentions({
     required String query,
     String? prefix,
-    DshGoScope scope = DshGoScope.none,
+    KacrAiScope scope = KacrAiScope.none,
     String? locale,
   });
 
   /// NA v1.5: renders a closed code fence into a declarative v2 view.
-  Future<DshGoFenceResult> renderFence({
+  Future<KacrAiFenceResult> renderFence({
     required String pkg,
     required String id,
     required String language,
     required String content,
-    DshGoScope scope = DshGoScope.none,
+    KacrAiScope scope = KacrAiScope.none,
     String? locale,
   });
 
   /// NA v1.5: runs authorized before-send hooks (300 ms fail-open).
-  Future<DshGoBeforeSendResult> beforeSend({
+  Future<KacrAiBeforeSendResult> beforeSend({
     required List<String> plugins,
     required String text,
-    DshGoScope scope = DshGoScope.none,
-    List<DshGoAttachmentMeta> attachments = const [],
+    KacrAiScope scope = KacrAiScope.none,
+    List<KacrAiAttachmentMeta> attachments = const [],
     String? locale,
   });
 
   /// NA v1.5: HTTP fallback for read-only app lifecycle events.
-  Future<bool> lifecycleEvent(String event, {DshGoScope scope = DshGoScope.none});
+  Future<bool> lifecycleEvent(String event, {KacrAiScope scope = KacrAiScope.none});
 
   /// NA v1.5: downloads a staged (`stage:`) or bundled (`asset:`) attachment.
-  Future<DshGoBinary> readAttachment(String pkg, {required String src, String? stream});
+  Future<KacrAiBinary> readAttachment(String pkg, {required String src, String? stream});
 
   /// NA v1.5: reads an offline canvas's static file manifest.
-  Future<DshGoCanvasManifest> fetchCanvasManifest(String pkg, String id);
+  Future<KacrAiCanvasManifest> fetchCanvasManifest(String pkg, String id);
 
   /// NA v1.5: downloads one static asset of an offline canvas.
-  Future<DshGoBinary> fetchCanvasAsset(String pkg, String id, String relPath);
+  Future<KacrAiBinary> fetchCanvasAsset(String pkg, String id, String relPath);
 
   /// NA v1.5: clears a plugin's private KV storage on the host.
   Future<bool> deleteStorage(String pkg);
@@ -145,18 +145,18 @@ class ClientNativeBridge implements NativeBridge {
   final DshClient client;
 
   @override
-  Future<DshGoContributions?> contributions(DshGoCaps caps, {DshGoContributions? previous}) =>
-      client.readDshGoContributions(caps: caps, previous: previous);
+  Future<KacrAiContributions?> contributions(KacrAiCaps caps, {KacrAiContributions? previous}) =>
+      client.readKacrAiContributions(caps: caps, previous: previous);
 
   @override
-  Future<DshGoView> view(String pkg, String id, {DshGoScope scope = DshGoScope.none, required DshGoCaps caps}) =>
-      client.readDshGoView(pkg, id, scope: scope, caps: caps);
+  Future<KacrAiView> view(String pkg, String id, {KacrAiScope scope = KacrAiScope.none, required KacrAiCaps caps}) =>
+      client.readKacrAiView(pkg, id, scope: scope, caps: caps);
 
   @override
-  Future<DshGoInvokeResult> invoke(DshGoInvocation invocation) => client.invokeDshGo(invocation);
+  Future<KacrAiInvokeResult> invoke(KacrAiInvocation invocation) => client.invokeKacrAi(invocation);
 
   @override
-  DshGoStream openStream({String? locale}) => client.openDshGoStream(locale: locale);
+  KacrAiStream openStream({String? locale}) => client.openKacrAiStream(locale: locale);
 
   @override
   ImageProvider? asset(String pkg, String path) {
@@ -164,7 +164,7 @@ class ClientNativeBridge implements NativeBridge {
     if (carrier is! DshHttpCarrier) return null;
     final connection = carrier.connection;
     String segments(String s) => s.split('/').map((p) => Uri.encodeComponent(p).replaceAll('%40', '@')).join('/');
-    final url = connection.resolve('/dsh-go/v1/assets/${segments(pkg)}/${segments(path)}');
+    final url = connection.resolve('/kacrai/v1/assets/${segments(pkg)}/${segments(path)}');
     return NetworkImage(
       url.toString(),
       headers: {'cookie': ?connection.cookie?.header, 'host': ?connection.hostHeader},
@@ -172,22 +172,22 @@ class ClientNativeBridge implements NativeBridge {
   }
 
   @override
-  Future<DshGoMentionResult> queryMentions({
+  Future<KacrAiMentionResult> queryMentions({
     required String query,
     String? prefix,
-    DshGoScope scope = DshGoScope.none,
+    KacrAiScope scope = KacrAiScope.none,
     String? locale,
-  }) => client.queryDshGoMentions(query: query, prefix: prefix, scope: scope, locale: locale);
+  }) => client.queryKacrAiMentions(query: query, prefix: prefix, scope: scope, locale: locale);
 
   @override
-  Future<DshGoFenceResult> renderFence({
+  Future<KacrAiFenceResult> renderFence({
     required String pkg,
     required String id,
     required String language,
     required String content,
-    DshGoScope scope = DshGoScope.none,
+    KacrAiScope scope = KacrAiScope.none,
     String? locale,
-  }) => client.renderDshGoFence(
+  }) => client.renderKacrAiFence(
     pkg: pkg,
     id: id,
     language: language,
@@ -197,13 +197,13 @@ class ClientNativeBridge implements NativeBridge {
   );
 
   @override
-  Future<DshGoBeforeSendResult> beforeSend({
+  Future<KacrAiBeforeSendResult> beforeSend({
     required List<String> plugins,
     required String text,
-    DshGoScope scope = DshGoScope.none,
-    List<DshGoAttachmentMeta> attachments = const [],
+    KacrAiScope scope = KacrAiScope.none,
+    List<KacrAiAttachmentMeta> attachments = const [],
     String? locale,
-  }) => client.runDshGoBeforeSend(
+  }) => client.runKacrAiBeforeSend(
     plugins: plugins,
     text: text,
     scope: scope,
@@ -212,41 +212,41 @@ class ClientNativeBridge implements NativeBridge {
   );
 
   @override
-  Future<bool> lifecycleEvent(String event, {DshGoScope scope = DshGoScope.none}) =>
-      client.sendDshGoLifecycleEvent(event, scope: scope);
+  Future<bool> lifecycleEvent(String event, {KacrAiScope scope = KacrAiScope.none}) =>
+      client.sendKacrAiLifecycleEvent(event, scope: scope);
 
   @override
-  Future<DshGoBinary> readAttachment(String pkg, {required String src, String? stream}) =>
-      client.readDshGoAttachment(pkg, src: src, stream: stream);
+  Future<KacrAiBinary> readAttachment(String pkg, {required String src, String? stream}) =>
+      client.readKacrAiAttachment(pkg, src: src, stream: stream);
 
   @override
-  Future<DshGoCanvasManifest> fetchCanvasManifest(String pkg, String id) => client.fetchCanvasManifest(pkg, id);
+  Future<KacrAiCanvasManifest> fetchCanvasManifest(String pkg, String id) => client.fetchCanvasManifest(pkg, id);
 
   @override
-  Future<DshGoBinary> fetchCanvasAsset(String pkg, String id, String relPath) =>
+  Future<KacrAiBinary> fetchCanvasAsset(String pkg, String id, String relPath) =>
       client.fetchCanvasAsset(pkg, id, relPath);
 
   @override
-  Future<bool> deleteStorage(String pkg) => client.deleteDshGoStorage(pkg);
+  Future<bool> deleteStorage(String pkg) => client.deleteKacrAiStorage(pkg);
 }
 
 /// The active host's bridge when its routes are reachable (not over the relay,
 /// and never cold-booting `dsh web` on a pure agent-host desktop session).
 final nativeBridgeProvider = Provider<NativeBridge?>((ref) {
   final conn = ref.watch(passiveActiveConnectionProvider);
-  if (conn == null || !conn.hasDsh || !conn.client.canReachDshGo) return null;
+  if (conn == null || !conn.hasDsh || !conn.client.canReachKacrAi) return null;
   return ClientNativeBridge(conn.client);
 });
 
 /// The last answer per client, for `If-None-Match`.
-final _lastRead = Expando<DshGoContributions>('dshGoContributions');
+final _lastRead = Expando<KacrAiContributions>('dshGoContributions');
 
 /// Raw contributions of the active host; null without a bridge that serves
 /// them. Read once connected, again when the installed list changes (a plugin
 /// turned on or off), when the stream says `changed`, and on coming back to
 /// the foreground — each time with `If-None-Match`, so an unchanged answer is
 /// a 304 and the same object.
-final nativeRawContributionsProvider = FutureProvider<DshGoContributions?>((ref) async {
+final nativeRawContributionsProvider = FutureProvider<KacrAiContributions?>((ref) async {
   final client = ref.watch(nativeBridgeProvider);
   if (client == null) return null;
   ref.watch(installedPluginsProvider.select((s) => s.value?.map((b) => '${b.name}:${b.enabled}').join(',')));
@@ -270,7 +270,7 @@ final nativeRawContributionsProvider = FutureProvider<DshGoContributions?>((ref)
   }
 });
 
-final _lastCaps = Expando<DshGoCaps>('dshGoCaps');
+final _lastCaps = Expando<KacrAiCaps>('dshGoCaps');
 
 /// Reads the active host's contributions again (a 304 when nothing
 /// changed): after a reply ends, since the agent may have installed or
@@ -329,14 +329,14 @@ final nativePluginTitleProvider = Provider.family<String, String>((ref, package)
 /// speaking the same locale as the view reads. It closes 60 s after the app
 /// leaves the foreground and catches up when the app comes back; `changed`
 /// reads the contributions again.
-final nativeStreamProvider = Provider<DshGoStream?>((ref) {
+final nativeStreamProvider = Provider<KacrAiStream?>((ref) {
   final bridge = ref.watch(nativeBridgeProvider);
   if (bridge == null) return null;
   final locale = ref.watch(nativeLocaleProvider);
   // v1.2 features go in `hello` only when there are any (a v1.1 hello otherwise).
   final features = ref.watch(nativeFeatureStateProvider);
   final stream = features.isNotEmpty && bridge is ClientNativeBridge
-      ? bridge.client.openDshGoStream(locale: locale, features: features)
+      ? bridge.client.openKacrAiStream(locale: locale, features: features)
       : bridge.openStream(locale: locale);
   // A stream made while the app is already in the background (a host that
   // came late, a locale rebuild) starts its grace now, not at the next change.
@@ -364,7 +364,7 @@ final nativeStreamProvider = Provider<DshGoStream?>((ref) {
 
 /// Emits a read-only app lifecycle event (`session.opened` / `app.foreground`)
 /// only when at least one active plugin declares `hooks`. Zero network cost otherwise.
-void emitNativeLifecycleEvent(Ref ref, String event, {DshGoScope scope = DshGoScope.none}) {
+void emitNativeLifecycleEvent(Ref ref, String event, {KacrAiScope scope = KacrAiScope.none}) {
   if (!dshGoLifecycleEvents.contains(event)) return;
   final hasHooks = ref.read(nativeContributionsProvider).plugins.any(
     (p) => p.native && p.capabilities.contains('hooks'),
@@ -382,7 +382,7 @@ void emitNativeSessionOpened(WidgetRef ref, {required String sessionId, String b
     (p) => p.native && p.capabilities.contains('hooks'),
   );
   if (!hasHooks) return;
-  final scope = DshGoScope(sessionId: sessionId, backend: backend);
+  final scope = KacrAiScope(sessionId: sessionId, backend: backend);
   final stream = ref.read(nativeStreamProvider);
   if (stream != null && stream.lifecycleEvent('session.opened', scope: scope)) return;
   final bridge = ref.read(nativeBridgeProvider);

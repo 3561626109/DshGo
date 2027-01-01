@@ -1,4 +1,4 @@
-// Zero-knowledge blind relay client for `dsh-go-relay/1`. Only carries ciphertext: the host
+// Zero-knowledge blind relay client for `kacrai-relay/1`. Only carries ciphertext: the host
 // registers by proving possession of its X25519 private key, attaches incoming data WebSockets
 // into Gateway.#accept as Node Duplex streams, and dials peer hosts across WAN.
 import { createHash, createHmac } from 'node:crypto';
@@ -120,8 +120,8 @@ export function relayKeyHash(publicKey) {
 }
 
 /**
- * Computes the `dsh-go-relay/1` registration proof:
- * `base64urlNoPad(HMAC-SHA256(X25519(hostPriv, serverPub), "dsh-go-relay/1:register:" + nonce + ":" + publicKey))`.
+ * Computes the `kacrai-relay/1` registration proof:
+ * `base64urlNoPad(HMAC-SHA256(X25519(hostPriv, serverPub), "kacrai-relay/1:register:" + nonce + ":" + publicKey))`.
  */
 export function computeRelayProof({ privateKey, serverPublicKey, nonce, publicKey }) {
   const priv = typeof privateKey === 'string' ? Buffer.from(privateKey, 'base64url') : Buffer.from(privateKey);
@@ -135,7 +135,7 @@ export function computeRelayProof({ privateKey, serverPublicKey, nonce, publicKe
   }
   const shared = dh(priv, serverPub);
   return createHmac('sha256', shared)
-    .update(`dsh-go-relay/1:register:${nonce}:${pubStr}`)
+    .update(`kacrai-relay/1:register:${nonce}:${pubStr}`)
     .digest('base64url');
 }
 
@@ -559,7 +559,7 @@ export class RelayClient extends EventEmitter {
 }
 
 /**
- * Dials a host through a `dsh-go-relay/1` server and returns a ready Node `Duplex`
+ * Dials a host through a `kacrai-relay/1` server and returns a ready Node `Duplex`
  * carrying raw binary frames for the Noise IK handshake.
  */
 export function dialRelay({ relayUrl, targetPublicKey, auth, timeoutMs = 15_000 }) {

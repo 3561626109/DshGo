@@ -9,7 +9,7 @@ void main() {
       expect(clean('a@b.test+tea@c.test'), '••••••');
       expect(clean('$prose 盆边.cha+信@小院.example。'), '$prose •••。');
       expect(clean('$prose WWW.FERN.EXAMPLE/path。'), '$prose •••。');
-      expect(clean('$prose DshGo://post/1。'), '$prose •••。');
+      expect(clean('$prose KacrAi://post/1。'), '$prose •••。');
     }
   });
 

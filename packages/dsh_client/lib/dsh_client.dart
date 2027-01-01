@@ -43,7 +43,7 @@ export 'src/custom_mcp_api.dart';
 export 'src/deliverables.dart';
 export 'src/deepseek_import_api.dart';
 export 'src/device_hub_api.dart';
-export 'src/dsh_go_api.dart';
+export 'src/kacrai_api.dart';
 export 'src/dsbot_api.dart';
 export 'src/engine_settings_api.dart';
 export 'src/editors_api.dart';

@@ -49,7 +49,7 @@ import 'native_taps.dart';
   return (scope: scope, sessionId: sessionId, backend: backend, plugins: plugins, messageId: messageId);
 }
 
-void _dispatch(NativeComposerScope scope, NativeAction action, DshGoScope target, String? text) {
+void _dispatch(NativeComposerScope scope, NativeAction action, KacrAiScope target, String? text) {
   // The message's own context may be gone by now (the list rebuilt or the
   // menu/toolbar closed); the chat screen's stays.
   final host = scope.host.context;
@@ -67,7 +67,7 @@ List<MenuGroup> _menuGroups(
   if (resolved == null) return const [];
   final (:scope, :sessionId, :backend, :plugins, :messageId) = resolved;
   final ref = scope.ref;
-  final target = DshGoScope(sessionId: sessionId, messageId: messageId, backend: backend == 'dsh' ? null : backend);
+  final target = KacrAiScope(sessionId: sessionId, messageId: messageId, backend: backend == 'dsh' ? null : backend);
   final groups = <MenuGroup>[];
   for (final plugin in plugins) {
     final actions = [
@@ -120,7 +120,7 @@ List<ContextMenuButtonItem> nativeSelectionToolbarItems(
   final resolved = _resolve(context, resolveMessageId);
   if (resolved == null) return const [];
   final (:scope, :sessionId, :backend, :plugins, :messageId) = resolved;
-  final target = DshGoScope(sessionId: sessionId, messageId: messageId, backend: backend == 'dsh' ? null : backend);
+  final target = KacrAiScope(sessionId: sessionId, messageId: messageId, backend: backend == 'dsh' ? null : backend);
   return [
     for (final plugin in plugins)
       for (final action in plugin.messageActions)

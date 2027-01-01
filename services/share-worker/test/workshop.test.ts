@@ -125,7 +125,7 @@ it('binds idempotency, GitHub identity and metadata without retaining the token'
   const [origin, init] = vi.mocked(fetch).mock.calls[0]!;
   expect(origin).toBe('https://api.github.com/user'); expect(init?.redirect).toBe('manual');
   expect(init?.headers).toEqual({ Authorization: 'Bearer synthetic_github_token', Accept: 'application/vnd.github+json',
-    'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'dshgo-workshop' });
+    'X-GitHub-Api-Version': '2022-11-28', 'User-Agent': 'kacrai-workshop' });
   expect(JSON.stringify(f.state())).not.toContain('synthetic_github_token');
   const owner = { accountOrigin: 'https://github.com', accountId: 42, username: 'synthetic-42' };
   expect(f.state().submissions[0].owner).toEqual(owner); expect((await same.json() as any).submission.owner).toEqual(owner);

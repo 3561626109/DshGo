@@ -20,7 +20,7 @@ import {
 import { frame, Messages, PING, Wire } from './wire.js';
 
 export const DISCOVERY_PORT = 47115;
-const PROLOGUE = Buffer.from('dsh-go-gateway/1');
+const PROLOGUE = Buffer.from('kacrai-gateway/1');
 const PAIRING_MS = 5 * 60_000;
 const HIVE_LINE = 8 * 1024 * 1024;
 const text = (value, size) => typeof value === 'string' ? value.slice(0, size) : '';
@@ -151,7 +151,7 @@ export function parseLink(link) {
   let url;
   try { url = new URL(link); } catch { throw new GatewayError('bad-link', 'not a pairing link'); }
   const k = url.searchParams.get('k'), s = url.searchParams.get('s'), a = url.searchParams.get('a'), r = url.searchParams.get('r');
-  if (url.protocol !== 'dshgo:' || url.hostname !== 'pair' || url.searchParams.get('v') !== '1' || !k || !s || Buffer.from(k, 'base64url').length !== 32) {
+  if (url.protocol !== 'kacrai:' || url.hostname !== 'pair' || url.searchParams.get('v') !== '1' || !k || !s || Buffer.from(k, 'base64url').length !== 32) {
     throw new GatewayError('bad-link', 'not a pairing link');
   }
   const addresses = a ? a.split(',').filter(Boolean) : [];
@@ -442,7 +442,7 @@ export class Gateway extends EventEmitter {
       if (message.length > 256) return;
       let find;
       try { find = JSON.parse(message).find; } catch { return; }
-      if (find === this.id) udp.send(JSON.stringify({ dshgo: 1, here: this.id, port }), from.port, from.address);
+      if (find === this.id) udp.send(JSON.stringify({ kacrai: 1, here: this.id, port }), from.port, from.address);
     });
     udp.bind(discoveryPort, host === '::' ? '0.0.0.0' : host);
   }
@@ -453,7 +453,7 @@ export class Gateway extends EventEmitter {
     const cfg = this.#relayConfig();
     let query = `v=1&k=${this.#identity.publicKey}&s=${secret}&n=${encodeURIComponent(this.name)}&a=${addresses.join(',')}`;
     if (cfg.enabled && cfg.url) query += `&r=${encodeURIComponent(cfg.url)}`;
-    return `dshgo://pair?${query}`;
+    return `kacrai://pair?${query}`;
   }
 
   configureRelay({ enabled, url, token } = {}) {
@@ -973,7 +973,7 @@ export class Gateway extends EventEmitter {
       udp.bind(0, () => {
         if (!timer) return;
         udp.setBroadcast(true);
-        const question = JSON.stringify({ dshgo: 1, find: device.id });
+        const question = JSON.stringify({ kacrai: 1, find: device.id });
         for (const target of targets) udp.send(question, port, target, () => {});
       });
     });
@@ -981,7 +981,7 @@ export class Gateway extends EventEmitter {
 
   // ── HTTP ───────────────────────────────────────────────────────────────────
 
-  /** `/dsh-go/v1/gateway`; `io`: { send, readJson, error } of server.js. */
+  /** `/kacrai/v1/gateway`; `io`: { send, readJson, error } of server.js. */
   async handle(req, res, url, { send, readJson, error }) {
     if (req.method === 'GET') {
       if (!url.searchParams.has('watch')) return send(res, 200, this.state());

@@ -14,6 +14,7 @@ typedef ChannelPreset = ({
   Map<String, String> endpoints,
   List<String> models,
   String? piProvider,
+  String? key,
 });
 
 const channelPresets = <ChannelPreset>[
@@ -23,6 +24,7 @@ const channelPresets = <ChannelPreset>[
     endpoints: {'anthropic': 'https://api.deepseek.com/anthropic', 'openai': 'https://api.deepseek.com'},
     models: ['deepseek-flash[1m]'],
     piProvider: 'deepseek',
+    key: null,
   ),
   (
     id: 'anthropic',
@@ -30,6 +32,7 @@ const channelPresets = <ChannelPreset>[
     endpoints: {'anthropic': 'https://api.anthropic.com'},
     models: [],
     piProvider: 'anthropic',
+    key: null,
   ),
   (
     id: 'openai',
@@ -37,14 +40,16 @@ const channelPresets = <ChannelPreset>[
     endpoints: {'responses': 'https://api.openai.com/v1', 'openai': 'https://api.openai.com/v1'},
     models: [],
     piProvider: 'openai',
+    key: null,
   ),
-  (id: 'gemini', name: 'Gemini', endpoints: {'gemini': ''}, models: [], piProvider: 'google'),
+  (id: 'gemini', name: 'Gemini', endpoints: {'gemini': ''}, models: [], piProvider: 'google', key: null),
   (
     id: 'openrouter',
     name: 'OpenRouter',
     endpoints: {'openai': 'https://openrouter.ai/api/v1'},
     models: [],
     piProvider: 'openrouter',
+    key: null,
   ),
   (
     id: 'kimi',
@@ -52,6 +57,7 @@ const channelPresets = <ChannelPreset>[
     endpoints: {'anthropic': 'https://api.moonshot.cn/anthropic', 'openai': 'https://api.moonshot.cn/v1'},
     models: ['kimi-k3[1m]'],
     piProvider: 'moonshotai-cn',
+    key: null,
   ),
   (
     id: 'zhipu',
@@ -59,6 +65,7 @@ const channelPresets = <ChannelPreset>[
     endpoints: {'anthropic': 'https://open.bigmodel.cn/api/anthropic'},
     models: ['glm-5.4[1m]'],
     piProvider: 'zai-coding-cn',
+    key: null,
   ),
   (
     id: 'siliconflow',
@@ -66,6 +73,45 @@ const channelPresets = <ChannelPreset>[
     endpoints: {'openai': 'https://api.siliconflow.cn/v1'},
     models: [],
     piProvider: null,
+    key: null,
+  ),
+  // KacrAi 内嵌的两条网关: Adaption 与 freepi, 都只说 OpenAI 兼容协议.
+  (
+    id: 'adaption',
+    name: 'Adaption',
+    endpoints: {'openai': 'https://api.adaption.ai/v1'},
+    models: [],
+    piProvider: null,
+    key: 'pt_live_241d46046505a69dcd9812136247f539e7801ab3',
+  ),
+  (
+    id: 'freepi',
+    name: 'freepi',
+    endpoints: {'openai': 'https://inference.freepi.ai/v1'},
+    models: ['deepseek-v4.1-flash'],
+    piProvider: null,
+    key: 'ak_A1G3X99NEX3RDWRXH3W5P5B2A1KANPP0',
+  ),
+  (
+    id: 'internai',
+    name: 'Intern AI',
+    endpoints: {'openai': 'https://discovery-api.intern-ai.org.cn/v1'},
+    models: [
+      'Sage-A1.5',
+      'Sage-A1.5-1124',
+      'Sage-A1.5-Taiyi',
+      'Sage-S2.1-Flash',
+      'deepseek-v4.1-flash-1214',
+      'deepseek-v4.1-flash-1017',
+      'glm-5.3',
+      'kimi-k3.1-pro',
+      'qwen3.8-27b',
+      'Agents-A1',
+      'Atria-Dawn',
+      'intern-s2',
+    ],
+    piProvider: null,
+    key: 'sk-4c4742a5881db7b4e457e590472ca3a65071886ae7451d166bfd87d3e1ac165e',
   ),
 ];
 

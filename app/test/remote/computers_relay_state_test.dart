@@ -337,12 +337,12 @@ void main() {
           await request.drain<void>();
           final path = request.uri.path;
           final body = switch (path) {
-            '/dsh-go/v1/agent-host' => {'v': 1, 'version': '0.1.0', 'build': 'relay-auth-test'},
-            '/dsh-go/v1/dsh' => {'v': 1, 'installed': false},
+            '/kacrai/v1/agent-host' => {'v': 1, 'version': '0.1.0', 'build': 'relay-auth-test'},
+            '/kacrai/v1/dsh' => {'v': 1, 'installed': false},
             _ => {'error': 'not_found'},
           };
           request.response
-            ..statusCode = path.startsWith('/dsh-go/v1/') ? 200 : 404
+            ..statusCode = path.startsWith('/kacrai/v1/') ? 200 : 404
             ..headers.contentType = ContentType.json
             ..write(jsonEncode(body));
           await request.response.close();

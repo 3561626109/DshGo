@@ -5,7 +5,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-zh-dark.webp">
-    <img src="docs/assets/hero-zh-light.webp" alt="DSH Go：你的 AI Agent，手机和电脑一起用" width="100%">
+    <img src="docs/assets/hero-zh-light.webp" alt="KacrAi：你的 AI Agent，手机和电脑一起用" width="100%">
   </picture>
 </p>
 
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ccch1mneyyy/dsh-go/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
+  <a href="https://github.com/ccch1mneyyy/kacrai/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
   <a href="app/ios/README.md"><img alt="iOS 15+" src="https://img.shields.io/badge/iOS-15%2B-4B67B4?style=flat-square&logo=apple&logoColor=white&labelColor=2B3245"></a>
   <a href="app/ohos/README.md"><img alt="HarmonyOS 7+" src="https://img.shields.io/badge/HarmonyOS-7%2B-4B67B4?style=flat-square&labelColor=2B3245"></a>
   <a href="docs/design/desktop.md"><img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-4B67B4?style=flat-square&logo=windows&logoColor=white&labelColor=2B3245"></a>
@@ -26,12 +26,12 @@
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/319451"><img src="https://trendshift.io/api/badge/trendshift/repositories/319451/daily" alt="DSH Go：Trendshift 全语言日榜第一（2026-10-30）" width="240" height="53"></a>
+  <a href="https://trendshift.io/repositories/319451"><img src="https://trendshift.io/api/badge/trendshift/repositories/319451/daily" alt="KacrAi：Trendshift 全语言日榜第一（2026-10-30）" width="240" height="53"></a>
 </p>
 
 <a id="download"></a>
 <p align="center">
-  <a href="https://github.com/ccch1mneyyy/dsh-go/releases/latest"><img alt="从 GitHub Releases 下载" src="https://img.shields.io/badge/GitHub%20Releases-%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E5%8C%85-4B67B4?style=for-the-badge&logo=github&logoColor=white&labelColor=2B3245"></a>&emsp;<a href="https://go.chimneys.ai/download"><img alt="从官网下载" src="https://img.shields.io/badge/go.chimneys.ai-%E5%AE%98%E7%BD%91%E4%B8%8B%E8%BD%BD-4B67B4?style=for-the-badge&labelColor=2B3245"></a>&emsp;<a href="https://github.com/ccch1mneyyy/dsh-go/stargazers"><img alt="GitHub Star 数" src="https://img.shields.io/github/stars/ccch1mneyyy/dsh-go?style=for-the-badge&logo=github&label=Star&color=4B67B4&labelColor=2B3245"></a>
+  <a href="https://github.com/ccch1mneyyy/kacrai/releases/latest"><img alt="从 GitHub Releases 下载" src="https://img.shields.io/badge/GitHub%20Releases-%E4%B8%8B%E8%BD%BD%E5%AE%89%E8%A3%85%E5%8C%85-4B67B4?style=for-the-badge&logo=github&logoColor=white&labelColor=2B3245"></a>&emsp;<a href="https://go.chimneys.ai/download"><img alt="从官网下载" src="https://img.shields.io/badge/go.chimneys.ai-%E5%AE%98%E7%BD%91%E4%B8%8B%E8%BD%BD-4B67B4?style=for-the-badge&labelColor=2B3245"></a>&emsp;<a href="https://github.com/ccch1mneyyy/kacrai/stargazers"><img alt="GitHub Star 数" src="https://img.shields.io/github/stars/ccch1mneyyy/kacrai?style=for-the-badge&logo=github&label=Star&color=4B67B4&labelColor=2B3245"></a>
 </p>
 
 <p align="center">
@@ -118,12 +118,12 @@
 
 ## 安装
 
-- **Android（8.0+）**：在 [GitHub Releases](https://github.com/ccch1mneyyy/dsh-go/releases/latest) 或[官网下载页](https://go.chimneys.ai/download)下 `arm64` APK（支持应用内更新）。
+- **Android（8.0+）**：在 [GitHub Releases](https://github.com/ccch1mneyyy/kacrai/releases/latest) 或[官网下载页](https://go.chimneys.ai/download)下 `arm64` APK（支持应用内更新）。
 - **iOS（15.0+）**：在 Releases 下 `*-ios-unsigned.ipa` 自签安装，或按 [app/ios/README.md](app/ios/README.md) 自己编。
 - **鸿蒙（7.0 / API 26+）**：在 Releases 下 `*-ohos-unsigned.hap` 签名旁加载（[首次上机指南](docs/design/harmonyos/first-device.md) · [app/ohos/README.md](app/ohos/README.md)）。
-- **Windows（x64）**：在 Releases 下 `dsh-go-windows-x64-*.zip`，解压就能跑（自带 Node 22 和 VC++ 运行库，手机扫码即可局域网配对）。
-- **macOS（13 及以上）**：下载 `dsh-go-macos-arm64-*.dmg`（Apple 芯片）或 `dsh-go-macos-x64-*.dmg`（Intel），把 DSH Go 拖进「应用程序」。安装包没有经过 Apple 公证：第一次打开被拦后，到「系统设置 › 隐私与安全性」点**仍要打开**。自带 Node 22 与 npm，支持应用内更新。
-- **Linux（x64）**：下载单文件一键运行包 `dsh-go-linux-x64-*.AppImage`（赋予可执行权限后双击或直接运行，自带 Node 22 与托盘/密钥运行库，无需 `libfuse2`）；或解压 `dsh-go-linux-x64-*.tar.gz` 运行 `./dsh_go`（可选 `./install-linux.sh` 安装应用菜单启动器与图标）。
+- **Windows（x64）**：在 Releases 下 `kacrai-windows-x64-*.zip`，解压就能跑（自带 Node 22 和 VC++ 运行库，手机扫码即可局域网配对）。
+- **macOS（13 及以上）**：下载 `kacrai-macos-arm64-*.dmg`（Apple 芯片）或 `kacrai-macos-x64-*.dmg`（Intel），把 KacrAi 拖进「应用程序」。安装包没有经过 Apple 公证：第一次打开被拦后，到「系统设置 › 隐私与安全性」点**仍要打开**。自带 Node 22 与 npm，支持应用内更新。
+- **Linux（x64）**：下载单文件一键运行包 `kacrai-linux-x64-*.AppImage`（赋予可执行权限后双击或直接运行，自带 Node 22 与托盘/密钥运行库，无需 `libfuse2`）；或解压 `kacrai-linux-x64-*.tar.gz` 运行 `./kacrai`（可选 `./install-linux.sh` 安装应用菜单启动器与图标）。
 
 首次打开可以选**本机运行**、**连远程主机**或**只用酒馆**，后两种不用装本机环境。
 
@@ -134,7 +134,7 @@
 - **Android**（Linux x86_64，前置依赖看 [CONTRIBUTING.md](CONTRIBUTING.md)）：
 
 ```bash
-git clone https://github.com/ccch1mneyyy/dsh-go.git && cd dsh-go
+git clone https://github.com/ccch1mneyyy/kacrai.git && cd kacrai
 bash tooling/setup-toolchain.sh && source tooling/env.sh
 bash runtime/build-runtime.sh arm64-v8a
 bash tooling/build-apk.sh -f arm64 --no-companion
@@ -144,7 +144,7 @@ bash tooling/build-apk.sh -f arm64 --no-companion
 - **鸿蒙**：见 [app/ohos/README.md](app/ohos/README.md) 和[首次上机指南](docs/design/harmonyos/first-device.md)。
 - **Windows 桌面端**：见 `tooling/build-desktop.ps1` 和 [docs/design/desktop.md](docs/design/desktop.md)。
 - **macOS 桌面端**：装好 Flutter 3.47.7 与 Xcode 后运行 `tooling/build-desktop-macos.sh --out dist`，每种芯片各出一个 `.dmg`（详见 [docs/design/desktop.md](docs/design/desktop.md)）。
-- **Linux 桌面端（x64）**：按 [CONTRIBUTING.md](CONTRIBUTING.md) 安装 GTK3 等构建依赖后运行 `tooling/build-desktop-linux.sh --out dist`，直接运行 `dsh-go-linux-x64-*.AppImage`（或解压 `.tar.gz` 运行 `./dsh_go`；详见 [docs/design/desktop.md](docs/design/desktop.md)）。
+- **Linux 桌面端（x64）**：按 [CONTRIBUTING.md](CONTRIBUTING.md) 安装 GTK3 等构建依赖后运行 `tooling/build-desktop-linux.sh --out dist`，直接运行 `kacrai-linux-x64-*.AppImage`（或解压 `.tar.gz` 运行 `./kacrai`；详见 [docs/design/desktop.md](docs/design/desktop.md)）。
 
 </details>
 
@@ -152,7 +152,8 @@ bash tooling/build-apk.sh -f arm64 --no-companion
 <summary><b>常见问题</b></summary>
 <br>
 
-- **是 DeepSeek 官方出的吗？收费吗？** 不是。DSH Go 是免费开源的社区客户端，基于 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 开发；模型请求直连你自己配的提供方，按提供方计费。
+- **内嵌了哪些网关？** 渠道表单内置 Adaption、freepi、Intern AI 预设；Kacr（破甲中转站）地址卡片在「全部渠道 → 网关」。Adaption 和 freepi 只支持 OpenAI 兼容的 `/v1`。
+- **是 DeepSeek 官方出的吗？收费吗？** 不是。KacrAi 是免费开源的社区客户端，基于 [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) 开发；模型请求直连你自己配的提供方，按提供方计费。
 - **一定要装本机引擎吗？** 不用。可以直接通过 SSH、DSH Remote 或 Windows / macOS / Linux 桌面端局域网网关连电脑；电脑没装 DSH 也能经 SSH 直接部署独立 Agent 主机。
 - **用不上伙伴小屋、酒馆或桌宠怎么办？** 去 **设置 › 界面 › 精简模式** 按项关掉就行，本地数据和记忆不会丢，想用再开。
 - **隐私和统计怎么处理？** 模型请求只发给你自己配的提供方。匿名聚合统计可以在 **设置 › 隐私与分享** 随时关掉（鸿蒙默认关闭不上报），绝不含对话、提示词、密钥或文件。更多看[常见问题](docs/guide/zh/11-faq.md)。
@@ -165,7 +166,7 @@ AI 回答和工具执行可能会出错，也可能被外部网页或文件里�
 
 ## 社区与参与贡献
 
-目前暂不收外部 PR，有 bug 或建议欢迎去 [Issues](https://github.com/ccch1mneyyy/dsh-go/issues) 提（[CONTRIBUTING.md](CONTRIBUTING.md)）。写插件可以看[插件教程](docs/plugins/README.md)和 [SDK](sdk/plugin-kit/README.md)；安全问题请按 [SECURITY.md](SECURITY.md) 私密报告。
+目前暂不收外部 PR，有 bug 或建议欢迎去 [Issues](https://github.com/ccch1mneyyy/kacrai/issues) 提（[CONTRIBUTING.md](CONTRIBUTING.md)）。写插件可以看[插件教程](docs/plugins/README.md)和 [SDK](sdk/plugin-kit/README.md)；安全问题请按 [SECURITY.md](SECURITY.md) 私密报告。
 
 <a id="community"></a>
 
@@ -173,14 +174,14 @@ AI 回答和工具执行可能会出错，也可能被外部网页或文件里�
 - **姊妹项目**：**[DSH-TUI](https://tui.chimneys.ai/)**（[GitHub](https://github.com/ccch1mneyyy/dsh-TUI)）—— 同一作者的 DeepSeek Harness 终端界面。
 
 <p align="center">
-  <a href="https://qm.qq.com/q/OEy2RqZnqY"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/qr-qq-zh-dark.webp"><img src="docs/assets/qr-qq-zh-light.webp" width="260" alt="QQ 群 DSH-Go！！，群号 1132118290"></picture></a>&emsp;&emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/qr-wechat-zh-dark.webp"><img src="docs/assets/qr-wechat-zh-light.webp" width="260" alt="微信群 DSHGo 2群"></picture>
+  <a href="https://qm.qq.com/q/OEy2RqZnqY"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/qr-qq-zh-dark.webp"><img src="docs/assets/qr-qq-zh-light.webp" width="260" alt="QQ 群 DSH-Go！！，群号 1132118290"></picture></a>&emsp;&emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/qr-wechat-zh-dark.webp"><img src="docs/assets/qr-wechat-zh-light.webp" width="260" alt="微信群 KacrAi 2群"></picture>
 </p>
 
 ## 授权与致谢
 
 - **代码许可**：主体采用 [AGPL-3.0](LICENSE)，`sdk/` 和 `examples/` 采用 **MIT**，第三方声明见 [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)。
-- **品牌与素材**：DSH Go 名称、标识及 Deepy / 鲸娘形象不在 AGPL 授权范围内，发修改版请换用自己的名称和素材（[ASSETS.md](ASSETS.md)）。
-- **衍生发布**：欢迎 fork 学习或自用；若要发布衍生产品，请提前通过 [Issues](https://github.com/ccch1mneyyy/dsh-go/issues) 或[社区](#community)联系原作者 [ccch1mneyyy](https://github.com/ccch1mneyyy) 并标注本仓库。
+- **品牌与素材**：KacrAi 名称、标识及 Deepy / 鲸娘形象不在 AGPL 授权范围内，发修改版请换用自己的名称和素材（[ASSETS.md](ASSETS.md)）。
+- **衍生发布**：欢迎 fork 学习或自用；若要发布衍生产品，请提前通过 [Issues](https://github.com/ccch1mneyyy/kacrai/issues) 或[社区](#community)联系原作者 [ccch1mneyyy](https://github.com/ccch1mneyyy) 并标注本仓库。
 - **致谢**：[DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)、[DSH-TUI](https://github.com/ccch1mneyyy/dsh-TUI)、[ds-harness-remote](https://github.com/liguobao/ds-harness-remote)。
 
-<p align="center"><sub>DSH Go 是社区开发的非官方客户端，与 DeepSeek 没有关联，也不代表 DeepSeek。</sub></p>
+<p align="center"><sub>KacrAi 是社区开发的非官方客户端，与 DeepSeek 没有关联，也不代表 DeepSeek。</sub></p>

@@ -115,8 +115,8 @@ jobs:
       - name: Verify AppImage and archive contents
         run: |
           shopt -s nullglob
-          archives=(dist/dsh-go-linux-x64-*.tar.gz)
-          appimages=(dist/dsh-go-linux-x64-*.AppImage)
+          archives=(dist/kacrai-linux-x64-*.tar.gz)
+          appimages=(dist/kacrai-linux-x64-*.AppImage)
           test "${#archives[@]}" -eq 1
           test "${#appimages[@]}" -eq 1
           archive="${archives[0]}"
@@ -131,7 +131,7 @@ jobs:
           test -n "$root_dir"
 
           for rel in \
-            dsh_go \
+            kacrai \
             lib/libapp.so \
             lib/libflutter_linux_gtk.so \
             lib/libsqlite3.so \
@@ -149,7 +149,7 @@ jobs:
             data/node/VERSION \
             data/flutter_assets/NativeAssetsManifest.json \
             data/flutter_assets/desktop/app_icon.png \
-            dsh-go.desktop \
+            kacrai.desktop \
             install-linux.sh; do
             grep -qxF "${root_dir}/${rel}" "$listing" || {
               echo "::error::missing expected archive entry: ${root_dir}/${rel}"
@@ -157,7 +157,7 @@ jobs:
             }
           done
 
-          for rel in dsh_go data/node/node install-linux.sh; do
+          for rel in kacrai data/node/node install-linux.sh; do
             awk -v target="${root_dir}/${rel}" '$1 ~ /^-..x..x..x$/ && $NF == target { found=1 } END { exit !found }' "$verbose" || {
               echo "::error::expected executable mode on archive entry: ${root_dir}/${rel}"
               exit 1
@@ -186,10 +186,10 @@ jobs:
           (cd "$extract_work" && "$GITHUB_WORKSPACE/$appimage" --appimage-extract >/dev/null)
           appdir="$extract_work/squashfs-root"
           test -x "$appdir/AppRun"
-          test -f "$appdir/io.github.ccch1mneyyy.dsh_go.desktop"
-          test -f "$appdir/io.github.ccch1mneyyy.dsh_go.png"
+          test -f "$appdir/io.github.ccch1mneyyy.kacrai.desktop"
+          test -f "$appdir/io.github.ccch1mneyyy.kacrai.png"
           test -L "$appdir/.DirIcon"
-          desktop-file-validate "$appdir/io.github.ccch1mneyyy.dsh_go.desktop"
+          desktop-file-validate "$appdir/io.github.ccch1mneyyy.kacrai.desktop"
 
           # Purge host libayatana-* / libdbusmenu-* to prove bundled $ORIGIN libs work standalone.
           sudo apt-get purge -y \
@@ -202,7 +202,7 @@ jobs:
 
           # Verify every bundled plugin & system library resolves with zero missing libs and picks
           # bundled copies from inside AppDir/usr/bin/lib (not host /usr/lib) without LD_LIBRARY_PATH.
-          for bin in "$appdir/usr/bin/dsh_go" "$appdir/usr/bin/lib"/*.so*; do
+          for bin in "$appdir/usr/bin/kacrai" "$appdir/usr/bin/lib"/*.so*; do
             [[ -f "$bin" ]] || continue
             base=$(basename "$bin")
             case "$base" in
@@ -227,7 +227,7 @@ jobs:
           python3 - "$appdir/usr/bin" <<'PY'
           import pathlib, re, sys
           root = pathlib.Path(sys.argv[1])
-          targets = [root / "dsh_go", root / "data/node/node", *sorted((root / "lib").glob("*.so*"))]
+          targets = [root / "kacrai", root / "data/node/node", *sorted((root / "lib").glob("*.so*"))]
           for p in targets:
             if not p.is_file() or p.name in ("libapp.so", "libdartjni.so"):
               continue
@@ -237,24 +237,24 @@ jobs:
             assert mx <= (2, 35, 99), f"{p.name} requires GLIBC {mx} > 2.35"
           PY
 
-          # Smoke-test real AppRun persistent Node staging using a throwaway copy with stubbed dsh_go.
+          # Smoke-test real AppRun persistent Node staging using a throwaway copy with stubbed kacrai.
           apprun_work="$RUNNER_TEMP/apprun-smoke"
           rm -rf "$apprun_work"
           mkdir -p "$apprun_work/AppDir/usr/bin/data/node" "$apprun_work/home"
           cp "$appdir/AppRun" "$apprun_work/AppDir/AppRun"
           cp "$appdir/usr/bin/data/node/node" "$apprun_work/AppDir/usr/bin/data/node/node"
           cp "$appdir/usr/bin/data/node/VERSION" "$apprun_work/AppDir/usr/bin/data/node/VERSION"
-          cat > "$apprun_work/AppDir/usr/bin/dsh_go" <<'STUB'
+          cat > "$apprun_work/AppDir/usr/bin/kacrai" <<'STUB'
           #!/usr/bin/env bash
           set -euo pipefail
           printf 'NODE=%s\n' "${DSH_BUNDLED_NODE:-}"
           "$DSH_BUNDLED_NODE" --version
           PATH="$(dirname "$DSH_BUNDLED_NODE")" node --version
           STUB
-          chmod 0755 "$apprun_work/AppDir/usr/bin/dsh_go"
-          smoke_out=$(HOME="$apprun_work/home" APPIMAGE="/tmp/dsh-go-test.AppImage" "$apprun_work/AppDir/AppRun")
+          chmod 0755 "$apprun_work/AppDir/usr/bin/kacrai"
+          smoke_out=$(HOME="$apprun_work/home" APPIMAGE="/tmp/kacrai-test.AppImage" "$apprun_work/AppDir/AppRun")
           printf '%s\n' "$smoke_out"
-          printf '%s\n' "$smoke_out" | grep -qxF "NODE=$apprun_work/home/.dsh-go/runtime/node-${NODE_LINUX_VERSION}/node"
+          printf '%s\n' "$smoke_out" | grep -qxF "NODE=$apprun_work/home/.kacrai/runtime/node-${NODE_LINUX_VERSION}/node"
           test "$(printf '%s\n' "$smoke_out" | grep -cxF "v${NODE_LINUX_VERSION}")" -eq 2
 
           printf '%s: %s bytes\n' "$(basename "$appimage")" "$(wc -c < "$appimage")" >> "$GITHUB_STEP_SUMMARY"
@@ -263,8 +263,8 @@ jobs:
       - name: Upload Linux x64 desktop AppImage
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: dsh-go-linux-x64-appimage
-          path: dist/dsh-go-linux-x64-*.AppImage
+          name: kacrai-linux-x64-appimage
+          path: dist/kacrai-linux-x64-*.AppImage
           if-no-files-found: error
           compression-level: 0
           retention-days: 14
@@ -272,8 +272,8 @@ jobs:
       - name: Upload Linux x64 desktop tarball
         uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: dsh-go-linux-x64
-          path: dist/dsh-go-linux-x64-*.tar.gz
+          name: kacrai-linux-x64
+          path: dist/kacrai-linux-x64-*.tar.gz
           if-no-files-found: error
           compression-level: 0
           retention-days: 14

@@ -155,7 +155,7 @@ void main() {
         ),
       ]),
     )
-      ..answer = (inv) => DshGoInvokeResult.fromJson({
+      ..answer = (inv) => KacrAiInvokeResult.fromJson({
         'effects': [
           {'type': 'insert', 'text': '来自 ${inv.scope.sessionId}'},
         ],
@@ -170,7 +170,7 @@ void main() {
     expect(bridge.invocations, hasLength(1));
     final call = bridge.invocations.single;
     expect((call.pkg, call.id, call.surface), ('toolbox', 'export', 'session.actions'));
-    expect(call.scope, const DshGoScope(sessionId: 's2'));
+    expect(call.scope, const KacrAiScope(sessionId: 's2'));
     expect(harness.container.read(composerInsertProvider), const ComposerInsert(token: '来自 s2', sessionId: 's2'));
     expect(harness.closedCount(), 1);
     expect(tester.takeException(), isNull);
@@ -179,8 +179,8 @@ void main() {
   testWidgets('isolates busy state per session so the same session.actions item can run on another tile', (
     tester,
   ) async {
-    final first = Completer<DshGoInvokeResult>();
-    final second = Completer<DshGoInvokeResult>();
+    final first = Completer<KacrAiInvokeResult>();
+    final second = Completer<KacrAiInvokeResult>();
     final bridge = FakeBridge(
       contributions([
         _sessionPlugin(
@@ -225,8 +225,8 @@ void main() {
     expect(bridge.invocations.map((i) => i.scope.sessionId), ['s1', 's2']);
     expect(harness.container.read(nativeWorkProvider.notifier).busy(keyS2), isTrue);
 
-    first.complete(const DshGoInvokeResult());
-    second.complete(const DshGoInvokeResult());
+    first.complete(const KacrAiInvokeResult());
+    second.complete(const KacrAiInvokeResult());
     await tester.pumpAndSettle();
     expect(harness.container.read(nativeWorkProvider.notifier).busy(keyS1), isFalse);
     expect(harness.container.read(nativeWorkProvider.notifier).busy(keyS2), isFalse);
@@ -262,7 +262,7 @@ void main() {
 
   testWidgets('keeps context and ref mounted for async invoke effects even after mobile drawer hides', (tester) async {
     usePhoneView(tester);
-    final answer = Completer<DshGoInvokeResult>();
+    final answer = Completer<KacrAiInvokeResult>();
     final bridge = FakeBridge(
       contributions([
         _sessionPlugin(
@@ -319,14 +319,14 @@ void main() {
     await tester.pumpAndSettle();
     await tester.tap(find.byKey(const ValueKey('drawer-session-action|toolbox|export')));
     await tester.pumpAndSettle();
-    expect(bridge.invocations.single.scope, const DshGoScope(sessionId: 's2'));
+    expect(bridge.invocations.single.scope, const KacrAiScope(sessionId: 's2'));
 
     // Simulate mobile drawer closing (Visibility maintainState: true) while invoke is still in flight.
     open.value = false;
     await tester.pumpAndSettle();
 
     answer.complete(
-      DshGoInvokeResult.fromJson({
+      KacrAiInvokeResult.fromJson({
         'effects': [
           {'type': 'insert', 'text': '关闭抽屉后到达'},
         ],

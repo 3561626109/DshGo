@@ -1,8 +1,8 @@
 {
-  "name": "dsh-go-gateway-relay-cloudflare",
+  "name": "kacrai-gateway-relay-cloudflare",
   "version": "1.0.0",
   "private": true,
-  "description": "Cloudflare Workers + Durable Objects backend for dsh-go-relay/1",
+  "description": "Cloudflare Workers + Durable Objects backend for kacrai-relay/1",
   "type": "module",
   "engines": {
     "node": ">=22"

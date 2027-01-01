@@ -232,7 +232,7 @@ test('RelayServer omits iceServers when unconfigured and mints fresh TURN creden
 });
 
 test('CLI wires STUN/TURN env vars without leaking TURN_SECRET and rejects invalid schemes', async (t) => {
-  const binPath = fileURLToPath(new URL('../bin/dsh-go-relay.js', import.meta.url));
+  const binPath = fileURLToPath(new URL('../bin/kacrai-relay.js', import.meta.url));
   const turnSecret = 'cli-turn-secret-never-appear-in-logs';
   const child = spawn(process.execPath, [binPath], {
     env: {

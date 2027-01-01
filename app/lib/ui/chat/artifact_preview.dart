@@ -451,7 +451,7 @@ class _ArtifactPreviewPageState extends ConsumerState<ArtifactPreviewPage> {
       officeToPdf: files.canConvertOffice,
       extraBuilder: (sheet) => NativeContextActionGroups(
         surface: NativeSurface.artifactsActions,
-        scope: DshGoScope(
+        scope: KacrAiScope(
           sessionId: widget.sessionId,
           path: artifact.path,
           artifactId: nativeArtifactId(artifact),

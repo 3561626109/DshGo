@@ -1,7 +1,7 @@
 // Share links (docs/design/sharing.md).
 //
-//   dshgo://share/<kind>?p=<code>                app link, code inline
-//   dshgo://share/profile?gist=<id>&c=<sum>      a profile too large to inline
+//   kacrai://share/<kind>?p=<code>                app link, code inline
+//   kacrai://share/profile?gist=<id>&c=<sum>      a profile too large to inline
 //   <shareLandingUrl>#p=<code>                    the same on the landing page
 //   <shareLandingUrl>#gist=<id>&c=<sum>
 //
@@ -18,7 +18,7 @@ import 'share_models.dart';
 const shareLandingUrl = '$shareHostOrigin/share/';
 
 /// Previous landing addresses that the app still reads.
-const legacyShareLandingUrls = ['$legacyShareHostOrigin/share/', 'https://ccch1mneyyy.github.io/dsh-go/share/'];
+const legacyShareLandingUrls = ['$legacyShareHostOrigin/share/', 'https://ccch1mneyyy.github.io/kacrai/share/'];
 
 /// The current landing page first, then the old ones.
 const _landingUrls = [shareLandingUrl, ...legacyShareLandingUrls];
@@ -27,7 +27,7 @@ const _landingUrls = [shareLandingUrl, ...legacyShareLandingUrls];
 const shareLinkHost = 'share';
 
 /// Longest web link carried inline (comfortable in a QR code); a larger
-/// profile goes to a Gist or a `.dshgo` file.
+/// profile goes to a Gist or a `.kacrai` file.
 const maxInlineLinkChars = 1800;
 
 /// GitHub Gist ids are hex.
@@ -53,7 +53,7 @@ class ShareLink {
 
   bool get isGist => gistId != null;
 
-  /// `dshgo://share/…`.
+  /// `kacrai://share/…`.
   Uri get appLink => isGist
       ? Uri(
           scheme: appLinkScheme,

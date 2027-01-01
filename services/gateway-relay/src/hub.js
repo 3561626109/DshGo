@@ -1,4 +1,4 @@
-// Transport-agnostic state machine for dsh-go-relay/1.
+// Transport-agnostic state machine for kacrai-relay/1.
 // Only depends on a minimal WebSocket adapter ({ sendText, sendBinary, close, on, writableLength, closed })
 // so both the Node server and a future per-host Cloudflare Worker Durable Object share the same contract.
 import {

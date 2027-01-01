@@ -423,7 +423,7 @@ void main() {
         expect(args, {
           'endpoint': 'hello',
           'payload': {
-            'client': {'name': 'dsh-go', 'platform': 'android'},
+            'client': {'name': 'kacrai', 'platform': 'android'},
             'api': [1],
           },
         });

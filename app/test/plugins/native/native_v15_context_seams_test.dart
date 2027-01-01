@@ -45,8 +45,8 @@ Map<String, Object?> _v15Plugin(
   'issues': const [],
 };
 
-DshGoContributions _v15Contribs(List<Map<String, Object?>> plugins) =>
-    DshGoContributions.fromJson({'v': 1, 'bridge': '0.5.0', 'rev': 'ctx1', 'limits': {}, 'plugins': plugins})!;
+KacrAiContributions _v15Contribs(List<Map<String, Object?>> plugins) =>
+    KacrAiContributions.fromJson({'v': 1, 'bridge': '0.5.0', 'rev': 'ctx1', 'limits': {}, 'plugins': plugins})!;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -158,8 +158,8 @@ void main() {
           ),
         ]),
       );
-      // broken-plugin/bad intentionally missing from bridge.views -> triggers dsh-go/not-found.
-      bridge.views['metrics-plugin/summary'] = const DshGoView(
+      // broken-plugin/bad intentionally missing from bridge.views -> triggers kacrai/not-found.
+      bridge.views['metrics-plugin/summary'] = const KacrAiView(
         pkg: 'metrics-plugin',
         id: 'summary',
         rev: 'v1',
@@ -213,7 +213,7 @@ void main() {
       expect(inv.surface, 'overview.cards');
       expect(inv.id, 'summary');
       expect(inv.action, 'refresh-metrics');
-      expect(inv.scope, const DshGoScope(sessionId: 's1', backend: 'dsh'));
+      expect(inv.scope, const KacrAiScope(sessionId: 's1', backend: 'dsh'));
     });
   });
 
@@ -279,7 +279,7 @@ void main() {
       expect(inv.pkg, 'linter');
       expect(inv.surface, 'files.actions');
       expect(inv.id, 'analyze');
-      expect(inv.scope, const DshGoScope(sessionId: 's1', path: 'src/main.dart', backend: 'dsh'));
+      expect(inv.scope, const KacrAiScope(sessionId: 's1', path: 'src/main.dart', backend: 'dsh'));
 
       // Non-.dart file hides the .dart-only action while keeping extensionless action.
       await tester.tap(find.text('工作区'));
@@ -299,7 +299,7 @@ void main() {
       await tester.tap(find.byKey(const ValueKey('context-action|files.actions|linter|info')));
       await tester.pumpAndSettle();
       expect(bridge.invocations, hasLength(2));
-      expect(bridge.invocations.last.scope, const DshGoScope(sessionId: 's1', path: 'src', backend: 'dsh'));
+      expect(bridge.invocations.last.scope, const KacrAiScope(sessionId: 's1', path: 'src', backend: 'dsh'));
     });
   });
 
@@ -354,7 +354,7 @@ void main() {
       expect(inv.id, 'send-pdf');
       expect(
         inv.scope,
-        const DshGoScope(
+        const KacrAiScope(
           sessionId: 's1',
           path: '/work/report.pdf',
           artifactId: '17:/work/report.pdf',
@@ -406,7 +406,7 @@ void main() {
       expect(bridge.invocations, hasLength(1));
       expect(
         bridge.invocations.single.scope,
-        const DshGoScope(
+        const KacrAiScope(
           sessionId: 's1',
           path: '/work/notes.md',
           artifactId: '4:/work/notes.md',
@@ -520,7 +520,7 @@ void main() {
       expect(bridge.invocations, hasLength(1));
       final fileInv = bridge.invocations.single;
       expect(fileInv.surface, 'diff.actions');
-      expect(fileInv.scope, const DshGoScope(sessionId: 's1', path: 'lib/a.dart', backend: 'dsh'));
+      expect(fileInv.scope, const KacrAiScope(sessionId: 's1', path: 'lib/a.dart', backend: 'dsh'));
       expect(fileInv.diff, contains('@@ -10,2 +10,3 @@'));
       expect(fileInv.diff, contains('@@ -30,1 +31,2 @@'));
 
@@ -532,7 +532,7 @@ void main() {
 
       expect(bridge.invocations, hasLength(2));
       final hunkInv = bridge.invocations.last;
-      expect(hunkInv.scope, const DshGoScope(sessionId: 's1', path: 'lib/a.dart', hunk: '10:2,10:3', backend: 'dsh'));
+      expect(hunkInv.scope, const KacrAiScope(sessionId: 's1', path: 'lib/a.dart', hunk: '10:2,10:3', backend: 'dsh'));
       expect(hunkInv.diff, contains('@@ -10,2 +10,3 @@'));
       expect(hunkInv.diff, isNot(contains('return 42')));
 

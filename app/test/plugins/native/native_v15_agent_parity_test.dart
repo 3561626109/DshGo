@@ -60,37 +60,37 @@ import 'support.dart';
 class _AgentParityBridge extends FakeBridge {
   _AgentParityBridge([super.raw]);
 
-  final viewCalls = <({String pkg, String id, DshGoScope scope})>[];
-  final fenceCalls = <({String pkg, String id, String language, String content, DshGoScope scope})>[];
-  final mentionCalls = <({String query, String? prefix, DshGoScope scope})>[];
+  final viewCalls = <({String pkg, String id, KacrAiScope scope})>[];
+  final fenceCalls = <({String pkg, String id, String language, String content, KacrAiScope scope})>[];
+  final mentionCalls = <({String query, String? prefix, KacrAiScope scope})>[];
   final beforeSendCalls =
-      <({List<String> plugins, String text, DshGoScope scope, List<DshGoAttachmentMeta> attachments})>[];
+      <({List<String> plugins, String text, KacrAiScope scope, List<KacrAiAttachmentMeta> attachments})>[];
 
-  FutureOr<DshGoBeforeSendResult> Function(
+  FutureOr<KacrAiBeforeSendResult> Function(
     List<String> plugins,
     String text,
-    DshGoScope scope,
-    List<DshGoAttachmentMeta> attachments,
+    KacrAiScope scope,
+    List<KacrAiAttachmentMeta> attachments,
   )?
   onBeforeSend;
 
   @override
-  Future<DshGoView> view(String pkg, String id, {DshGoScope scope = DshGoScope.none, required DshGoCaps caps}) {
+  Future<KacrAiView> view(String pkg, String id, {KacrAiScope scope = KacrAiScope.none, required KacrAiCaps caps}) {
     viewCalls.add((pkg: pkg, id: id, scope: scope));
     return super.view(pkg, id, scope: scope, caps: caps);
   }
 
   @override
-  Future<DshGoFenceResult> renderFence({
+  Future<KacrAiFenceResult> renderFence({
     required String pkg,
     required String id,
     required String language,
     required String content,
-    DshGoScope scope = DshGoScope.none,
+    KacrAiScope scope = KacrAiScope.none,
     String? locale,
   }) async {
     fenceCalls.add((pkg: pkg, id: id, language: language, content: content, scope: scope));
-    return DshGoFenceResult(
+    return KacrAiFenceResult(
       pkg: pkg,
       id: id,
       view: {
@@ -103,10 +103,10 @@ class _AgentParityBridge extends FakeBridge {
   }
 
   @override
-  Future<DshGoMentionResult> queryMentions({
+  Future<KacrAiMentionResult> queryMentions({
     required String query,
     String? prefix,
-    DshGoScope scope = DshGoScope.none,
+    KacrAiScope scope = KacrAiScope.none,
     String? locale,
   }) async {
     mentionCalls.add((query: query, prefix: prefix, scope: scope));
@@ -114,11 +114,11 @@ class _AgentParityBridge extends FakeBridge {
   }
 
   @override
-  Future<DshGoBeforeSendResult> beforeSend({
+  Future<KacrAiBeforeSendResult> beforeSend({
     required List<String> plugins,
     required String text,
-    DshGoScope scope = DshGoScope.none,
-    List<DshGoAttachmentMeta> attachments = const [],
+    KacrAiScope scope = KacrAiScope.none,
+    List<KacrAiAttachmentMeta> attachments = const [],
     String? locale,
   }) async {
     beforeSendCalls.add((plugins: plugins, text: text, scope: scope, attachments: attachments));
@@ -216,7 +216,7 @@ Map<String, Object?> _pluginJson(
   'issues': const <Object>[],
 };
 
-DshGoContributions _multiBackendContribs() => DshGoContributions.fromJson({
+KacrAiContributions _multiBackendContribs() => KacrAiContributions.fromJson({
   'v': 1,
   'bridge': '0.5.0',
   'rev': 'agent-parity',
@@ -440,7 +440,7 @@ void main() {
     ) async {
       usePhoneView(tester);
       final bridge = _AgentParityBridge(_multiBackendContribs())
-        ..views['ext-all/dock-ext'] = const DshGoView(
+        ..views['ext-all/dock-ext'] = const KacrAiView(
           pkg: 'ext-all',
           id: 'dock-ext',
           view: {
@@ -450,7 +450,7 @@ void main() {
             ],
           },
         )
-        ..views['codex-only/dock-codex'] = const DshGoView(
+        ..views['codex-only/dock-codex'] = const KacrAiView(
           pkg: 'codex-only',
           id: 'dock-codex',
           view: {
@@ -518,7 +518,7 @@ void main() {
         addTearDown(tester.view.reset);
 
         final bridge = _AgentParityBridge(_multiBackendContribs())
-          ..views['ext-all/dock-ext'] = const DshGoView(
+          ..views['ext-all/dock-ext'] = const KacrAiView(
             pkg: 'ext-all',
             id: 'dock-ext',
             view: {
@@ -528,7 +528,7 @@ void main() {
               ],
             },
           )
-          ..views['codex-only/dock-codex'] = const DshGoView(
+          ..views['codex-only/dock-codex'] = const KacrAiView(
             pkg: 'codex-only',
             id: 'dock-codex',
             view: {
@@ -538,20 +538,20 @@ void main() {
               ],
             },
           )
-          ..attachments['ext-all|asset:report.txt'] = DshGoBinary(
+          ..attachments['ext-all|asset:report.txt'] = KacrAiBinary(
             Uint8List.fromList('hello report'.codeUnits),
             'text/plain',
           )
           ..answer = (inv) {
             if (inv.surface == NativeSurface.composerTools.wire && inv.id == 'tool-ext') {
-              return const DshGoInvokeResult(
+              return const KacrAiInvokeResult(
                 effects: [
                   {'type': 'insert', 'text': 'check-report'},
                   {'type': 'attach', 'name': 'report.txt', 'src': 'asset:report.txt'},
                 ],
               );
             }
-            return const DshGoInvokeResult();
+            return const KacrAiInvokeResult();
           };
 
         final chat = _ScriptedAgentChat(_agentView('codex', sessionId: 's42'));
@@ -582,13 +582,13 @@ void main() {
         // Header action tap propagates ext:codex:s42 and backend: codex.
         await tester.tap(find.byKey(const ValueKey('native-header-action-ext-all#hdr-ext')));
         await pumpFrames(tester, 4);
-        expect(bridge.invocations.last.scope, const DshGoScope(sessionId: 'ext:codex:s42', backend: 'codex'));
+        expect(bridge.invocations.last.scope, const KacrAiScope(sessionId: 'ext:codex:s42', backend: 'codex'));
         expect(bridge.invocations.last.id, 'hdr-ext');
 
         // Composer capsule tap propagates ext:codex:s42 and backend: codex.
         await tester.tap(find.text('CodexCap'));
         await pumpFrames(tester, 4);
-        expect(bridge.invocations.last.scope, const DshGoScope(sessionId: 'ext:codex:s42', backend: 'codex'));
+        expect(bridge.invocations.last.scope, const KacrAiScope(sessionId: 'ext:codex:s42', backend: 'codex'));
         expect(bridge.invocations.last.id, 'cap-codex');
 
         // Open ＋ panel: shows ExtTool & CodexTl, hides DshTool.
@@ -602,7 +602,7 @@ void main() {
         await tester.tap(find.text('ExtTool'));
         await pumpFrames(tester, 6);
         expect(bridge.invocations.last.surface, NativeSurface.composerTools.wire);
-        expect(bridge.invocations.last.scope, const DshGoScope(sessionId: 'ext:codex:s42', backend: 'codex'));
+        expect(bridge.invocations.last.scope, const KacrAiScope(sessionId: 'ext:codex:s42', backend: 'codex'));
         expect(find.byType(ComposerTray), findsOneWidget);
         expect(find.text('report.txt'), findsOneWidget);
         final field = tester.widget<TextField>(find.byType(TextField));
@@ -650,15 +650,15 @@ void main() {
       expect(bridge.invocations.single.surface, NativeSurface.composerCommands.wire);
       expect(bridge.invocations.single.id, 'cmd-ext');
       expect(bridge.invocations.single.value, {'args': 'fix-tests'});
-      expect(bridge.invocations.single.scope, const DshGoScope(sessionId: 'ext:claude:s7', backend: 'claude'));
+      expect(bridge.invocations.single.scope, const KacrAiScope(sessionId: 'ext:claude:s7', backend: 'claude'));
     });
 
     testWidgets('composer.mentions queries bridge with ext scope and inserts selected candidate', (tester) async {
       usePhoneView(tester);
       final bridge = _AgentParityBridge(_multiBackendContribs())
-        ..mentionAnswer = const DshGoMentionResult(
+        ..mentionAnswer = const KacrAiMentionResult(
           items: [
-            DshGoMentionItem(
+            KacrAiMentionItem(
               pkg: 'ext-all',
               id: 'mnt-ext',
               prefix: 'issue',
@@ -683,7 +683,7 @@ void main() {
       await pumpFrames(tester, 4);
 
       expect(bridge.mentionCalls, isNotEmpty);
-      expect(bridge.mentionCalls.last.scope, const DshGoScope(sessionId: 'ext:claude:s8', backend: 'claude'));
+      expect(bridge.mentionCalls.last.scope, const KacrAiScope(sessionId: 'ext:claude:s8', backend: 'claude'));
       expect(bridge.mentionCalls.last.prefix, 'issue');
       expect(find.byType(MentionPicker), findsOneWidget);
       expect(find.text('Issue #42'), findsOneWidget);
@@ -714,13 +714,13 @@ void main() {
 
       // 1) Block -> user cancels -> draft stays intact, nothing sent.
       bridge.onBeforeSend = (_, _, _, _) =>
-          const DshGoBeforeSendResult(allow: false, warning: 'Secret detected', byPkg: 'ext-all');
+          const KacrAiBeforeSendResult(allow: false, warning: 'Secret detected', byPkg: 'ext-all');
       await tester.enterText(find.byType(TextField), 'token=secret');
       await pumpFrames(tester, 2);
       tester.widget<Composer>(find.byType(Composer)).onSend();
       await pumpFrames(tester, 4);
 
-      expect(bridge.beforeSendCalls.last.scope, const DshGoScope(sessionId: 'ext:claude:s11', backend: 'claude'));
+      expect(bridge.beforeSendCalls.last.scope, const KacrAiScope(sessionId: 'ext:claude:s11', backend: 'claude'));
       expect(find.textContaining('Secret detected'), findsOneWidget);
       await tester.tap(find.text('取消'));
       await pumpFrames(tester, 4);
@@ -728,7 +728,7 @@ void main() {
       expect(tester.widget<TextField>(find.byType(TextField)).controller!.text, 'token=secret');
 
       // 2) Modified text -> user accepts modified -> controller receives modified text.
-      bridge.onBeforeSend = (_, _, _, _) => const DshGoBeforeSendResult(
+      bridge.onBeforeSend = (_, _, _, _) => const KacrAiBeforeSendResult(
         allow: true,
         modifiedText: 'token=[REDACTED]',
         confirmPrompt: 'Redact secret?',
@@ -782,7 +782,7 @@ void main() {
       expect(bridge.fenceCalls.single.pkg, 'ext-all');
       expect(
         bridge.fenceCalls.single.scope,
-        DshGoScope(sessionId: 'ext:claude:s9', messageId: assistantItem.id, backend: 'claude'),
+        KacrAiScope(sessionId: 'ext:claude:s9', messageId: assistantItem.id, backend: 'claude'),
       );
 
       // Assistant message plugin menu resolves via NativeMessageScope without touching DSH chatProvider.
@@ -795,7 +795,7 @@ void main() {
       await pumpFrames(tester, 4);
       expect(
         bridge.invocations.last.scope,
-        DshGoScope(sessionId: 'ext:claude:s9', messageId: assistantItem.id, backend: 'claude'),
+        KacrAiScope(sessionId: 'ext:claude:s9', messageId: assistantItem.id, backend: 'claude'),
       );
 
       // Selection toolbar also skips resolveMessageId for external backends.
@@ -817,7 +817,7 @@ void main() {
       await pumpFrames(tester, 4);
       expect(
         bridge.invocations.last.scope,
-        const DshGoScope(sessionId: 'ext:claude:s9', messageId: 'u-req-1', backend: 'claude'),
+        const KacrAiScope(sessionId: 'ext:claude:s9', messageId: 'u-req-1', backend: 'claude'),
       );
     });
   });
@@ -826,7 +826,7 @@ void main() {
     testWidgets('shows backend-filtered session actions and plugins tab with ext scope', (tester) async {
       usePhoneView(tester);
       final bridge = _AgentParityBridge(_multiBackendContribs())
-        ..views['ext-all/pnl-ext'] = const DshGoView(
+        ..views['ext-all/pnl-ext'] = const KacrAiView(
           pkg: 'ext-all',
           id: 'pnl-ext',
           view: {
@@ -845,7 +845,7 @@ void main() {
             ],
           },
         )
-        ..views['codex-only/pnl-codex'] = const DshGoView(
+        ..views['codex-only/pnl-codex'] = const KacrAiView(
           pkg: 'codex-only',
           id: 'pnl-codex',
           view: {
@@ -876,7 +876,7 @@ void main() {
       await tester.tap(extAction);
       await pumpFrames(tester, 4);
       expect(bridge.invocations.last.id, 'ses-ext');
-      expect(bridge.invocations.last.scope, const DshGoScope(sessionId: 'ext:codex:s7', backend: 'codex'));
+      expect(bridge.invocations.last.scope, const KacrAiScope(sessionId: 'ext:codex:s7', backend: 'codex'));
 
       // Plugins tab appears and renders ext-all + codex-only panels with ext scope.
       final pluginsChip = find.byKey(const ValueKey('agent-pane-plugins'));
@@ -891,7 +891,7 @@ void main() {
           (c) =>
               c.pkg == 'ext-all' &&
               c.id == 'pnl-ext' &&
-              c.scope == const DshGoScope(sessionId: 'ext:codex:s7', backend: 'codex'),
+              c.scope == const KacrAiScope(sessionId: 'ext:codex:s7', backend: 'codex'),
         ),
         isTrue,
       );
@@ -900,7 +900,7 @@ void main() {
       await tester.tap(find.text('RunInPanel'));
       await pumpFrames(tester, 4);
       expect(bridge.invocations.last.action, 'do-work');
-      expect(bridge.invocations.last.scope, const DshGoScope(sessionId: 'ext:codex:s7', backend: 'codex'));
+      expect(bridge.invocations.last.scope, const KacrAiScope(sessionId: 'ext:codex:s7', backend: 'codex'));
     });
   });
 
@@ -1091,7 +1091,7 @@ void main() {
       debugNativeCanvasWebView = false;
       addTearDown(() => debugNativeCanvasWebView = null);
 
-      final contribs = DshGoContributions.fromJson({
+      final contribs = KacrAiContributions.fromJson({
         'v': 1,
         'bridge': '0.5.0',
         'rev': 'p1-1',
@@ -1122,7 +1122,7 @@ void main() {
         ],
       })!;
       final bridge = _AgentParityBridge(contribs)
-        ..views['ext-viz/fb'] = const DshGoView(
+        ..views['ext-viz/fb'] = const KacrAiView(
           pkg: 'ext-viz',
           id: 'fb',
           view: {'type': 'text', 'text': 'FallbackForClaude'},
@@ -1161,7 +1161,7 @@ void main() {
       expect(find.text('FallbackForClaude'), findsOneWidget);
       expect(
         bridge.viewCalls.any(
-          (c) => c.pkg == 'ext-viz' && c.id == 'fb' && c.scope == const DshGoScope(sessionId: 'ext:claude:s5', backend: 'claude'),
+          (c) => c.pkg == 'ext-viz' && c.id == 'fb' && c.scope == const KacrAiScope(sessionId: 'ext:claude:s5', backend: 'claude'),
         ),
         isTrue,
       );
@@ -1201,7 +1201,7 @@ void main() {
       debugNativeCanvasWebView = false;
       addTearDown(() => debugNativeCanvasWebView = null);
 
-      final contribs = DshGoContributions.fromJson({
+      final contribs = KacrAiContributions.fromJson({
         'v': 1,
         'bridge': '0.5.0',
         'rev': 'p1-2',
@@ -1252,12 +1252,12 @@ void main() {
       })!;
 
       final bridge = _AgentParityBridge(contribs)
-        ..views['ext-only-diff/oc-ext'] = const DshGoView(
+        ..views['ext-only-diff/oc-ext'] = const KacrAiView(
           pkg: 'ext-only-diff',
           id: 'oc-ext',
           view: {'type': 'text', 'text': 'ExtOverviewBody'},
         )
-        ..views['ext-only-diff/fb-tab'] = const DshGoView(
+        ..views['ext-only-diff/fb-tab'] = const KacrAiView(
           pkg: 'ext-only-diff',
           id: 'fb-tab',
           view: {'type': 'text', 'text': 'ExtCanvasTabFallback'},

@@ -19,7 +19,7 @@
 
 import 'dart:async';
 
-import 'package:dsh_client/dsh_client.dart' show DshGoPanel;
+import 'package:dsh_client/dsh_client.dart' show KacrAiPanel;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -58,7 +58,7 @@ abstract final class ChatPluginsMetrics {
 }
 
 /// The chat page's seven slots in page order (the header's, then the
-/// composer's): how the island stacks them (`recipes.json` `dsh-go.chat`)
+/// composer's): how the island stacks them (`recipes.json` `kacrai.chat`)
 /// and how the sources line names them.
 const chatSheetSlots = [
   Slots.headerActions,
@@ -74,7 +74,7 @@ const chatSheetSlots = [
 final chatNativePanelsProvider = Provider.autoDispose<List<NativePanel>>((ref) {
   final panels = [
     for (final p in ref.watch(nativePanelsProvider))
-      if (p.placement.contains(DshGoPanel.chatPanel)) p,
+      if (p.placement.contains(KacrAiPanel.chatPanel)) p,
   ];
   final names = {for (final p in panels) p.package: ref.watch(nativePluginTitleProvider(p.package)).toLowerCase()};
   panels.sort((a, b) {
@@ -88,7 +88,7 @@ final chatNativePanelsProvider = Provider.autoDispose<List<NativePanel>>((ref) {
 final chatNativeCanvasesProvider = Provider.autoDispose<List<NativeCanvas>>((ref) {
   final canvases = [
     for (final c in ref.watch(nativeCanvasesProvider('dsh')))
-      if (c.placement.contains(DshGoPanel.chatPanel)) c,
+      if (c.placement.contains(KacrAiPanel.chatPanel)) c,
   ];
   final names = {for (final c in canvases) c.package: ref.watch(nativePluginTitleProvider(c.package)).toLowerCase()};
   canvases.sort((a, b) {
@@ -269,7 +269,7 @@ class ChatWebPluginsPane extends ConsumerWidget {
 }
 
 /// The capsule row's id for the entry (`composer_capsules.dart`).
-const chatPluginsCapsuleId = 'dsh-go:plugins';
+const chatPluginsCapsuleId = 'kacrai:plugins';
 
 /// The web plugins' part: whose they are, then their island or the way to
 /// DSH Web.

@@ -192,8 +192,8 @@ void TestParsingAndPersistence() {
 
   ::DeleteFileW(cfg.c_str());
   ::DeleteFileW(diag.c_str());
-  ::RemoveDirectoryW((profile_root + L"\\DSH Go\\DSH Go").c_str());
-  ::RemoveDirectoryW((profile_root + L"\\DSH Go").c_str());
+  ::RemoveDirectoryW((profile_root + L"\\KacrAi\\KacrAi").c_str());
+  ::RemoveDirectoryW((profile_root + L"\\KacrAi").c_str());
   ::RemoveDirectoryW(profile_root.c_str());
 }
 
@@ -219,7 +219,7 @@ void TestApplyEnvironmentAndRelaunchCommandLine() {
                             had_orig ? orig.c_str() : nullptr);
 
   // Relaunch command lines round-trip through CommandLineToArgvW.
-  const std::wstring exe = L"C:\\Program Files\\DSH Go\\dsh_go.exe";
+  const std::wstring exe = L"C:\\Program Files\\KacrAi\\kacrai.exe";
   {
     auto argv =
         ParseCommandLine(render_config::BuildRelaunchCommandLine(exe, 1234, false));

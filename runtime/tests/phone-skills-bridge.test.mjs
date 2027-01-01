@@ -116,7 +116,7 @@ test('a full unterminated reply remains pending until its newline exceeds the li
 });
 
 const catalogPart = (id, index, units, text) => JSON.stringify({ jsonrpc: '2.0',
-  method: 'dsh-go/phone-skills/catalog-part', params: { id, index, units, text } }) + '\n';
+  method: 'kacrai/phone-skills/catalog-part', params: { id, index, units, text } }) + '\n';
 
 test('catalog parts stay with their request while other catalogs and ordinary replies complete', async t => {
   const { bridge, connections } = relay(t);

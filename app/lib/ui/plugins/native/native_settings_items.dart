@@ -5,7 +5,7 @@
 
 import 'dart:async';
 
-import 'package:dsh_client/dsh_client.dart' show DshGoSurfaces;
+import 'package:dsh_client/dsh_client.dart' show KacrAiSurfaces;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -200,7 +200,7 @@ class _NativeSettingsItemTileState extends ConsumerState<NativeSettingsItemTile>
     final key = NativeSurfaceKey(
       package: _item.package,
       surface: NativeSurface.settingsItems,
-      id: DshGoSurfaces.settingsItems,
+      id: KacrAiSurfaces.settingsItems,
     );
     if (!ref.exists(nativeSurfaceProvider(key))) return null;
     final state = ref.read(nativeSurfaceProvider(key));

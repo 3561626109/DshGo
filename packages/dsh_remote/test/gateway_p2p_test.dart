@@ -110,7 +110,7 @@ class _HostRtcChannel implements GatewayByteChannel {
   }
 }
 
-/// Minimal loopback `dsh-go-relay/1` server supporting `iceServers` in `ready`.
+/// Minimal loopback `kacrai-relay/1` server supporting `iceServers` in `ready`.
 class _IceLoopbackRelay {
   _IceLoopbackRelay._(this._server);
 

@@ -25,7 +25,7 @@ case "$path" in
   "/zones/$CF_ACCOUNT_ID/workers/routes") file=routes.json ;;
   "/zones/$CF_ACCOUNT_ID/dns_records?name=go.chimneys.ai"|"/zones/$CF_ACCOUNT_ID/dns_records?name=s.chimneys.ai") file=empty.json ;;
   "/zones/$CF_ACCOUNT_ID/dns_records?name=*.chimneys.ai") file=wildcard.json ;;
-  "/accounts/$CF_ACCOUNT_ID/r2/buckets/dshgo-share") file=bucket.json ;;
+  "/accounts/$CF_ACCOUNT_ID/r2/buckets/kacrai-share") file=bucket.json ;;
   "/accounts/$CF_ACCOUNT_ID/storage/kv/namespaces?per_page=100"|"/accounts/$CF_ACCOUNT_ID/storage/kv/namespaces?per_page=100&page=1") file=kv.json ;;
   *) deny ;;
 esac
@@ -37,8 +37,8 @@ const cases = [
   { name: 'HTTP route', pattern: `http://${go}/*`, routeOwner: 'other', domainOwner: '', chosen: fallback },
   { name: 'HTTPS wildcard route', pattern: 'https://*.chimneys.ai/*', routeOwner: 'other', domainOwner: '', chosen: '' },
   { name: 'scheme-free route', pattern: `${go}/*`, routeOwner: 'other', domainOwner: '', chosen: fallback },
-  { name: 'our route without a Custom Domain', pattern: `https://${go}/*`, routeOwner: 'dshgo-share', domainOwner: '', chosen: fallback },
-  { name: 'our existing Custom Domain', pattern: 'https://*.chimneys.ai/*', routeOwner: 'other', domainOwner: 'dshgo-share', chosen: go },
+  { name: 'our route without a Custom Domain', pattern: `https://${go}/*`, routeOwner: 'kacrai-share', domainOwner: '', chosen: fallback },
+  { name: 'our existing Custom Domain', pattern: 'https://*.chimneys.ai/*', routeOwner: 'other', domainOwner: 'kacrai-share', chosen: go },
   { name: 'another Custom Domain', pattern: '', routeOwner: '', domainOwner: 'other', chosen: fallback },
   { name: 'an unrelated HTTPS route', pattern: 'https://else.chimneys.ai/*', routeOwner: 'other', domainOwner: '', chosen: go },
 ];
@@ -56,7 +56,7 @@ it.each(cases)('keeps domain selection safe with $name', async scenario => {
     || paths.some(path => !isAbsolute(path) || !existsSync(path))) {
     throw new Error('bash, jq, cat, dirname and basename are required');
   }
-  const dir = mkdtempSync(join(tmpdir(), 'dshgo-provision-routes-'));
+  const dir = mkdtempSync(join(tmpdir(), 'kacrai-provision-routes-'));
   try {
     const bin = join(dir, 'bin'), responses = join(dir, 'responses');
     mkdirSync(bin); mkdirSync(responses);
@@ -70,15 +70,15 @@ it.each(cases)('keeps domain selection safe with $name', async scenario => {
     const response = (name: string, result: unknown) =>
       writeFileSync(join(responses, name + '.json'), JSON.stringify({ success: true, result }));
     response('zone', [{ id: account, account: { id: account } }]);
-    response('scripts', [{ id: 'dshgo-share' }]);
+    response('scripts', [{ id: 'kacrai-share' }]);
     response('domains', scenario.domainOwner ? [{ hostname: go, service: scenario.domainOwner }] : []);
     response('routes', scenario.pattern ? [{ pattern: scenario.pattern, script: scenario.routeOwner }] : []);
     response('empty', []);
     // The hosts can already serve another Worker via wildcard DNS without
     // having their own exact-name DNS records.
     response('wildcard', [{ name: '*.chimneys.ai', type: 'A', content: '192.0.2.20', proxied: true }]);
-    response('bucket', { name: 'dshgo-share' });
-    response('kv', [{ id: account, title: 'dshgo-share-quota' }]);
+    response('bucket', { name: 'kacrai-share' });
+    response('kv', [{ id: account, title: 'kacrai-share-quota' }]);
     const result = await new Promise<{ code: number | null; signal: string | null; stdout: string; stderr: string }>(done => {
       execFile(paths[0], ['--noprofile', '--norc', join(worker, 'scripts/provision.sh'), 'check'], {
         cwd: worker, timeout: 10_000, killSignal: 'SIGKILL', env: {
@@ -102,7 +102,7 @@ it.each(cases)('keeps domain selection safe with $name', async scenario => {
     expect(result.stdout.split('\n').filter(line => line.startsWith('domain: ')), detail)
       .toEqual(scenario.chosen ? [`domain: ${scenario.chosen}`] : []);
     if (scenario.domainOwner) {
-      expect(result.stdout).toContain(`  ${go}: ${scenario.domainOwner === 'dshgo-share' ? 'ours' : 'taken (custom domain of other)'}`);
+      expect(result.stdout).toContain(`  ${go}: ${scenario.domainOwner === 'kacrai-share' ? 'ours' : 'taken (custom domain of other)'}`);
     } else if (scenario.chosen !== go) {
       expect(result.stdout).toContain(`  ${go}: taken (route ${scenario.pattern})`);
     }

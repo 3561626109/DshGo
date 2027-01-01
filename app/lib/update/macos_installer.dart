@@ -45,7 +45,7 @@ class MacUpdateInstaller implements UpdateInstaller {
   final Future<Directory> Function() _temporary;
   final Future<void> Function() _onQuit;
 
-  /// `/Applications/DSH Go.app` of `/Applications/DSH Go.app/Contents/MacOS/DSH Go`.
+  /// `/Applications/KacrAi.app` of `/Applications/KacrAi.app/Contents/MacOS/KacrAi`.
   @visibleForTesting
   static String? appOf(String executable) => RegExp(r'^(.+\.app)/Contents/MacOS/[^/]+$').firstMatch(executable)?[1];
 
@@ -92,7 +92,7 @@ class MacUpdateInstaller implements UpdateInstaller {
   Future<InstallResult> install(String path) async {
     final app = _app;
     if (app == null) return const InstallResult(InstallStatus.failure);
-    final work = await (await _temporary()).createTemp('dsh-go-update-');
+    final work = await (await _temporary()).createTemp('kacrai-update-');
     final volume = '${work.path}/volume', next = '${work.path}/${app.split('/').last}';
     try {
       if (!await _ok('/usr/bin/hdiutil', ['attach', path, '-nobrowse', '-readonly', '-noautoopen', '-mountpoint', volume])) {

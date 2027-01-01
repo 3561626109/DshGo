@@ -22,7 +22,7 @@ import 'package:shared_preferences/shared_preferences.dart';
 
 import 'support.dart';
 
-class _Socket implements DshGoSocket {
+class _Socket implements KacrAiSocket {
   final input = StreamController<Object?>();
   final sent = <Map<String, dynamic>>[];
 
@@ -48,7 +48,7 @@ class _Socket implements DshGoSocket {
   }
 }
 
-class _GateStream extends DshGoStream {
+class _GateStream extends KacrAiStream {
   _GateStream(super.connect) : super(features: const ['audio', 'voice', 'micro', 'overlay']);
   Completer<String?>? nextHold;
 
@@ -112,9 +112,9 @@ const _plugin = NativePlugin(
   capabilities: {'audio', 'voice', 'micro', 'overlay'},
   media: ['clip'],
   micro: ['caption'],
-  overlays: [DshGoOverlay('subtitle', channel: 'caption')],
+  overlays: [KacrAiOverlay('subtitle', channel: 'caption')],
 );
-const _scope = DshGoScope(sessionId: 's1');
+const _scope = KacrAiScope(sessionId: 's1');
 
 NativeCapabilityEffect _effect(String type, String op, {String lease = 'lease-1'}) => NativeCapabilityEffect(
   type,
@@ -253,7 +253,7 @@ void main() {
     await tester.runAsync(() => stream.hold());
     final platform = _Platform();
     final bridge = FakeBridge()
-      ..answer = (_) => const DshGoInvokeResult(
+      ..answer = (_) => const KacrAiInvokeResult(
         effects: [
           {'type': 'audio', 'op': 'play', 'instance': 'reading', 'lease': 'lease-1', 'src': 'media:clip'},
           {'type': 'toast', 'text': '开始朗读'},

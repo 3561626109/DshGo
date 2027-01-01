@@ -930,7 +930,7 @@ Future<void> showWorkspaceFileMenu(
     officeToPdf: files.canConvertOffice,
     extraBuilder: (sheet) => NativeContextActionGroups(
       surface: NativeSurface.filesActions,
-      scope: DshGoScope(sessionId: sessionId, path: rel, backend: backend),
+      scope: KacrAiScope(sessionId: sessionId, path: rel, backend: backend),
       pathForFilter: rel,
       hostContext: context,
       hostRef: ref,
@@ -1009,7 +1009,7 @@ Future<bool?> showWorkspaceFolderMenu(
               ),
               NativeContextActionGroups(
                 surface: NativeSurface.filesActions,
-                scope: DshGoScope(sessionId: sessionId, path: rel, backend: backend),
+                scope: KacrAiScope(sessionId: sessionId, path: rel, backend: backend),
                 pathForFilter: rel,
                 isDirectory: true,
                 hostContext: context,

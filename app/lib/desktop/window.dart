@@ -59,8 +59,8 @@ class DesktopWindow with WindowListener, TrayListener, WidgetsBindingObserver im
   static String trayIconAsset({bool? isLinux}) =>
       (isLinux ?? Platform.isLinux) ? 'desktop/app_icon.png' : 'desktop/app_icon.ico';
 
-  /// XDG autostart desktop-entry path (`$XDG_CONFIG_HOME/autostart/dsh-go.desktop`
-  /// or `$HOME/.config/autostart/dsh-go.desktop`), or null when neither is set.
+  /// XDG autostart desktop-entry path (`$XDG_CONFIG_HOME/autostart/kacrai.desktop`
+  /// or `$HOME/.config/autostart/kacrai.desktop`), or null when neither is set.
   @visibleForTesting
   static String? linuxAutoStartPath({Map<String, String>? environment}) {
     final env = environment ?? Platform.environment;
@@ -73,7 +73,7 @@ class DesktopWindow with WindowListener, TrayListener, WidgetsBindingObserver im
       if (home == null || home.isEmpty) return null;
       configDir = '${home.replaceFirst(RegExp(r'[\\/]+$'), '')}/.config';
     }
-    return '$configDir/autostart/dsh-go.desktop';
+    return '$configDir/autostart/kacrai.desktop';
   }
 
   /// Executable path written into Linux XDG autostart. Inside an AppImage,
@@ -99,7 +99,7 @@ class DesktopWindow with WindowListener, TrayListener, WidgetsBindingObserver im
     return '[Desktop Entry]\n'
         'Type=Application\n'
         'Version=1.0\n'
-        'Name=DSH Go\n'
+        'Name=KacrAi\n'
         'Exec=${_escapeDesktopExecArg(trimmed)} --minimized\n'
         'Terminal=false\n'
         'X-GNOME-Autostart-enabled=true\n';

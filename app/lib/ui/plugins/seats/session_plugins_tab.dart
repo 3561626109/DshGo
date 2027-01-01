@@ -4,7 +4,7 @@
 
 import 'dart:async';
 
-import 'package:dsh_client/dsh_client.dart' show DshGoPanel;
+import 'package:dsh_client/dsh_client.dart' show KacrAiPanel;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -26,7 +26,7 @@ import 'seat_links.dart';
 final sessionNativeCanvasesProvider = Provider.autoDispose<List<NativeCanvas>>(
   (ref) => [
     for (final c in ref.watch(nativeCanvasesProvider('dsh')))
-      if (c.placement.contains(DshGoPanel.sessionTab)) c,
+      if (c.placement.contains(KacrAiPanel.sessionTab)) c,
   ],
 );
 
@@ -36,13 +36,13 @@ class _NativeCanvasSeatAdapter implements NativeSlotAdapter {
   final NativeCanvas canvas;
 
   @override
-  String get id => 'dsh-go-canvas:${canvas.package}:${canvas.id}';
+  String get id => 'kacrai-canvas:${canvas.package}:${canvas.id}';
 
   @override
   Set<String> get slots => const {Slots.rightPaneTab};
 
   @override
-  bool canRender(SlotOccupant o, PluginClientInfo info) => o.cell == 'dsh-go-canvas:${canvas.id}';
+  bool canRender(SlotOccupant o, PluginClientInfo info) => o.cell == 'kacrai-canvas:${canvas.id}';
 
   @override
   NativeCoverage coverage(SlotOccupant o) => NativeCoverage.full;
@@ -63,7 +63,7 @@ final sessionPluginPlanProvider = Provider.autoDispose.family<SeatPlan, String>(
   final canvasItems = [
     for (final c in canvases)
       SeatItem.native(
-        SlotOccupant(slot: Slots.rightPaneTab, package: c.package, cell: 'dsh-go-canvas:${c.id}', label: c.title),
+        SlotOccupant(slot: Slots.rightPaneTab, package: c.package, cell: 'kacrai-canvas:${c.id}', label: c.title),
         _NativeCanvasSeatAdapter(c),
       ),
   ];

@@ -5,10 +5,10 @@
 // 'flutter create' template.
 
 // The application's name. By default this is also the title of the Flutter window.
-PRODUCT_NAME = DSH Go
+PRODUCT_NAME = KacrAi
 
 // The application's bundle identifier
-PRODUCT_BUNDLE_IDENTIFIER = io.github.ccch1mneyyy.dshgo.desktop
+PRODUCT_BUNDLE_IDENTIFIER = io.github.ccch1mneyyy.kacrai.desktop
 
 // The copyright displayed in application information
-PRODUCT_COPYRIGHT = Copyright (C) 2026 DSH Go contributors. AGPL-3.0.
+PRODUCT_COPYRIGHT = Copyright (C) 2026 KacrAi contributors. AGPL-3.0.

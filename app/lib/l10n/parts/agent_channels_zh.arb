@@ -111,5 +111,16 @@
   "channelPairAdd": "添加",
   "channelPairValue": "值",
   "channelUsers": "启用到哪些 Agent",
-  "channelUsersNote": "开着的 Agent 新对话走这条渠道；走网关时协议不同的 Agent 也能用。"
+  "channelUsersNote": "开着的 Agent 新对话走这条渠道；走网关时协议不同的 Agent 也能用。",
+  "kacrRelaySection": "网关",
+  "kacrRelayTitle": "破甲中转站",
+  "kacrRelayHint": "Kacr（Deep1214 满血破甲中转站）",
+  "kacrRelaySite": "站点",
+  "kacrRelayDocs": "说明",
+  "kacrRelayApi": "API 地址",
+  "kacrRelayMethod": "破甲方式",
+  "kacrRelayServer": "服务器",
+  "kacrRelayCopy": "复制",
+  "channelModelSwitch": "模型切换",
+  "channelModelSwitchEmpty": "这条渠道还没有模型，去编辑里拉取或手填"
 }

@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync, writeFileSync } from 'node:fs';
 import { test } from 'node:test';
 import { RoomLog } from '../agent-host/lib/hive/room.js';
-import { RoomLog as BridgeRoomLog } from '../bridge/dsh-go-bridge/lib/hive/room.js';
+import { RoomLog as BridgeRoomLog } from '../bridge/kacrai-bridge/lib/hive/room.js';
 
 const FIXTURE = new URL('../../packages/dsh_client/test/fixtures/room_conformance.json', import.meta.url);
 

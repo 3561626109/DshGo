@@ -107,6 +107,7 @@ class ChannelDraft extends ChangeNotifier {
         for (final entry in preset.endpoints.entries) _endpoint(entry.key, entry.value),
     ]);
     models = [...?preset?.models];
+    if (preset?.key case final presetKey? when presetKey.isNotEmpty) key.text = presetKey;
     notifyListeners();
   }
 

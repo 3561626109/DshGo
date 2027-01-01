@@ -5,7 +5,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-en-dark.webp">
-    <img src="docs/assets/hero-en-light.webp" alt="DSH Go: DeepSeek Harness, in your pocket" width="100%">
+    <img src="docs/assets/hero-en-light.webp" alt="KacrAi: DeepSeek Harness, in your pocket" width="100%">
   </picture>
 </p>
 
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ccch1mneyyy/dsh-go/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
+  <a href="https://github.com/ccch1mneyyy/kacrai/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
   <a href="app/ios/README.md"><img alt="iOS 15+" src="https://img.shields.io/badge/iOS-15%2B-4B67B4?style=flat-square&logo=apple&logoColor=white&labelColor=2B3245"></a>
   <a href="app/ohos/README.md"><img alt="HarmonyOS 7+" src="https://img.shields.io/badge/HarmonyOS-7%2B-4B67B4?style=flat-square&labelColor=2B3245"></a>
   <a href="LICENSE"><img alt="License AGPL-3.0" src="https://img.shields.io/badge/license-AGPL--3.0-4B67B4?style=flat-square&labelColor=2B3245"></a>
@@ -23,7 +23,7 @@
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/319451"><img src="https://trendshift.io/api/badge/trendshift/repositories/319451/daily" alt="DSH Go: #1 on Trendshift's all-language daily ranking (2026-10-30)" width="250" height="55"></a><br>
+  <a href="https://trendshift.io/repositories/319451"><img src="https://trendshift.io/api/badge/trendshift/repositories/319451/daily" alt="KacrAi: #1 on Trendshift's all-language daily ranking (2026-10-30)" width="250" height="55"></a><br>
   <sub>#1 on Trendshift's all-language daily ranking · 2026-10-30</sub>
 </p>
 
@@ -45,7 +45,7 @@
 <br>
 
 <a id="download"></a>
-<h3 align="center">Download DSH Go</h3>
+<h3 align="center">Download KacrAi</h3>
 
 <p align="center">
   <b>Android, iOS, and HarmonyOS are all ready!</b><br>
@@ -53,11 +53,11 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ccch1mneyyy/dsh-go/releases/latest"><img alt="Download from GitHub Releases" src="https://img.shields.io/badge/GitHub%20Releases-Download-4B67B4?style=for-the-badge&logo=github&logoColor=white&labelColor=2B3245"></a>&emsp;<a href="https://go.chimneys.ai/download"><img alt="Download from go.chimneys.ai" src="https://img.shields.io/badge/go.chimneys.ai-Download%20page-4B67B4?style=for-the-badge&labelColor=2B3245"></a>
+  <a href="https://github.com/ccch1mneyyy/kacrai/releases/latest"><img alt="Download from GitHub Releases" src="https://img.shields.io/badge/GitHub%20Releases-Download-4B67B4?style=for-the-badge&logo=github&logoColor=white&labelColor=2B3245"></a>&emsp;<a href="https://go.chimneys.ai/download"><img alt="Download from go.chimneys.ai" src="https://img.shields.io/badge/go.chimneys.ai-Download%20page-4B67B4?style=for-the-badge&labelColor=2B3245"></a>
 </p>
 
 <p align="center">
-  <a href="https://github.com/ccch1mneyyy/dsh-go/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ccch1mneyyy/dsh-go?style=flat-square&logo=github&label=Star&color=4B67B4&labelColor=2B3245"></a>
+  <a href="https://github.com/ccch1mneyyy/kacrai/stargazers"><img alt="GitHub stars" src="https://img.shields.io/github/stars/ccch1mneyyy/kacrai?style=flat-square&logo=github&label=Star&color=4B67B4&labelColor=2B3245"></a>
 </p>
 
 <p align="center">
@@ -173,7 +173,7 @@
 
 ## Features
 
-DSH Go is an unofficial community mobile client built on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) for **Android, iOS, and HarmonyOS** (bundling DSH `0.3.0-rc.2`; model requests go to the provider you configure).
+KacrAi is an unofficial community mobile client built on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) for **Android, iOS, and HarmonyOS** (bundling DSH `0.3.0-rc.2`; model requests go to the provider you configure).
 
 - **On-device runtime & remote hosts:** built-in local engine on all three platforms (Ubuntu on Android; optional Linux on iOS and HarmonyOS), plus one-tap switching to computers or servers over SSH or [DSHarness Remote](https://github.com/liguobao/ds-harness-remote) by Li Guobao (liguobao).
 - **Chat, interactive cards & voice:** switch models and custom providers, use voice dictation or live voice calls, steer multi-step runs from the Timeline, render live interactive cards and HTML mini-apps, and toggle between native UI and the web interface.
@@ -186,9 +186,9 @@ See the [user guide](docs/guide/README.md) ([HarmonyOS guide](docs/guide/harmony
 
 ## Install
 
-- **Android** (8.0 / API 26+): download the `arm64` APK from [GitHub Releases](https://github.com/ccch1mneyyy/dsh-go/releases/latest) or the [download page](https://go.chimneys.ai/download). Supports in-app updates (distributed via APK sideloading, not Google Play).
-- **iOS** (15.0+): download `*-ios-unsigned.ipa` from [GitHub Releases](https://github.com/ccch1mneyyy/dsh-go/releases/latest) and sign it with your own team/certificate, or build on a Mac via [app/ios/README.md](app/ios/README.md).
-- **HarmonyOS** (7.0 / API 26+): download `*-ohos-unsigned.hap` from [GitHub Releases](https://github.com/ccch1mneyyy/dsh-go/releases/latest) and sideload with a signing profile; see the [first-device guide](docs/design/harmonyos/first-device.md) and [app/ohos/README.md](app/ohos/README.md).
+- **Android** (8.0 / API 26+): download the `arm64` APK from [GitHub Releases](https://github.com/ccch1mneyyy/kacrai/releases/latest) or the [download page](https://go.chimneys.ai/download). Supports in-app updates (distributed via APK sideloading, not Google Play).
+- **iOS** (15.0+): download `*-ios-unsigned.ipa` from [GitHub Releases](https://github.com/ccch1mneyyy/kacrai/releases/latest) and sign it with your own team/certificate, or build on a Mac via [app/ios/README.md](app/ios/README.md).
+- **HarmonyOS** (7.0 / API 26+): download `*-ohos-unsigned.hap` from [GitHub Releases](https://github.com/ccch1mneyyy/kacrai/releases/latest) and sideload with a signing profile; see the [first-device guide](docs/design/harmonyos/first-device.md) and [app/ohos/README.md](app/ohos/README.md).
 
 On first launch, choose **This phone**, **Remote host**, or **Tavern only**, configure your model and credentials, and start chatting. A remote-only setup does not require installing the local engine.
 
@@ -198,7 +198,7 @@ On first launch, choose **This phone**, **Remote host**, or **Tavern only**, con
 <summary><b>Is this an official DeepSeek app? Does it cost money?</b></summary>
 <br>
 
-No. DSH Go is a free, open-source community client built on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). The app itself is free; model requests go to the provider you configure (DeepSeek or a third-party OpenAI-compatible provider), require an internet connection, and are billed on your provider account.
+No. KacrAi is a free, open-source community client built on [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness). The app itself is free; model requests go to the provider you configure (DeepSeek or a third-party OpenAI-compatible provider), require an internet connection, and are billed on your provider account.
 
 </details>
 
@@ -229,8 +229,8 @@ All three share the same Flutter UI, DSH `0.3.0-rc.2` local engine, SSH / DSH Re
 <summary><b>How do I install and update on iOS and HarmonyOS? What if Android rejects an update?</b></summary>
 <br>
 
-- **iOS:** download `*-ios-unsigned.ipa` from [GitHub Releases](https://github.com/ccch1mneyyy/dsh-go/releases/latest) and sign it with your Apple ID or developer certificate (or build in Xcode via [app/ios/README.md](app/ios/README.md)). Re-signing with the same Bundle ID and certificate updates in place and keeps your data.
-- **HarmonyOS:** download `*-ohos-unsigned.hap` from [GitHub Releases](https://github.com/ccch1mneyyy/dsh-go/releases/latest), sign with a Huawei debug certificate, and sideload via `hdc` (see the [first-device guide](docs/design/harmonyos/first-device.md)). Re-sign with the same certificate to update in place.
+- **iOS:** download `*-ios-unsigned.ipa` from [GitHub Releases](https://github.com/ccch1mneyyy/kacrai/releases/latest) and sign it with your Apple ID or developer certificate (or build in Xcode via [app/ios/README.md](app/ios/README.md)). Re-signing with the same Bundle ID and certificate updates in place and keeps your data.
+- **HarmonyOS:** download `*-ohos-unsigned.hap` from [GitHub Releases](https://github.com/ccch1mneyyy/kacrai/releases/latest), sign with a Huawei debug certificate, and sideload via `hdc` (see the [first-device guide](docs/design/harmonyos/first-device.md)). Re-sign with the same certificate to update in place.
 - **Android signing mismatch:** builds signed with a different key (early test builds or local debug builds) cannot update over an official APK. Export important chats first, then uninstall and reinstall (uninstalling erases local chats and runtime data).
 
 </details>
@@ -241,7 +241,7 @@ All three share the same Flutter UI, DSH `0.3.0-rc.2` local engine, SSH / DSH Re
 
 No. You can pick **Remote host** during onboarding and switch between your phone and remote hosts anytime from the bottom of the drawer:
 
-- **SSH:** enable SSH and install `@deepseek-ai/dsh` on the host; DSH Go can manage startup automatically or connect to an existing instance.
+- **SSH:** enable SSH and install `@deepseek-ai/dsh` on the host; KacrAi can manage startup automatically or connect to an existing instance.
 - **DSH Remote:** end-to-end encrypted with no port forwarding needed; sign in or pair via QR code.
 
 See [Engine and remote hosts](docs/guide/en/03-engine-hosts.md).
@@ -280,7 +280,7 @@ See [Engine and remote hosts](docs/guide/en/03-engine-hosts.md).
 <summary><b>Can I use non-DeepSeek models, custom MCP servers, or plugins?</b></summary>
 <br>
 
-Yes. DSH Go supports DeepSeek accounts/API keys and any OpenAI-compatible third-party provider, and both Tavern and Companion room can reuse configured third-party models. Use the built-in **Plugin Market** and **Connectors & MCP** screen to install plugins, sign into official connectors (Feishu, DingTalk, Notion, etc.), and manage custom MCP servers (including importing from Codex / Claude Code). See [Models and providers](docs/guide/en/02-models.md) and [Plugins](docs/guide/en/08-plugins.md).
+Yes. KacrAi supports DeepSeek accounts/API keys and any OpenAI-compatible third-party provider, and both Tavern and Companion room can reuse configured third-party models. Use the built-in **Plugin Market** and **Connectors & MCP** screen to install plugins, sign into official connectors (Feishu, DingTalk, Notion, etc.), and manage custom MCP servers (including importing from Codex / Claude Code). See [Models and providers](docs/guide/en/02-models.md) and [Plugins](docs/guide/en/08-plugins.md).
 
 </details>
 
@@ -304,7 +304,7 @@ Model requests go only to the provider you configure. "Send anonymous usage stat
 <summary><b>Is it open source? Can I fork or redistribute it?</b></summary>
 <br>
 
-Yes. The core code is licensed under [AGPL-3.0](LICENSE), and `sdk/` and `examples/` are MIT. The DSH Go name, logo, and mascots (Deepy and Whale girl) are not covered by the open-source license; see [ASSETS.md](ASSETS.md) and [License and acknowledgments](#license-and-acknowledgments).
+Yes. The core code is licensed under [AGPL-3.0](LICENSE), and `sdk/` and `examples/` are MIT. The KacrAi name, logo, and mascots (Deepy and Whale girl) are not covered by the open-source license; see [ASSETS.md](ASSETS.md) and [License and acknowledgments](#license-and-acknowledgments).
 
 </details>
 
@@ -313,7 +313,7 @@ Yes. The core code is licensed under [AGPL-3.0](LICENSE), and `sdk/` and `exampl
 - **Android** (Linux x86_64; installs JDK 17, Flutter 3.47.7, and Android SDK/NDK for the DSH `0.3.0-rc.2` runtime — see [CONTRIBUTING.en.md](CONTRIBUTING.en.md) for prerequisites):
 
 ```bash
-git clone https://github.com/ccch1mneyyy/dsh-go.git && cd dsh-go
+git clone https://github.com/ccch1mneyyy/kacrai.git && cd kacrai
 bash tooling/setup-toolchain.sh && source tooling/env.sh
 bash runtime/build-runtime.sh arm64-v8a
 bash tooling/build-apk.sh -f arm64 --no-companion
@@ -339,7 +339,7 @@ Output: `app/build/app/outputs/flutter-apk/app-arm64-release.apk` (uses debug si
 
 ## Privacy and risks
 
-DSH Go is an unofficial community project and is not affiliated with or endorsed by DeepSeek. Before using it:
+KacrAi is an unofficial community project and is not affiliated with or endorsed by DeepSeek. Before using it:
 
 - **AI is fallible:** answers, code, and actions may be wrong or misled by untrusted web pages or files. Verify important results and do not rely solely on AI for medical, legal, or financial decisions.
 - **Tools have real effects:** local/remote commands, file changes, and phone control can cause data loss or account/financial harm. Keep default protections and avoid lifting limits on devices with payment or banking access (see the [phone-control guide](docs/guide/en/04-phone-control.md)).
@@ -348,7 +348,7 @@ DSH Go is an unofficial community project and is not affiliated with or endorsed
 
 ## Contribute
 
-External pull requests are currently closed; bug reports and feature suggestions are welcome in [Issues](https://github.com/ccch1mneyyy/dsh-go/issues) (see [CONTRIBUTING.en.md](CONTRIBUTING.en.md)). Plugin authors can start with the [plugin guides](docs/plugins/en/README.md) and [SDK](sdk/plugin-kit/README.en.md). Report security vulnerabilities privately via [SECURITY.en.md](SECURITY.en.md).
+External pull requests are currently closed; bug reports and feature suggestions are welcome in [Issues](https://github.com/ccch1mneyyy/kacrai/issues) (see [CONTRIBUTING.en.md](CONTRIBUTING.en.md)). Plugin authors can start with the [plugin guides](docs/plugins/en/README.md) and [SDK](sdk/plugin-kit/README.en.md). Report security vulnerabilities privately via [SECURITY.en.md](SECURITY.en.md).
 
 <a id="community"></a>
 
@@ -360,20 +360,20 @@ External pull requests are currently closed; bug reports and feature suggestions
 <!-- Telegram: link to come, add a line here -->
 
 <p align="center">
-  <a href="https://qm.qq.com/q/OEy2RqZnqY"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/qr-qq-en-dark.webp"><img src="docs/assets/qr-qq-en-light.webp" width="300" alt="QQ group DSH-Go!!, number 1132118290"></picture></a>&emsp;&emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/qr-wechat-en-dark.webp"><img src="docs/assets/qr-wechat-en-light.webp" width="300" alt="WeChat group DSHGo 2群"></picture>
+  <a href="https://qm.qq.com/q/OEy2RqZnqY"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/qr-qq-en-dark.webp"><img src="docs/assets/qr-qq-en-light.webp" width="300" alt="QQ group DSH-Go!!, number 1132118290"></picture></a>&emsp;&emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/qr-wechat-en-dark.webp"><img src="docs/assets/qr-wechat-en-light.webp" width="300" alt="WeChat group KacrAi 2群"></picture>
 </p>
 
 ## Friends' Links
 
-- **[DSH-TUI](https://tui.chimneys.ai/)**: the interactive terminal UI for DeepSeek Harness by the same author — DSH Go on your phone, DSH-TUI on your computer ([GitHub](https://github.com/ccch1mneyyy/dsh-TUI)).
+- **[DSH-TUI](https://tui.chimneys.ai/)**: the interactive terminal UI for DeepSeek Harness by the same author — KacrAi on your phone, DSH-TUI on your computer ([GitHub](https://github.com/ccch1mneyyy/dsh-TUI)).
 
 ## License and acknowledgments
 
 - **Code license:** licensed under [AGPL-3.0](LICENSE); `sdk/` and `examples/` are **MIT**. Third-party components and assets (including Phase-derived code used under MIT with permission, and [ds-harness-remote](https://github.com/liguobao/ds-harness-remote) protocol compatibility) are detailed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- **Brand and assets:** the DSH Go name, logo, and mascots (Deepy and Whale girl) are not covered by AGPL-3.0 and may not be used in unauthorized commercial reskins or paid distributions. Ship modified builds under your own name and assets; see [ASSETS.md](ASSETS.md).
-- **Redistribution & collaboration requests:** forking to study, self-host, or build on is welcome. Before publishing a modified or derivative product, please contact the original author [ccch1mneyyy](https://github.com/ccch1mneyyy) via [Issues](https://github.com/ccch1mneyyy/dsh-go/issues) or the [community](#community), credit <https://github.com/ccch1mneyyy/dsh-go> and the original author in the README, in-app About screen, and release page, and preserve required copyright and license notices (these are collaboration requests, not additional restrictions on AGPL-3.0).
+- **Brand and assets:** the KacrAi name, logo, and mascots (Deepy and Whale girl) are not covered by AGPL-3.0 and may not be used in unauthorized commercial reskins or paid distributions. Ship modified builds under your own name and assets; see [ASSETS.md](ASSETS.md).
+- **Redistribution & collaboration requests:** forking to study, self-host, or build on is welcome. Before publishing a modified or derivative product, please contact the original author [ccch1mneyyy](https://github.com/ccch1mneyyy) via [Issues](https://github.com/ccch1mneyyy/kacrai/issues) or the [community](#community), credit <https://github.com/ccch1mneyyy/kacrai> and the original author in the README, in-app About screen, and release page, and preserve required copyright and license notices (these are collaboration requests, not additional restrictions on AGPL-3.0).
 - **Acknowledgments:** [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness) (underlying agent) and [DSH-TUI](https://github.com/ccch1mneyyy/dsh-TUI) (home of the mascots).
 
 <br>
 
-<p align="center"><sub>DSH Go is an unofficial client made by the community. It is not affiliated with or endorsed by DeepSeek. DeepSeek names and marks belong to their owners.</sub></p>
+<p align="center"><sub>KacrAi is an unofficial client made by the community. It is not affiliated with or endorsed by DeepSeek. DeepSeek names and marks belong to their owners.</sub></p>

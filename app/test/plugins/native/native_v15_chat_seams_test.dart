@@ -56,34 +56,34 @@ import 'support.dart';
 class _V15ChatBridge extends FakeBridge {
   _V15ChatBridge([super.raw]);
 
-  final fenceCalls = <({String pkg, String id, String language, String content, DshGoScope scope})>[];
-  FutureOr<DshGoFenceResult> Function(String pkg, String id, String language, String content, DshGoScope scope)?
+  final fenceCalls = <({String pkg, String id, String language, String content, KacrAiScope scope})>[];
+  FutureOr<KacrAiFenceResult> Function(String pkg, String id, String language, String content, KacrAiScope scope)?
   onRenderFence;
 
-  final beforeSendCalls = <({List<String> plugins, String text, DshGoScope scope, List<DshGoAttachmentMeta> attachments})>[];
-  FutureOr<DshGoBeforeSendResult> Function(
+  final beforeSendCalls = <({List<String> plugins, String text, KacrAiScope scope, List<KacrAiAttachmentMeta> attachments})>[];
+  FutureOr<KacrAiBeforeSendResult> Function(
     List<String> plugins,
     String text,
-    DshGoScope scope,
-    List<DshGoAttachmentMeta> attachments,
+    KacrAiScope scope,
+    List<KacrAiAttachmentMeta> attachments,
   )?
   onBeforeSend;
 
-  final mentionCalls = <({String query, String? prefix, DshGoScope scope})>[];
-  FutureOr<DshGoMentionResult> Function(String query, String? prefix, DshGoScope scope)? onQueryMentions;
+  final mentionCalls = <({String query, String? prefix, KacrAiScope scope})>[];
+  FutureOr<KacrAiMentionResult> Function(String query, String? prefix, KacrAiScope scope)? onQueryMentions;
 
   @override
-  Future<DshGoFenceResult> renderFence({
+  Future<KacrAiFenceResult> renderFence({
     required String pkg,
     required String id,
     required String language,
     required String content,
-    DshGoScope scope = DshGoScope.none,
+    KacrAiScope scope = KacrAiScope.none,
     String? locale,
   }) async {
     fenceCalls.add((pkg: pkg, id: id, language: language, content: content, scope: scope));
     if (onRenderFence != null) return await onRenderFence!(pkg, id, language, content, scope);
-    return DshGoFenceResult(
+    return KacrAiFenceResult(
       pkg: pkg,
       id: id,
       view: {
@@ -96,11 +96,11 @@ class _V15ChatBridge extends FakeBridge {
   }
 
   @override
-  Future<DshGoBeforeSendResult> beforeSend({
+  Future<KacrAiBeforeSendResult> beforeSend({
     required List<String> plugins,
     required String text,
-    DshGoScope scope = DshGoScope.none,
-    List<DshGoAttachmentMeta> attachments = const [],
+    KacrAiScope scope = KacrAiScope.none,
+    List<KacrAiAttachmentMeta> attachments = const [],
     String? locale,
   }) async {
     beforeSendCalls.add((plugins: plugins, text: text, scope: scope, attachments: attachments));
@@ -109,10 +109,10 @@ class _V15ChatBridge extends FakeBridge {
   }
 
   @override
-  Future<DshGoMentionResult> queryMentions({
+  Future<KacrAiMentionResult> queryMentions({
     required String query,
     String? prefix,
-    DshGoScope scope = DshGoScope.none,
+    KacrAiScope scope = KacrAiScope.none,
     String? locale,
   }) async {
     mentionCalls.add((query: query, prefix: prefix, scope: scope));
@@ -144,8 +144,8 @@ Map<String, Object?> _v15Plugin(
   'issues': const <Object>[],
 };
 
-DshGoContributions _contribs(List<Map<String, Object?>> plugins) =>
-    DshGoContributions.fromJson({'v': 1, 'bridge': '0.5.0', 'rev': 'v15', 'limits': {}, 'plugins': plugins})!;
+KacrAiContributions _contribs(List<Map<String, Object?>> plugins) =>
+    KacrAiContributions.fromJson({'v': 1, 'bridge': '0.5.0', 'rev': 'v15', 'limits': {}, 'plugins': plugins})!;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -472,7 +472,7 @@ void main() {
     testWidgets('debounces 200ms, passes scope.backend & prefix, handles timeout, and inserts mention', (tester) async {
       final input = MentionTextController();
       addTearDown(input.dispose);
-      final calls = <({String query, String? prefix, DshGoScope scope})>[];
+      final calls = <({String query, String? prefix, KacrAiScope scope})>[];
 
       final controller = MentionPickerController(
         input: input,
@@ -491,9 +491,9 @@ void main() {
           if (query == 'slow') {
             await Future<void>.delayed(const Duration(seconds: 2));
           }
-          return DshGoMentionResult(
+          return KacrAiMentionResult(
             items: [
-              DshGoMentionItem(
+              KacrAiMentionItem(
                 pkg: 'gh',
                 id: 'issues',
                 prefix: 'gh',
@@ -719,7 +719,7 @@ void main() {
           ),
         ]),
       );
-      bridge.views['dock-a/d1'] = const DshGoView(
+      bridge.views['dock-a/d1'] = const KacrAiView(
         pkg: 'dock-a',
         id: 'd1',
         view: {
@@ -738,7 +738,7 @@ void main() {
           ],
         },
       );
-      bridge.views['dock-b/d2'] = const DshGoView(
+      bridge.views['dock-b/d2'] = const KacrAiView(
         pkg: 'dock-b',
         id: 'd2',
         view: {
@@ -836,7 +836,7 @@ void main() {
       // 2. Timeout > 300ms fails open (advance FakeAsync clock past 300ms).
       bridge.onBeforeSend = (_, _, _, _) async {
         await Future<void>.delayed(const Duration(milliseconds: 500));
-        return const DshGoBeforeSendResult(allow: false, warning: 'late');
+        return const KacrAiBeforeSendResult(allow: false, warning: 'late');
       };
       final timeoutFuture = runNativeBeforeSendGuard(
         ctx,
@@ -853,7 +853,7 @@ void main() {
       await tester.pump(const Duration(milliseconds: 200));
 
       // 3. allow: false -> user can override with "Ignore and send".
-      bridge.onBeforeSend = (_, _, _, _) => const DshGoBeforeSendResult(
+      bridge.onBeforeSend = (_, _, _, _) => const KacrAiBeforeSendResult(
         allow: false,
         warning: 'Found API key',
         byPkg: 'guard',
@@ -868,7 +868,7 @@ void main() {
       expect((dOverride as BeforeSendProceed).text, 'secret=123');
 
       // 4. modifiedText -> user chooses "Use changes and send".
-      bridge.onBeforeSend = (_, _, _, _) => const DshGoBeforeSendResult(
+      bridge.onBeforeSend = (_, _, _, _) => const KacrAiBeforeSendResult(
         allow: true,
         modifiedText: 'secret=[REDACTED]',
         confirmPrompt: 'Redact secret?',

@@ -26,7 +26,7 @@ class ThisComputer {
   /// Null until the host answers.
   final GatewayState? gateway;
 
-  /// Null until the host answers `/dsh-go/v1/remote-account` (or on older hosts).
+  /// Null until the host answers `/kacrai/v1/remote-account` (or on older hosts).
   final RemoteAccountState? remoteAccount;
   final Object? error;
 
@@ -54,7 +54,7 @@ abstract class ThisComputerController extends Notifier<ThisComputer> {
   Future<void> pair();
   Future<void> cancelPairing();
 
-  /// Pairs with the computer whose `dshgo://pair` link this is.
+  /// Pairs with the computer whose `kacrai://pair` link this is.
   Future<void> join(String link, {String? relayToken});
   Future<void> rename(String name);
   Future<void> remove(String deviceId);
@@ -75,7 +75,7 @@ abstract class ThisComputerController extends Notifier<ThisComputer> {
   /// Re-reads [GatewayState.firewall] from the host without elevating.
   Future<void> refreshFirewall() async {}
 
-  // ── Built-in DSH Remote account (`/dsh-go/v1/remote-account`) ──────────────
+  // ── Built-in DSH Remote account (`/kacrai/v1/remote-account`) ──────────────
 
   Future<({List<RemoteAccountProvider> providers, bool supportsPairing})> remoteAccountProviders({
     String? serverUrl,

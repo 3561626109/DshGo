@@ -44,15 +44,15 @@ final pairingScannerProvider = Provider<PairingScannerBuilder>((ref) {
 class RemotePairingPage extends ConsumerStatefulWidget {
   const RemotePairingPage({super.key, this.computers = false, this.link, this.unified = false});
 
-  /// Pairs a computer running DSH Go (its `dshgo://pair` code), which needs no account; else the page is
+  /// Pairs a computer running KacrAi (its `kacrai://pair` code), which needs no account; else the page is
   /// for DSH Remote's codes (or both when [unified] is true).
   final bool computers;
 
-  /// A `dshgo://pair` link that came by itself: shown for confirming at once.
+  /// A `kacrai://pair` link that came by itself: shown for confirming at once.
   final String? link;
 
   /// Unified scan mode: opens the scanner immediately without requiring a DeepSeek
-  /// account up front, auto-detecting both `dshgo://pair` and DSH Remote pairing codes.
+  /// account up front, auto-detecting both `kacrai://pair` and DSH Remote pairing codes.
   final bool unified;
 
   static Route<void> route({bool computers = false, String? link}) => MaterialPageRoute<void>(

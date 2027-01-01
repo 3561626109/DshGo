@@ -35,8 +35,8 @@ import '../../shell/golden_harness.dart'
 import '../../terminal/support.dart' show FakeTerminalBackend, infoJson, settleTerminal, terminalOverrides;
 import 'support.dart';
 
-DshGoContributions _v15Contributions(List<Map<String, Object?>> plugins, {String rev = 'r-v15'}) =>
-    DshGoContributions.fromJson({'v': 1, 'bridge': '0.5.0', 'rev': rev, 'limits': {}, 'plugins': plugins})!;
+KacrAiContributions _v15Contributions(List<Map<String, Object?>> plugins, {String rev = 'r-v15'}) =>
+    KacrAiContributions.fromJson({'v': 1, 'bridge': '0.5.0', 'rev': rev, 'limits': {}, 'plugins': plugins})!;
 
 Map<String, Object?> _v15Plugin(
   String pkg, {
@@ -131,7 +131,7 @@ void main() {
           ),
         ]),
       );
-      bridge.views['alpha-settings/cfg'] = const DshGoView(
+      bridge.views['alpha-settings/cfg'] = const KacrAiView(
         pkg: 'alpha-settings',
         id: 'cfg',
         title: '阿尔法配置',
@@ -224,7 +224,7 @@ void main() {
     });
 
     testWidgets('optimistic toggle updates immediately and rolls back on invoke failure', (tester) async {
-      final completer = Completer<DshGoInvokeResult>();
+      final completer = Completer<KacrAiInvokeResult>();
       final bridge = FakeBridge(
         _v15Contributions([
           _v15Plugin(
@@ -271,7 +271,7 @@ void main() {
       expect(readSwitch().value, isTrue);
 
       // Bridge fails -> switch rolls back cleanly to false.
-      completer.completeError(const DshRemoteException('dsh-go/plugin-error', 'failed'));
+      completer.completeError(const DshRemoteException('kacrai/plugin-error', 'failed'));
       await tester.pumpAndSettle();
       expect(readSwitch().value, isFalse);
 
@@ -647,7 +647,7 @@ void main() {
             },
           ),
         ]),
-      )..answer = (_) => const DshGoInvokeResult(effects: [
+      )..answer = (_) => const KacrAiInvokeResult(effects: [
         {'type': 'insert', 'text': 'git status'},
       ]);
 

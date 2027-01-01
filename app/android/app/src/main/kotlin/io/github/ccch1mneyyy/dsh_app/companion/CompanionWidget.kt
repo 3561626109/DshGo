@@ -23,7 +23,7 @@ import java.util.Calendar
  * The app sends what the room looks like through MethodChannel `dsh/companion_widget` (`update`);
  * it is kept in this module's own preferences and drawn on every widget. Between visits the
  * provider only moves her between awake and asleep with the hour and lets an activity run out.
- * Tapping opens the room through the app's own page link, `dshgo://open/companion`.
+ * Tapping opens the room through the app's own page link, `kacrai://open/companion`.
  */
 class CompanionWidgetProvider : AppWidgetProvider() {
     override fun onUpdate(context: Context, manager: AppWidgetManager, ids: IntArray) {
@@ -96,7 +96,7 @@ class CompanionWidgetProvider : AppWidgetProvider() {
             val open = PendingIntent.getActivity(
                 context,
                 0,
-                Intent(Intent.ACTION_VIEW, Uri.parse("dshgo://open/companion"))
+                Intent(Intent.ACTION_VIEW, Uri.parse("kacrai://open/companion"))
                     .setPackage(context.packageName)
                     .addFlags(Intent.FLAG_ACTIVITY_NEW_TASK),
                 PendingIntent.FLAG_UPDATE_CURRENT or PendingIntent.FLAG_IMMUTABLE,

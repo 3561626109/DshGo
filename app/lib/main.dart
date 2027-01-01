@@ -49,7 +49,7 @@ Future<void> _startApp([List<String> args = const []]) async {
   unawaited(Feel.load(deferRest: true));
   registerThirdPartyLicenses();
   registerFontLicenses();
-  // dshgo://open/tavern: the page lives in ui/, which links/ does not import.
+  // kacrai://open/tavern: the page lives in ui/, which links/ does not import.
   registerPageLink(tavernPageLink, () => const TavernHomePage());
   // Edge-to-edge with transparent system bars; pages refine the icon brightness
   // through AnnotatedRegion(dshSystemOverlay(...)).

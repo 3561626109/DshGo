@@ -1,0 +1,4 @@
+# dsh plugin --profile web add /path/to/kacrai-example-files
+- insert:
+    - id: kacrai-example-files
+      name: kacrai-example-files

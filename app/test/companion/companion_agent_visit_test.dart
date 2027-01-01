@@ -12156,7 +12156,7 @@ void main() {
           });
           return;
         }
-        if (request.method == 'GET' && request.uri.path == '/dsh-go/v1/companion/auxiliary') {
+        if (request.method == 'GET' && request.uri.path == '/kacrai/v1/companion/auxiliary') {
           visionQueries.add(request.uri.queryParameters);
           request.response
             ..headers.contentType = ContentType.json
@@ -12180,7 +12180,7 @@ void main() {
           await request.response.close();
           return;
         }
-        if (request.method == 'POST' && request.uri.path == '/dsh-go/v1/companion/auxiliary/screen') {
+        if (request.method == 'POST' && request.uri.path == '/kacrai/v1/companion/auxiliary/screen') {
           final body = Map<String, Object?>.from(jsonDecode(await utf8.decoder.bind(request).join()) as Map);
           visionRequests.add(body);
           final behavior = visionBehavior;

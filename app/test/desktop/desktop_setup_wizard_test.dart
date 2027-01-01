@@ -119,8 +119,8 @@ void main() {
         tag: 'v2.2.0',
         apks: const {},
         desktopAsset: ReleaseAsset(
-          name: 'dsh-go-windows-x64-2.2.0-setup.exe',
-          url: Uri.parse('https://dl.chimneys.ai/download/2.2.0/dsh-go-windows-x64-2.2.0-setup.exe'),
+          name: 'kacrai-windows-x64-2.2.0-setup.exe',
+          url: Uri.parse('https://dl.chimneys.ai/download/2.2.0/kacrai-windows-x64-2.2.0-setup.exe'),
         ),
       ),
     );

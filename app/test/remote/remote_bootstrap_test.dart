@@ -174,10 +174,10 @@ dsh() {
 
       final without = await launch();
       expect(without, isNot(contains('--patch')));
-      File('${home.path}/.dsh-go/agents/dsh/hive.yml').createSync(recursive: true);
+      File('${home.path}/.kacrai/agents/dsh/hive.yml').createSync(recursive: true);
       final withPatch = await launch();
       expect(withPatch.take(without.length), without);
-      expect(withPatch.skip(without.length), ['--patch', endsWith('/.dsh-go/agents/dsh/hive.yml')]);
+      expect(withPatch.skip(without.length), ['--patch', endsWith('/.kacrai/agents/dsh/hive.yml')]);
       expect(RemoteDshBootstrap(shell).startScript(), isNot(contains('hive.yml')));
       expect(
         RemoteDshBootstrap(shell, joinHive: true, launchCommand: 'custom').startScript(),

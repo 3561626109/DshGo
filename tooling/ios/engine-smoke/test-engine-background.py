@@ -35,7 +35,7 @@ class Peer(BaseHTTPRequestHandler):
     def do_POST(self):
         value = json.loads(self.rfile.read(int(self.headers['Content-Length'])))
         assert self.headers['Cookie'] == 'dsh-auth-test=synthetic'
-        assert self.path == '/dsh-go/v1/lifecycle'
+        assert self.path == '/kacrai/v1/lifecycle'
         # A busy engine accepts connections but misses two 4s observation deadlines.
         if value['foreground'] and self.server.slow_posts < 2:
             self.server.slow_posts += 1

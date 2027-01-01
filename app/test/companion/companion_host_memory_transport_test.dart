@@ -19,7 +19,7 @@ import 'package:dsh_app/state/companion_agent_state.dart' show companionSocialRo
 import 'package:dsh_app/state/settings_state.dart' show AppSettings, settingsProvider;
 import 'package:dsh_app/usage/usage_stats.dart';
 
-const _path = '/dsh-go/v1/companion/auxiliary';
+const _path = '/kacrai/v1/companion/auxiliary';
 const _time = 1795260000123;
 
 // Captured from actual A02h routes by checks/A02d-wire-fixtures.mjs.

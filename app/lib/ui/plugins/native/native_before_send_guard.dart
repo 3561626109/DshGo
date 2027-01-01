@@ -11,7 +11,7 @@
 // - Never lets a plugin turn an ordinary message into a slash command (`/...`).
 
 import 'package:dsh_client/dsh_client.dart'
-    show DshGoAttachmentMeta, DshGoBeforeSendResult, DshGoScope, dshGoBeforeSendDefaultTimeout;
+    show KacrAiAttachmentMeta, KacrAiBeforeSendResult, KacrAiScope, dshGoBeforeSendDefaultTimeout;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -65,16 +65,16 @@ Future<BeforeSendDecision> runNativeBeforeSendGuard(
   if (bridge == null) return BeforeSendProceed(text);
 
   final meta = [
-    for (final a in attachments) DshGoAttachmentMeta(name: a.name, bytes: a.bytes.length, mediaType: a.mediaType),
+    for (final a in attachments) KacrAiAttachmentMeta(name: a.name, bytes: a.bytes.length, mediaType: a.mediaType),
   ];
 
-  final DshGoBeforeSendResult result;
+  final KacrAiBeforeSendResult result;
   try {
     result = await bridge
         .beforeSend(
           plugins: plugins,
           text: text,
-          scope: DshGoScope(sessionId: sessionId, backend: backend),
+          scope: KacrAiScope(sessionId: sessionId, backend: backend),
           attachments: meta,
           locale: ref.read(nativeLocaleProvider),
         )

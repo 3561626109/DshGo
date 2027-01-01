@@ -6,7 +6,7 @@ import { afterAll, describe, expect, it } from 'vitest';
 import { grantActive, type Grant } from '../src/beta-auth';
 
 const worker = resolve(__dirname, '..');
-const dir = mkdtempSync(join(tmpdir(), 'dshgo-beta-expiry-'));
+const dir = mkdtempSync(join(tmpdir(), 'kacrai-beta-expiry-'));
 const bin = join(dir, 'bin');
 const log = join(dir, 'grants');
 mkdirSync(bin);

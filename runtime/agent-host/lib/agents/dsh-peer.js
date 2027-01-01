@@ -130,7 +130,7 @@ export function mountDshPeer(ctx, { getPeers, wanted, skips = () => false, peerD
   const equipped = new WeakSet();
   function equip(agent) {
     if (equipped.has(agent)) return;
-    agent.ctx.plugin({ name: 'dsh-go-peers', inject: ['tools'], apply(scope) {
+    agent.ctx.plugin({ name: 'kacrai-peers', inject: ['tools'], apply(scope) {
       for (const { name, description, inputSchema } of PEER_TOOLS) scope.tools.register({
         name: name === 'peers' ? name : `peers_${name}`, host: 'independent', description, parameters: inputSchema,
         output: { schema: { type: 'string' }, render: (_args, value) => [{ type: 'text', text: value }] },

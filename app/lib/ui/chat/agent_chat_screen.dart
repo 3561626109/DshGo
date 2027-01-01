@@ -162,7 +162,7 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
     pluginTitleOf: (pkg) => ref.read(nativePluginTitleProvider(pkg)),
     queryPluginMentions: ({required query, prefix, required scope}) {
       final bridge = ref.read(nativeBridgeProvider);
-      if (bridge == null) return Future.value(DshGoMentionResult.empty);
+      if (bridge == null) return Future.value(KacrAiMentionResult.empty);
       return bridge.queryMentions(
         query: query,
         prefix: prefix,
@@ -649,7 +649,7 @@ class _AgentChatScreenState extends ConsumerState<AgentChatScreen> with WidgetsB
         context,
         ref,
         choice.action,
-        scope: DshGoScope(sessionId: _extSessionIdOf(view), backend: view.backendId),
+        scope: KacrAiScope(sessionId: _extSessionIdOf(view), backend: view.backendId),
         composer: _nativeHost,
       );
     }
@@ -1567,7 +1567,7 @@ class _AgentComposerStripSlotState extends ConsumerState<_AgentComposerStripSlot
           package: strip.package,
           surface: NativeSurface.composerStrip,
           id: strip.id,
-          scope: DshGoScope(sessionId: widget.sessionId, backend: widget.backend),
+          scope: KacrAiScope(sessionId: widget.sessionId, backend: widget.backend),
         ),
       );
     }
@@ -1576,7 +1576,7 @@ class _AgentComposerStripSlotState extends ConsumerState<_AgentComposerStripSlot
   @override
   Widget build(BuildContext context) {
     final strips = ref.watch(nativeStripsForBackendProvider(widget.backend)).take(StripMetrics.live).toList();
-    final scope = DshGoScope(sessionId: widget.sessionId, backend: widget.backend);
+    final scope = KacrAiScope(sessionId: widget.sessionId, backend: widget.backend);
     final ready = <({NativeStrip strip, String text, String? icon, String? tone})>[];
     for (final strip in strips) {
       final state = ref.watch(
@@ -1651,7 +1651,7 @@ class _AgentComposerCapsuleBarState extends ConsumerState<_AgentComposerCapsuleB
   Widget build(BuildContext context) {
     final quick = ref.watch(uiOverridesProvider.select((o) => o.config.quickActions)) ?? const <UiQuickAction>[];
     final plugins = ref.watch(nativeComposerActionsForBackendProvider(widget.backend));
-    final scope = DshGoScope(sessionId: widget.sessionId, backend: widget.backend);
+    final scope = KacrAiScope(sessionId: widget.sessionId, backend: widget.backend);
     final items = <CapsuleItem>[];
     for (final (i, q) in quick.indexed) {
       if (q.action is UiCommandAction) continue;

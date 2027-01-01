@@ -352,7 +352,7 @@ final _resolvedPluginThemeProvider = Provider<({ThemePack? pack, PluginThemeFall
     }
   }
   // Cold start / bridge disconnected: serve the last validated snapshot until the
-  // bridge actually returns a non-null DshGoContributions snapshot confirming the
+  // bridge actually returns a non-null KacrAiContributions snapshot confirming the
   // selected plugin theme is unavailable.
   final raw = ref.watch(nativeRawContributionsProvider);
   final hasConfirmedSnapshot = !raw.isLoading && !raw.hasError && raw.value != null;

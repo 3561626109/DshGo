@@ -1,4 +1,4 @@
-// Pairing a computer by its `dshgo://pair` code: the flow, the page that needs no account, and
+// Pairing a computer by its `kacrai://pair` code: the flow, the page that needs no account, and
 // the link that opens it.
 
 import 'dart:async';
@@ -259,7 +259,7 @@ void main() {
   });
 
   group('the link', () {
-    testWidgets('dshgo://pair opens the page, and only for a real code', (tester) async {
+    testWidgets('kacrai://pair opens the page, and only for a real code', (tester) async {
       usePhoneView(tester);
       final router = LinkRouter(const Stream.empty());
       addTearDown(router.dispose);
@@ -277,7 +277,7 @@ void main() {
       );
       off = registerComputerLinks(router);
       addTearDown(off);
-      expect(await router.open(Uri.parse('dshgo://pair?v=1&k=junk&s=x')), isFalse);
+      expect(await router.open(Uri.parse('kacrai://pair?v=1&k=junk&s=x')), isFalse);
       expect(find.byType(RemotePairingPage), findsNothing);
       expect(await router.open(Uri.parse(_link())), isTrue);
       await tester.pumpAndSettle();

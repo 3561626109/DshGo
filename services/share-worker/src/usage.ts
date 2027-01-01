@@ -1,7 +1,7 @@
 // Anonymous daily usage ingestion (`POST /api/usage/v1`, JSON <= 2 KB).
 // Accepts schema v1, v2 (+model/rom), and v3 (+tavern/room/call/tok_in/tok_out);
 // clients fall back v3 -> v2 -> v1 on 400. Returns 204 on success; 404 when
-// USAGE_SECRET or the dshgo_usage dataset is unconfigured (signals app to pause
+// USAGE_SECRET or the kacrai_usage dataset is unconfigured (signals app to pause
 // reporting for the day).
 //
 // Privacy: client IP is only used for transient per-minute rate limiting and
@@ -140,7 +140,7 @@ export async function usage(request: Request, env: Env, now = Date.now()): Promi
   if (seen.size >= 50_000) seen.clear();
   seen.add(key);
   const c = report.counts;
-  // dshgo_usage: blob1 day, blob2 device, blob3 app, blob4 abi, blob5 maker,
+  // kacrai_usage: blob1 day, blob2 device, blob3 app, blob4 abi, blob5 maker,
   // blob6 lang, blob7 engine, blob8 model, blob9 rom (empty before v2);
   // double1 build, double2 sdk, double3..8 counts, double9 the contract
   // (1–3), double10..14 v3's counts (0 before v3).

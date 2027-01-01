@@ -295,11 +295,11 @@ test('validate-wire checks NA v1.5 HTTP routes and WS lifecycle.event frames', (
   try {
     const capture = join(dir, 'v15.jsonl')
     const lines = [
-      { kind: 'http', method: 'POST', path: '/dsh-go/v1/mentions/query', status: 200, req: { v: 1, query: 'a' }, res: { v: 1, items: [] } },
-      { kind: 'http', method: 'POST', path: '/dsh-go/v1/fence/render', status: 200, req: { v: 1, pkg: 'demo', id: 'f1', language: 'custom-x', content: 'x' }, res: { v: 1, pkg: 'demo', id: 'f1', view: { type: 'text', text: 'x' }, data: null, rev: null, stats: { bytes: 25, nodes: 1, depth: 1 }, issues: [] } },
-      { kind: 'http', method: 'POST', path: '/dsh-go/v1/hooks/before-send', status: 200, req: { v: 1, plugins: ['demo'], text: 'hi' }, res: { v: 1, allow: true } },
-      { kind: 'http', method: 'POST', path: '/dsh-go/v1/hooks/event', status: 204, req: { v: 1, event: 'app.foreground' } },
-      { kind: 'http', method: 'GET', path: '/dsh-go/v1/canvas/demo/board/_manifest', status: 200, res: { v: 1, pkg: 'demo', id: 'board', entry: 'index.html', files: [{ path: 'index.html', bytes: 10, mediaType: 'text/html; charset=utf-8' }], totalBytes: 10 } },
+      { kind: 'http', method: 'POST', path: '/kacrai/v1/mentions/query', status: 200, req: { v: 1, query: 'a' }, res: { v: 1, items: [] } },
+      { kind: 'http', method: 'POST', path: '/kacrai/v1/fence/render', status: 200, req: { v: 1, pkg: 'demo', id: 'f1', language: 'custom-x', content: 'x' }, res: { v: 1, pkg: 'demo', id: 'f1', view: { type: 'text', text: 'x' }, data: null, rev: null, stats: { bytes: 25, nodes: 1, depth: 1 }, issues: [] } },
+      { kind: 'http', method: 'POST', path: '/kacrai/v1/hooks/before-send', status: 200, req: { v: 1, plugins: ['demo'], text: 'hi' }, res: { v: 1, allow: true } },
+      { kind: 'http', method: 'POST', path: '/kacrai/v1/hooks/event', status: 204, req: { v: 1, event: 'app.foreground' } },
+      { kind: 'http', method: 'GET', path: '/kacrai/v1/canvas/demo/board/_manifest', status: 200, res: { v: 1, pkg: 'demo', id: 'board', entry: 'index.html', files: [{ path: 'index.html', bytes: 10, mediaType: 'text/html; charset=utf-8' }], totalBytes: 10 } },
       { kind: 'ws', dir: 'up', text: JSON.stringify({ t: 'lifecycle.event', event: 'session.opened', scope: { sessionId: 's1' } }) },
     ]
     writeFileSync(capture, lines.map((l) => JSON.stringify(l)).join('\n') + '\n')

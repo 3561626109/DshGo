@@ -8,16 +8,16 @@ import { test } from 'node:test';
 
 const TARGETS = [
   ['host', '../agent-host/'],
-  ['bridge', '../bridge/dsh-go-bridge/'],
+  ['bridge', '../bridge/kacrai-bridge/'],
 ];
 
 const writeJson = (file, value) => writeFileSync(file, JSON.stringify(value));
 
-test('agent-host and dsh-go-bridge keep catalog-filter.js and hub.js byte-identical', () => {
+test('agent-host and kacrai-bridge keep catalog-filter.js and hub.js byte-identical', () => {
   for (const rel of ['lib/agents/catalog-filter.js', 'lib/agents/dsh-history.js', 'lib/agents/hub.js']) {
     const hostBytes = readFileSync(new URL(`../agent-host/${rel}`, import.meta.url));
-    const bridgeBytes = readFileSync(new URL(`../bridge/dsh-go-bridge/${rel}`, import.meta.url));
-    assert.deepEqual(hostBytes, bridgeBytes, `${rel} diverged between agent-host and dsh-go-bridge`);
+    const bridgeBytes = readFileSync(new URL(`../bridge/kacrai-bridge/${rel}`, import.meta.url));
+    assert.deepEqual(hostBytes, bridgeBytes, `${rel} diverged between agent-host and kacrai-bridge`);
   }
 });
 
@@ -208,8 +208,8 @@ for (const [name, base] of TARGETS) {
     assert.equal(isUnderTempRoot('/tmp-project/repo'), false);
     assert.equal(isUnderTempRoot('/var/folders-backup/repo'), false);
     assert.equal(isUnderTempRoot('/tmp/oil-1/../../home/dev/repo'), false);
-    assert.equal(isUnderTempRoot('C:\\Projects\\dsh-go'), false);
-    assert.equal(isUnderTempRoot('/home/dev/dsh-go'), false);
+    assert.equal(isUnderTempRoot('C:\\Projects\\kacrai'), false);
+    assert.equal(isUnderTempRoot('/home/dev/kacrai'), false);
     assert.equal(isUnderTempRoot(''), false);
 
     assert.equal(isUnderTempRoot('/custom-temp/one', ['/custom-temp']), true);

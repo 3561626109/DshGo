@@ -9,11 +9,11 @@
 
 namespace firewall {
 
-// Windows Firewall rule name specified in docs/design/desktop.md ("DSH Go 主机").
-inline constexpr wchar_t kRuleName[] = L"DSH Go \u4E3B\u673A";
+// Windows Firewall rule name specified in docs/design/desktop.md ("KacrAi 主机").
+inline constexpr wchar_t kRuleName[] = L"KacrAi \u4E3B\u673A";
 inline constexpr wchar_t kHelperFlag[] = L"--dsh-allow-firewall";
 
-// Exit codes returned by the elevated helper process (`dsh_go.exe --dsh-allow-firewall <node.exe>`).
+// Exit codes returned by the elevated helper process (`kacrai.exe --dsh-allow-firewall <node.exe>`).
 inline constexpr int kHelperExitOk = 0;
 inline constexpr int kHelperExitInvalidArgs = 2;
 inline constexpr int kHelperExitNotFound = 3;
@@ -53,12 +53,12 @@ std::wstring DefaultBundledNodePath(const std::wstring& exe_path);
 // Quotes a single argument using Microsoft Win32 CommandLineToArgvW rules.
 std::wstring QuoteWin32Arg(const std::wstring& arg);
 
-// Builds parameters passed to `dsh_go.exe` via ShellExecuteExW("runas").
+// Builds parameters passed to `kacrai.exe` via ShellExecuteExW("runas").
 std::wstring BuildHelperParameters(const std::wstring& normalized_program);
 
 // Builds the three idempotent netsh command lines run by the elevated helper:
 //   1. delete all inbound rules for |normalized_program| (removes Windows auto-block rules)
-//   2. delete any stale inbound rule named "DSH Go 主机" (removes old install-dir rules)
+//   2. delete any stale inbound rule named "KacrAi 主机" (removes old install-dir rules)
 //   3. add inbound allow rule on profile=private for |normalized_program|
 std::vector<std::wstring> BuildNetshCommandLines(
     const std::wstring& netsh_exe,

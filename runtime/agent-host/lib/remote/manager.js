@@ -2,7 +2,7 @@
 // - chmod-0600 persistence in <dataRoot>/remote/account.json (zero secret exposure over HTTP)
 // - Same-key identity unification: host uses gateway.key by default, auto-rotating only on 409/revocation
 // - Companion role:'client' enrollment via register-owned-role (gracefully skipped on hostOnly pairing)
-// - HostTunnel + multi-host ClientHivePool + /dsh-go/v1/remote-account REST & SSE route.
+// - HostTunnel + multi-host ClientHivePool + /kacrai/v1/remote-account REST & SSE route.
 import { EventEmitter } from 'node:events';
 import { chmodSync, mkdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
@@ -233,7 +233,7 @@ export class RemoteManager extends EventEmitter {
     } catch { /* ignore */ }
     return {
       deviceId: this.#store.host.deviceId,
-      name: this.#gateway.name || 'dsh-go-host',
+      name: this.#gateway.name || 'kacrai-host',
       role: 'host',
       platform: hostPlatform(),
       identityKey: this.#hostPublicKey(),
@@ -245,7 +245,7 @@ export class RemoteManager extends EventEmitter {
   #clientDescriptor() {
     return {
       deviceId: this.#store.client.deviceId,
-      name: `${this.#gateway.name || 'dsh-go-host'} (Hive)`,
+      name: `${this.#gateway.name || 'kacrai-host'} (Hive)`,
       role: 'client',
       platform: hostPlatform(),
       identityKey: this.#store.client.publicKey,
@@ -1015,7 +1015,7 @@ export class RemoteManager extends EventEmitter {
     return this.state();
   }
 
-  // ── HTTP & SSE Route (`/dsh-go/v1/remote-account`) ────────────────────────
+  // ── HTTP & SSE Route (`/kacrai/v1/remote-account`) ────────────────────────
 
   async handle(req, res, url, { send, readJson, error }) {
     if (req.method === 'GET') {

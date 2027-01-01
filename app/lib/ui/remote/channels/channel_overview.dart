@@ -31,7 +31,9 @@ import '../../theme/app_icons.dart';
 import '../agent_settings_page.dart';
 import 'channel_bits.dart';
 import 'channel_gateway.dart';
+import 'channel_model_sheet.dart';
 import 'channel_ops.dart';
+import 'kacr_relay_sheet.dart';
 
 class ChannelOverview extends ConsumerWidget {
   const ChannelOverview({super.key, required this.all, required this.onPickAgent});
@@ -66,6 +68,11 @@ class ChannelOverview extends ConsumerWidget {
                   ]),
                   subtitle: _about(l10n, channel),
                   subtitleMaxLines: 2,
+                  trailing: IconButton(
+                    tooltip: l10n.channelModelSwitch,
+                    icon: const Icon(AppIcons.swap, size: 20),
+                    onPressed: () => unawaited(showChannelModelSheet(context, channel)),
+                  ),
                   chevron: true,
                   onTap: () => unawaited(openChannelForm(context, ref, all, channel: channel)),
                 ),
@@ -79,6 +86,21 @@ class ChannelOverview extends ConsumerWidget {
               subtitleMaxLines: 2,
               chevron: false,
               onTap: () => unawaited(openChannelForm(context, ref, all)),
+            ),
+          ],
+        ),
+        const SizedBox(height: 24),
+        ListPageCard(
+          title: l10n.kacrRelaySection,
+          children: [
+            ListPageRow(
+              key: const ValueKey('channel-kacr-relay'),
+              icon: AppIcons.diagram,
+              title: l10n.kacrRelayTitle,
+              subtitle: l10n.kacrRelayHint,
+              subtitleMaxLines: 2,
+              chevron: true,
+              onTap: () => unawaited(showKacrRelaySheet(context)),
             ),
           ],
         ),

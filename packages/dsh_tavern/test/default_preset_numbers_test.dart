@@ -26,14 +26,14 @@ void main() {
                 'removeField': true,
                 'extensions': {
                   'removeExtension': true,
-                  'dshgo': {'removeSetting': true},
+                  'kacrai': {'removeSetting': true},
                 },
               },
             },
           }),
         )).preset;
         final native = (await h.engine.importPreset(await h.engine.exportPreset(imported.id))).preset;
-        final carrier = scriptMap(scriptMap(native.raw['extensions'])['dshgo'])['presetEnvelope'];
+        final carrier = scriptMap(scriptMap(native.raw['extensions'])['kacrai'])['presetEnvelope'];
         expect(carrier, isA<Map<String, Object?>>());
         await h.engine.setDefaultPreset(native.id);
         h.bridge.attachHost(ScriptHost());
@@ -45,7 +45,7 @@ void main() {
           if (withSiblings)
             'extensions': {
               'extensionNote': 11,
-              'dshgo': {'workingNote': 'new'},
+              'kacrai': {'workingNote': 'new'},
             },
         }, expectedVersion: before.version);
         await h.engine.updateDefaultPresetNumbers({'temperature': 0.7});
@@ -59,7 +59,7 @@ void main() {
           'temperature': 0.7,
           'extensions': {
             if (withSiblings) 'extensionNote': 11,
-            'dshgo': {'presetEnvelope': carrier, if (withSiblings) 'workingNote': 'new'},
+            'kacrai': {'presetEnvelope': carrier, if (withSiblings) 'workingNote': 'new'},
           },
         });
         expect((await h.engine.preset(native.id))!.raw, native.raw);

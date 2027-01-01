@@ -25,7 +25,7 @@ import 'authoring_simulation.dart';
 import 'backup.dart';
 import 'director.dart';
 import 'director/direct_tool.dart' as director_core;
-import 'dshgo_inspection.dart';
+import 'kacrai_inspection.dart';
 import 'gameplay.dart';
 import 'gameplay_bindings.dart';
 import 'gameplay_cast.dart';
@@ -1006,7 +1006,7 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
             : _stateAt(chat.id, leaf);
         final provenance =
             state['chatJsonlSourceFile'] ??
-            (chat == null ? null : _map(_map(chat.metadata['dshgo'])['chatJsonl'])['rootFile']);
+            (chat == null ? null : _map(_map(chat.metadata['kacrai'])['chatJsonl'])['rootFile']);
         final sourceFile = provenance is String ? provenance : null;
         final selection = _personas.resolve(personaId: chat?.personaId);
         final settings = _personaSettings(_effectiveReadSettings(chat, metadata), selection);
@@ -1427,7 +1427,7 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
             settings['stateEnabled'] != false,
             gameplay: gameplay,
           );
-          if (gameplay != null && state['dshgoPackDefinitionConfigId'] == gameplay.effectiveConfigId) {
+          if (gameplay != null && state['kacraiPackDefinitionConfigId'] == gameplay.effectiveConfigId) {
             _ensureGameplayConfig(this, gameplay);
           }
           _store.append(
@@ -1704,7 +1704,7 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
     final result = <TavernTreeNode>[];
     for (final node in nodes) {
       final message = node.message;
-      final own = node.extra['dshgo'];
+      final own = node.extra['kacrai'];
       final name = own is Map<String, Object?> ? own['branchName'] : null;
       result.add(
         TavernTreeNode(
@@ -1987,9 +1987,9 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
 
   void _guardPresetCarrier(Map<String, Object?> previous, Map<String, Object?> next, {bool inheritMissing = false}) {
     const key = 'presetEnvelope';
-    final before = _readMap(_readMap(previous['extensions'])['dshgo']);
+    final before = _readMap(_readMap(previous['extensions'])['kacrai']);
     final extensions = next['extensions'];
-    final namespace = _readMap(extensions)['dshgo'];
+    final namespace = _readMap(extensions)['kacrai'];
     final after = _readMap(namespace);
     if (inheritMissing &&
         before.containsKey(key) &&
@@ -1999,13 +1999,13 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
       // A full working replacement can omit the library-owned carrier and delete its editable siblings.
       next['extensions'] = {
         ..._readMap(extensions),
-        'dshgo': {...after, key: before[key]},
+        'kacrai': {...after, key: before[key]},
       };
       return;
     }
     if (before.containsKey(key) != after.containsKey(key) || !_presetJsonEquals(before[key], after[key])) {
       throw ArgumentError(
-        'extensions.dshgo.presetEnvelope is an export-owned carrier; edit the preset fields instead.',
+        'extensions.kacrai.presetEnvelope is an export-owned carrier; edit the preset fields instead.',
       );
     }
   }
@@ -2535,7 +2535,7 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
   _DisplayContext _displayContext(_DisplayChatView view, String? leaf) => view.contexts.putIfAbsent(leaf, () {
     final chat = view.chat;
     final node = leaf == null ? null : view.node(_store, leaf);
-    final override = node == null ? null : _map(node.extra['dshgo'])['tavernState'];
+    final override = node == null ? null : _map(node.extra['kacrai'])['tavernState'];
     final state = node == null
         ? _store.groupInitialState(chat.id)
         : override is Map<String, Object?>
@@ -2767,14 +2767,14 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
 
   TavernTurnInspection? _nodeInspection(String chatId, String nodeId) {
     final node = _inspectionNode(chatId, nodeId);
-    final json = node == null ? null : _map(node.extra['dshgo'])['inspection'];
+    final json = node == null ? null : _map(node.extra['kacrai'])['inspection'];
     if (json is! Map<String, Object?>) return null;
     final value = TavernTurnInspection.fromJson(json);
     return value.chatId == chatId && value.nodeId == nodeId ? value : null;
   }
 
   TavernTurnInspection? _storedLatestInspection(StoredChat chat) {
-    final latest = _map(_map(chat.metadata['dshgo'])['latestInspection']);
+    final latest = _map(_map(chat.metadata['kacrai'])['latestInspection']);
     final nodeId = latest['nodeId'];
     if (nodeId is String) return _nodeInspection(chat.id, nodeId);
     final json = latest['snapshot'];
@@ -2796,17 +2796,17 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
 
   Map<String, Object?> _inspectionExtra(Map<String, Object?> extra, TavernTurnInspection value) => {
     ...extra,
-    'dshgo': {..._map(extra['dshgo']), 'inspection': value.toJson()},
+    'kacrai': {..._map(extra['kacrai']), 'inspection': value.toJson()},
   };
 
   Map<String, Object?> _latestInspectionMetadata(Map<String, Object?> metadata, TavernTurnInspection? value) {
-    final own = _map(metadata['dshgo']);
+    final own = _map(metadata['kacrai']);
     if (value == null) {
       own.remove('latestInspection');
     } else {
       own['latestInspection'] = value.nodeId == null ? {'snapshot': value.toJson()} : {'nodeId': value.nodeId};
     }
-    return {...metadata, 'dshgo': own};
+    return {...metadata, 'kacrai': own};
   }
 
   void _writeLatestInspection(String chatId, TavernTurnInspection? value) {
@@ -3157,7 +3157,7 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
           document = _decodeObject(decodeAuthoringText(utf8.encode(exactText)).text, 'Lorebook');
           actualRaw = _authoringBook(document);
           WorldInfoBook.fromJson(id: id, source: WorldInfoSource.global, json: actualRaw);
-          final enveloped = !document.containsKey('entries') && document['format'] == 'dshgo-lorebook';
+          final enveloped = !document.containsKey('entries') && document['format'] == 'kacrai-lorebook';
           sourceName = enveloped ? document['stWorldName'] as String? : null;
           report = enveloped && document['importReport'] != null
               ? TavernImportReport.fromJson(document['importReport']! as Map<String, Object?>)
@@ -3196,7 +3196,7 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
             ? actualRaw
             : {
                 ...?preservedEnvelope,
-                'format': 'dshgo-lorebook',
+                'format': 'kacrai-lorebook',
                 'version': 1,
                 'stWorldName': ?sourceName,
                 if (report != null) 'importReport': report.toJson(),
@@ -3512,7 +3512,7 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
     Map<String, Object?> value = document;
     String? sourceName;
     TavernImportReport? report;
-    if (!document.containsKey('entries') && document['format'] == 'dshgo-lorebook') {
+    if (!document.containsKey('entries') && document['format'] == 'kacrai-lorebook') {
       if (document['version'] != 1 ||
           document['book'] is! Map<String, Object?> ||
           (document['stWorldName'] != null && document['stWorldName'] is! String)) {
@@ -3702,7 +3702,7 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
     () => _withMutation(chatId, () {
       _store.transaction(() {
         final extra = _copy(_store.node(chatId, nodeId).extra);
-        final own = _map(extra['dshgo']);
+        final own = _map(extra['kacrai']);
         final label = name?.trim();
         if (label == null || label.isEmpty) {
           if (!own.containsKey('branchName')) {
@@ -3715,7 +3715,7 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
           }
           own['branchName'] = label;
         }
-        extra['dshgo'] = own;
+        extra['kacrai'] = own;
         _store.updateMessage(chatId, nodeId, extra: extra);
       });
     }),
@@ -3838,7 +3838,7 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
       nodeId,
       extra: {
         ...node.extra,
-        'dshgo': {..._map(node.extra['dshgo']), 'tavernState': _copy(state)},
+        'kacrai': {..._map(node.extra['kacrai']), 'tavernState': _copy(state)},
       },
     );
   }
@@ -3876,7 +3876,7 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
               chatId,
               nodeId,
               capturePortableState: (child, physicalState) {
-                final override = _map(child.extra['dshgo'])['tavernState'];
+                final override = _map(child.extra['kacrai'])['tavernState'];
                 final state = _copy(override is Map<String, Object?> ? override : physicalState);
                 // Resolve the child's own old source before any edge or current
                 // metadata changes. This callback never reads a hidden node via a
@@ -3981,7 +3981,7 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
 
   // Only full store.node snapshots belong here, never display/prompt views.
   Map<String, Object?> _stateFromNode(String chatId, StoredNode node, {StoredChat? chat}) {
-    final own = node.extra['dshgo'];
+    final own = node.extra['kacrai'];
     final override = own is Map<String, Object?> ? own['tavernState'] : null;
     final state = override is Map<String, Object?> ? _copy(override) : _store.nodeState(chatId, node.message.nodeId);
     // Older snapshots predate the explicit cache marker. Resolve their own
@@ -4057,7 +4057,7 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
     final leaf = chat.currentLeafId;
     final metadata = _chatCodec.metadataForNode(_store, chatId);
     final state = leaf == null && group == null ? _emptyChatState(metadata) : _stateAt(chatId, leaf);
-    final source = state['chatJsonlSourceFile'] ?? _map(_map(chat.metadata['dshgo'])['chatJsonl'])['rootFile'];
+    final source = state['chatJsonlSourceFile'] ?? _map(_map(chat.metadata['kacrai'])['chatJsonl'])['rootFile'];
     final sourceFile = source is String ? source : null;
     if (sourceFile != null) {
       state['chatJsonlSourceFile'] = sourceFile;
@@ -4077,12 +4077,12 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
     final previousGameplay = _gameplayHistoricalConfig(this, state).config;
     final gameplay =
         gameplayOverride ??
-        (admission.hasActivePacks || state.containsKey('dshgoPackDefinitionConfigId')
+        (admission.hasActivePacks || state.containsKey('kacraiPackDefinitionConfigId')
             ? await _prepareGameplayRuntime(
                 this,
                 admission,
                 hostData: host?.card.data ?? record.card.data,
-                force: state.containsKey('dshgoPackDefinitionConfigId'),
+                force: state.containsKey('kacraiPackDefinitionConfigId'),
                 settings: settings,
                 capturedCards: groupView == null
                     ? null
@@ -4184,8 +4184,8 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
     );
     final initializedGameplay =
         gameplay != null &&
-        !_map(state['messageVariables']).containsKey('dshgo') &&
-        _map(nextState['messageVariables']).containsKey('dshgo');
+        !_map(state['messageVariables']).containsKey('kacrai') &&
+        _map(nextState['messageVariables']).containsKey('kacrai');
     final narratorName = metadata['narrator_name'];
     final name = narrator
         ? speaker ?? (narratorName is String && narratorName.isNotEmpty ? narratorName : 'System')
@@ -4206,7 +4206,7 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
         text: expanded,
         extra: {
           if (narrator) 'type': 'narrator',
-          if (gameplayIssues.isNotEmpty) 'dshgo': {'stateIssues': gameplayIssues},
+          if (gameplayIssues.isNotEmpty) 'kacrai': {'stateIssues': gameplayIssues},
         },
         state: nextState,
       );
@@ -4352,7 +4352,7 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
               ? _store.groupInitialState(chatId)
               : _stateFromNode(chatId, sourceNode, chat: chat);
           final sourceFile =
-              sourceState['chatJsonlSourceFile'] ?? _map(_map(chat.metadata['dshgo'])['chatJsonl'])['rootFile'];
+              sourceState['chatJsonlSourceFile'] ?? _map(_map(chat.metadata['kacrai'])['chatJsonl'])['rootFile'];
           profile?.record('admission_context', contextStarted!);
           final running = _Turn(
             chat,
@@ -4439,7 +4439,7 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
         turn.metadata = _chatCodec.metadataForNode(_store, chatId, nodeId: turn.nodeId);
         final savedSource =
             _stateAt(chatId, turn.nodeId ?? turn.chat.currentLeafId)['chatJsonlSourceFile'] ??
-            _map(_map(turn.chat.metadata['dshgo'])['chatJsonl'])['rootFile'];
+            _map(_map(turn.chat.metadata['kacrai'])['chatJsonl'])['rootFile'];
         turn.sourceFile = savedSource is String ? savedSource : null;
         beforeGlobals = _globalVariables.revision;
         turn.originalVariables = _runtimeCopy(_liveVariables[chatId]?.values ?? turn.chat.variables);
@@ -4501,14 +4501,14 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
       turn.gameplayPreviousConfig = _gameplayHistoricalConfig(this, state).config;
       final gameplayAdmission = turn.gameplayAdmission!;
       if (turn.gameplay == null &&
-          (gameplayAdmission.hasActivePacks || state.containsKey('dshgoPackDefinitionConfigId'))) {
+          (gameplayAdmission.hasActivePacks || state.containsKey('kacraiPackDefinitionConfigId'))) {
         turn.gameplay = await turn.cancellation.wait(
           _trackOperation(
             _prepareGameplayRuntime(
               this,
               gameplayAdmission,
               hostData: hostData,
-              force: state.containsKey('dshgoPackDefinitionConfigId'),
+              force: state.containsKey('kacraiPackDefinitionConfigId'),
               settings: turn.settings,
               capturedCards: turn.groupView == null
                   ? null
@@ -4543,10 +4543,10 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
         target = restored;
         turn.originalTarget = restored;
       });
-      final hadGameplayValue = _map(turn.state['messageVariables']).containsKey('dshgo');
+      final hadGameplayValue = _map(turn.state['messageVariables']).containsKey('kacrai');
       _prepareStateTurn(turn, hostData);
       turn.gameplayInitialized =
-          turn.gameplay != null && !hadGameplayValue && _map(turn.state['messageVariables']).containsKey('dshgo');
+          turn.gameplay != null && !hadGameplayValue && _map(turn.state['messageVariables']).containsKey('kacrai');
       final spreset = turn.spreset ??= _createNativeSPreset(turn);
       final preset = ChatPreset(
         await spreset.preparePreset(
@@ -5545,8 +5545,8 @@ class TavernEngine implements Tavern, TavernSPresetLogApi, TavernSPresetPageLife
     _store.transaction(() {
       _ensureAdoptedGameplay(this, turn, settlement.state, null, settlement);
       final extra = _store.rawNodeExtra(chat.id, nodeId);
-      final own = _map(extra['dshgo']);
-      extra['dshgo'] = {
+      final own = _map(extra['kacrai']);
+      extra['kacrai'] = {
         ...own,
         ...?settlement.ownAudit,
         'tavernState': _copy(settlement.state),
@@ -6842,7 +6842,7 @@ Iterable<int> _preparePromptHistorySteps(
   for (var index = transformed.length - 1; index >= 0; index--) {
     final node = transformed[index];
     if (environment.groupNames != null) {
-      final provenance = _map(_map(node.extra['dshgo'])['group']);
+      final provenance = _map(_map(node.extra['kacrai'])['group']);
       if (node.message.speakerCharacterId != environment.characterId ||
           provenance['model'] != environment.config.model ||
           provenance['deepseek'] != environment.config.deepseek) {
@@ -6903,7 +6903,7 @@ Map<String, Object?> _emptyChatState(Map<String, Object?> metadata) {
     'variables': _map(metadata['variables']),
     for (final key in const ['timedWorldInfo', 'decoratorState', 'greetingIndex'])
       if (metadata.containsKey(key)) key: _runtimeValue(metadata[key]),
-    if (pack.exists) 'dshgoPackRuntime': pack.raw,
+    if (pack.exists) 'kacraiPackRuntime': pack.raw,
     'stChatIdHash': _finiteNumber(metadata['chat_id_hash']),
   };
 }
@@ -6921,9 +6921,9 @@ Map<String, Object?> _runtimeMetadata(Map<String, Object?> metadata, Map<String,
   }
   final pack = _gameplayWorldInfoCarrier(state);
   if (pack.exists) {
-    result['dshgoPackRuntime'] = pack.raw;
+    result['kacraiPackRuntime'] = pack.raw;
   } else {
-    result.remove('dshgoPackRuntime');
+    result.remove('kacraiPackRuntime');
   }
   if (state.containsKey('stChatIdHash')) {
     final hash = _finiteNumber(state['stChatIdHash']);
@@ -6944,11 +6944,11 @@ String _macroChatIdentity(
   StoredNode? node,
 }) {
   if (state['stChatId'] case final String value) return value;
-  final own = _map(_map(chat.metadata['dshgo'])['chatJsonl']);
+  final own = _map(_map(chat.metadata['kacrai'])['chatJsonl']);
   final files = own['files'] is List<Object?>
       ? (own['files']! as List<Object?>).whereType<Map<String, Object?>>()
       : const Iterable<Map<String, Object?>>.empty();
-  final nodeOwn = _map(_map(node?.extra['dshgo'])['chatJsonl']);
+  final nodeOwn = _map(_map(node?.extra['kacrai'])['chatJsonl']);
   final originalName = nodeOwn['sourceFileName'];
   Map<String, Object?>? file = files.where((item) => item['key'] == sourceFile).firstOrNull;
   file ??= files.where((item) => originalName is String && item['fileName'] == originalName).firstOrNull;
@@ -6963,7 +6963,7 @@ String _macroChatIdentity(
     final header = _map(file['header']);
     final originalMetadata = _map(header['chat_metadata']);
     if (originalMetadata['main_chat'] case final String identity) return identity;
-    final label = _map(_map(originalMetadata['dshgo'])['chatJsonl'])['sourceFileName'] ?? file['fileName'];
+    final label = _map(_map(originalMetadata['kacrai'])['chatJsonl'])['sourceFileName'] ?? file['fileName'];
     if (label is String) return _chatLabel(label);
   }
   if (metadata['main_chat'] case final String identity) return identity;

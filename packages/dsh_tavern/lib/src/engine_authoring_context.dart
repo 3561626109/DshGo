@@ -287,7 +287,7 @@ final class _AuthoringPromptContextCapture {
     message: message,
     depth: history.isEmpty ? 1 : history.last.depth + 1,
     extra: {
-      'dshgo': {'tavernState': saved},
+      'kacrai': {'tavernState': saved},
     },
     original: const {},
   );
@@ -310,7 +310,7 @@ final class _AuthoringPromptContextCapture {
   turn.metadata = ChatJsonlCodec().metadataForState(turn.chat, saved);
   turn.state = state;
   if (turn.gameplay case final config?) {
-    if (state['dshgoPackDefinitionConfigId'] == config.effectiveConfigId) {
+    if (state['kacraiPackDefinitionConfigId'] == config.effectiveConfigId) {
       turn.gameplayPreviousConfig = config;
     }
   }
@@ -475,7 +475,7 @@ extension _AuthoringPromptContexts on TavernEngine {
           ? _store.groupInitialState(chat.id)
           : _stateFromNode(chat.id, sourceNode, chat: chat);
       final rawSource =
-          sourceState['chatJsonlSourceFile'] ?? _map(_map(chat.metadata['dshgo'])['chatJsonl'])['rootFile'];
+          sourceState['chatJsonlSourceFile'] ?? _map(_map(chat.metadata['kacrai'])['chatJsonl'])['rootFile'];
       sourceFile = rawSource is String ? rawSource : null;
       metadataSource = _chatCodec.metadataSourceTargetForState(chat, sourceState);
       initialState = group != null && parent == null
@@ -614,7 +614,7 @@ extension _AuthoringPromptContexts on TavernEngine {
       settings: admissionSettings,
     );
     final historicalGameplay = _gameplayHistoricalConfig(this, initialState);
-    final savedConfigId = initialState['dshgoPackDefinitionConfigId'];
+    final savedConfigId = initialState['kacraiPackDefinitionConfigId'];
     final gameplayConfigRows = _store.readGameplayConfigurationRows([
       if (savedConfigId is String && savedConfigId.isNotEmpty) savedConfigId,
     ]);
@@ -748,7 +748,7 @@ extension _AuthoringPromptContexts on TavernEngine {
         for (final entry in rows.entries) {
           gameplayConfigRows.putIfAbsent(entry.key, () => entry.value);
         }
-        final historical = _gameplayHistoricalConfig(this, {'dshgoPackDefinitionConfigId': id});
+        final historical = _gameplayHistoricalConfig(this, {'kacraiPackDefinitionConfigId': id});
         secretDefinitions[id] = (definition: historical.config?.secrets, error: null, stack: null);
       } catch (error, stack) {
         secretDefinitions[id] = (definition: null, error: error, stack: stack);
@@ -1030,7 +1030,7 @@ extension _AuthoringPromptContexts on TavernEngine {
         final sourceState = localWorkspace.stateAt(sourceNodeId);
         metadata = localWorkspace.metadataFor(sourceNodeId);
         final rawSource =
-            sourceState['chatJsonlSourceFile'] ?? _map(_map(chat.metadata['dshgo'])['chatJsonl'])['rootFile'];
+            sourceState['chatJsonlSourceFile'] ?? _map(_map(chat.metadata['kacrai'])['chatJsonl'])['rootFile'];
         sourceFile = rawSource is String ? rawSource : null;
         initialState = parent == null && group == null && chat.currentLeafId == null && kind != _TurnKind.regenerate
             ? _emptyChatState(metadata)
@@ -1049,12 +1049,12 @@ extension _AuthoringPromptContexts on TavernEngine {
         turn.sourceFile = sourceFile;
         turn.variables = local;
         turn.state = _copy(initialState);
-        turn.gameplay = gameplayAdmission.hasActivePacks || initialState.containsKey('dshgoPackDefinitionConfigId')
+        turn.gameplay = gameplayAdmission.hasActivePacks || initialState.containsKey('kacraiPackDefinitionConfigId')
             ? prospectiveGameplay
             : null;
         turn.gameplayPreviousConfig =
             prospectiveGameplay != null &&
-                initialState['dshgoPackDefinitionConfigId'] == prospectiveGameplay.effectiveConfigId
+                initialState['kacraiPackDefinitionConfigId'] == prospectiveGameplay.effectiveConfigId
             ? prospectiveGameplay
             : historicalGameplay.config;
         if (sourceFile != null) {
@@ -1281,7 +1281,7 @@ extension _AuthoringPromptContexts on TavernEngine {
           continue;
         }
         final raw = _authoringBook(document);
-        final envelope = !document.containsKey('entries') && document['format'] == 'dshgo-lorebook';
+        final envelope = !document.containsKey('entries') && document['format'] == 'kacrai-lorebook';
         linked.add(
           WorldInfoBook.fromJson(
             id: id,

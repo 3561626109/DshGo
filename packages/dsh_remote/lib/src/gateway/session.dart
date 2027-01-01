@@ -13,7 +13,7 @@ import '../transport/peer_connection.dart';
 import '../util/bytes.dart';
 import 'channel.dart';
 
-const _prologue = 'dsh-go-gateway/1';
+const _prologue = 'kacrai-gateway/1';
 final _iceServerScheme = RegExp(r'^(stuns?|turns?):', caseSensitive: false);
 
 /// Parses a JSON `iceServers` array (`[{urls: string|string[], username?, credential?}]`)

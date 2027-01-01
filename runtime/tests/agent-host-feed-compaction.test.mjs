@@ -11,8 +11,8 @@ import { test } from 'node:test';
 import { AgentHub as HostHub } from '../agent-host/lib/agents/hub.js';
 import { serve as serveHost } from '../agent-host/lib/agents/routes.js';
 import { Node } from '../agent-host/lib/hive/node.js';
-import { AgentHub as BridgeHub } from '../bridge/dsh-go-bridge/lib/agents/hub.js';
-import { serve as serveBridge } from '../bridge/dsh-go-bridge/lib/agents/routes.js';
+import { AgentHub as BridgeHub } from '../bridge/kacrai-bridge/lib/agents/hub.js';
+import { serve as serveBridge } from '../bridge/kacrai-bridge/lib/agents/routes.js';
 
 const settle = async () => { for (let i = 0; i < 12; i++) await new Promise(resolve => setImmediate(resolve)); };
 

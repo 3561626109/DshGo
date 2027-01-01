@@ -92,7 +92,7 @@ void main() {
         'items': [null, '\ufeffkept'],
       },
       'scriptExtra': ['ordinary user key'],
-      'dshgo': {
+      'kacrai': {
         'inspection': {'private': 'prompt evidence'},
         'branchName': 'private label',
         'tavernState': {
@@ -143,7 +143,7 @@ void main() {
             )
             as Map<String, Object?>;
     expect(projected, {
-      'dshgo': {
+      'kacrai': {
         'tavernState': {
           'messageVariables': null,
           'other': [1, false],
@@ -157,7 +157,7 @@ void main() {
       expect(node.extra, {
         'foreign': extra['foreign'],
         'scriptExtra': extra['scriptExtra'],
-        'dshgo': {
+        'kacrai': {
           'tavernState': {
             'messageVariables': null,
             'other': [1, false],
@@ -194,7 +194,7 @@ void main() {
       text: 'Body',
       extra: {
         'foreign': [null, '\ufeffold'],
-        'dshgo': {
+        'kacrai': {
           'inspection': {'private': true},
         },
       },
@@ -267,7 +267,7 @@ void main() {
         chat,
         saved.nodeId,
         extra: {
-          'dshgo': {'tavernState': override},
+          'kacrai': {'tavernState': override},
         },
       );
       expect(store.scriptNodeState(chat, saved.nodeId), store.nodeState(chat, saved.nodeId));
@@ -276,7 +276,7 @@ void main() {
       chat,
       saved.nodeId,
       extra: {
-        'dshgo': {'tavernState': <String, Object?>{}},
+        'kacrai': {'tavernState': <String, Object?>{}},
       },
     );
     expect(store.scriptNodeState(chat, saved.nodeId), isEmpty);
@@ -288,7 +288,7 @@ void main() {
       chat,
       saved.nodeId,
       extra: {
-        'dshgo': {'tavernState': portable},
+        'kacrai': {'tavernState': portable},
       },
     );
     store.writeNodeState(chat, saved.nodeId, {

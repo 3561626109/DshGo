@@ -23,7 +23,7 @@ case "$path" in
   "/zones?name=chimneys.ai&account.id=$CF_ACCOUNT_ID") file=filtered.json ;;
   "/accounts/$CF_ACCOUNT_ID/workers/scripts"|"/accounts/$CF_ACCOUNT_ID/workers/domains?zone_id=$TEST_ZONE"|"/zones/$TEST_ZONE/workers/routes") file=empty.json ;;
   "/zones/$TEST_ZONE/dns_records?name=go.chimneys.ai"|"/zones/$TEST_ZONE/dns_records?name=s.chimneys.ai"|"/zones/$TEST_ZONE/dns_records?name=*.chimneys.ai") file=empty.json ;;
-  "/accounts/$CF_ACCOUNT_ID/r2/buckets/dshgo-share") file=bucket.json ;;
+  "/accounts/$CF_ACCOUNT_ID/r2/buckets/kacrai-share") file=bucket.json ;;
   "/accounts/$CF_ACCOUNT_ID/storage/kv/namespaces?per_page=100"|"/accounts/$CF_ACCOUNT_ID/storage/kv/namespaces?per_page=100&page=1") file=kv.json ;;
   *) deny ;;
 esac
@@ -44,7 +44,7 @@ it.each(['multiple accounts', 'wrong account response', 'single account'])(
       || paths.some(path => !isAbsolute(path) || !existsSync(path))) {
       throw new Error('bash, jq, cat, dirname and basename are required');
     }
-    const dir = mkdtempSync(join(tmpdir(), 'dshgo-provision-zone-'));
+    const dir = mkdtempSync(join(tmpdir(), 'kacrai-provision-zone-'));
     try {
       const bin = join(dir, 'bin'), responses = join(dir, 'responses');
       mkdirSync(bin); mkdirSync(responses);
@@ -63,8 +63,8 @@ it.each(['multiple accounts', 'wrong account response', 'single account'])(
         : scenario === 'wrong account response' ? [wrong] : [expected]);
       response('filtered', scenario === 'wrong account response' ? [wrong] : [expected]);
       response('empty', []);
-      response('bucket', { name: 'dshgo-share' });
-      response('kv', [{ id: account, title: 'dshgo-share-quota' }]);
+      response('bucket', { name: 'kacrai-share' });
+      response('kv', [{ id: account, title: 'kacrai-share-quota' }]);
       const result = await new Promise<{ code: number | null; signal: string | null; stdout: string; stderr: string }>(done => {
         execFile(paths[0], ['--noprofile', '--norc', join(worker, 'scripts/provision.sh'), 'check'], {
           cwd: worker, timeout: 10_000, killSignal: 'SIGKILL', env: {

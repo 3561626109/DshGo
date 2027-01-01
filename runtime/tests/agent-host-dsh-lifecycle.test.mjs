@@ -17,7 +17,7 @@ import { startAgentHost } from '../agent-host/lib/server.js';
 const execFileAsync = promisify(execFile);
 const TIMEOUT = { timeout: 30_000 };
 const WINDOWS = process.platform === 'win32';
-const CLI = fileURLToPath(new URL('../agent-host/bin/dsh-go-agents.js', import.meta.url));
+const CLI = fileURLToPath(new URL('../agent-host/bin/kacrai-agents.js', import.meta.url));
 
 function cleanup(t) {
   const undo = [];
@@ -28,7 +28,7 @@ function cleanup(t) {
 function makeWorkspace(undo) {
   const root = mkdtempSync(join(tmpdir(), 'dsh-lifecycle-test-'));
   const home = join(root, 'home');
-  const dataRoot = join(home, '.dsh-go', 'agents');
+  const dataRoot = join(home, '.kacrai', 'agents');
   mkdirSync(dataRoot, { recursive: true });
   undo(async () => {
     await delay(100);
@@ -96,7 +96,7 @@ server.listen(0, '127.0.0.1', () => {
 async function api(hostUrl, action) {
   const url = new URL(hostUrl);
   const token = url.searchParams.get('token');
-  const response = await fetch(`${url.origin}/dsh-go/v1/dsh`, {
+  const response = await fetch(`${url.origin}/kacrai/v1/dsh`, {
     method: action ? 'POST' : 'GET',
     headers: { authorization: `Bearer ${token}` },
     body: action ? JSON.stringify({ action }) : undefined,
@@ -137,7 +137,7 @@ s.listen(0, '127.0.0.1', () => console.log('dsh web: http://127.0.0.1:' + s.addr
   return { pid: child.pid, port: Number(match[1]), token: match[2] };
 }
 
-test('POST /dsh-go/v1/dsh exposes stop and restart actions with clean status and process teardown', TIMEOUT, async t => {
+test('POST /kacrai/v1/dsh exposes stop and restart actions with clean status and process teardown', TIMEOUT, async t => {
   const undo = cleanup(t);
   const { root, home, dataRoot } = makeWorkspace(undo);
   const { bin } = writeCountingFakeDsh(root);
@@ -294,7 +294,7 @@ test('stop and close never kill external SSH-started dsh web, unrelated recycled
 
   // 3) A duplicate host failing claimHost must NOT stop the live owner's managed dsh web.
   const ownerHome = join(root, 'owner-home');
-  const ownerData = join(ownerHome, '.dsh-go', 'agents');
+  const ownerData = join(ownerHome, '.kacrai', 'agents');
   mkdirSync(ownerData, { recursive: true });
   const owner = await startAgentHost({
     host: '127.0.0.1',
@@ -319,7 +319,7 @@ test('stop and close never kill external SSH-started dsh web, unrelated recycled
   assert.equal(alive(owned.body.pid), true, 'failed duplicate claimHost must not kill the live host\'s dsh web');
 });
 
-test('dsh-go-agents stop CLI cleans up an orphaned managed dsh web when the host is already gone', TIMEOUT, async t => {
+test('kacrai-agents stop CLI cleans up an orphaned managed dsh web when the host is already gone', TIMEOUT, async t => {
   const undo = cleanup(t);
   const { root, dataRoot } = makeWorkspace(undo);
   const dshDir = join(dataRoot, 'dsh');
@@ -364,7 +364,7 @@ test('parseWindowsDshProcesses separates external Desktop and web instances from
   assert.deepEqual(parseWindowsDshProcesses('not-json', known), []);
 });
 
-test('GET /dsh-go/v1/dsh exposes externalInstances and dualInstance when another DSH Desktop or web instance runs concurrently', TIMEOUT, async t => {
+test('GET /kacrai/v1/dsh exposes externalInstances and dualInstance when another DSH Desktop or web instance runs concurrently', TIMEOUT, async t => {
   const undo = cleanup(t);
   const { root, home, dataRoot } = makeWorkspace(undo);
   const { bin } = writeCountingFakeDsh(root);

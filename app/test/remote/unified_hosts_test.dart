@@ -111,9 +111,9 @@ class _FakeHostHttp {
       final path = request.uri.path;
       Object? payload;
       var status = 200;
-      if (path == '/dsh-go/v1/agent-host') {
+      if (path == '/kacrai/v1/agent-host') {
         payload = {'v': 1, 'version': '0.1.0', 'build': 'test'};
-      } else if (path == '/dsh-go/v1/dsh') {
+      } else if (path == '/kacrai/v1/dsh') {
         payload = host.dshBody;
       } else {
         status = 404;
@@ -950,7 +950,7 @@ void main() {
         ],
       );
 
-      // 1) Gateway dshgo://pair QR works immediately even when signed out of DeepSeek.
+      // 1) Gateway kacrai://pair QR works immediately even when signed out of DeepSeek.
       await tester.pumpWidget(hostApp(gwLink));
       await tester.pumpAndSettle();
       await tester.tap(find.text('scan'));

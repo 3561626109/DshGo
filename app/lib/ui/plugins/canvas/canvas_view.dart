@@ -9,7 +9,7 @@
 
 import 'dart:async';
 
-import 'package:dsh_client/dsh_client.dart' show DshGoData, DshGoEvent, DshGoScope;
+import 'package:dsh_client/dsh_client.dart' show KacrAiData, KacrAiEvent, KacrAiScope;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 import 'package:webview_flutter/webview_flutter.dart';
@@ -278,7 +278,7 @@ class _NativeCanvasViewState extends ConsumerState<NativeCanvasView> {
   CanvasFrameGuard? _frameGuard;
   WebViewController? _controller;
   WebViewGuard? _guard;
-  StreamSubscription<DshGoEvent>? _dataSub;
+  StreamSubscription<KacrAiEvent>? _dataSub;
   Timer? _themeTimer;
   CanvasThemeTokens? _lastTheme;
   CanvasThemeTokens? _pendingTheme;
@@ -291,7 +291,7 @@ class _NativeCanvasViewState extends ConsumerState<NativeCanvasView> {
   bool _linkOpen = false;
   late CanvasHost _host;
 
-  DshGoScope get _scope => DshGoScope(sessionId: widget.sessionId, backend: widget.backend);
+  KacrAiScope get _scope => KacrAiScope(sessionId: widget.sessionId, backend: widget.backend);
 
   @override
   void initState() {
@@ -504,7 +504,7 @@ class _NativeCanvasViewState extends ConsumerState<NativeCanvasView> {
         .subscribe(pkg: widget.canvas.package, id: widget.canvas.id, scope: _scope)
         .listen((event) {
           if (!mounted || gen != _generation) return;
-          if (event case DshGoData(:final data, :final rev)) {
+          if (event case KacrAiData(:final data, :final rev)) {
             _latestData = data;
             _latestRev = rev;
             if (_phase == _CanvasPhase.ready) {

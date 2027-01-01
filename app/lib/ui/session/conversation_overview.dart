@@ -709,7 +709,7 @@ class _Basics extends ConsumerWidget {
             icon: action.icon ?? AppIcons.plugin,
             title: action.label,
             value: ref.watch(nativePluginTitleProvider(action.package)),
-            onTap: () => runNativeAction(context, ref, action, scope: DshGoScope(sessionId: sessionId)),
+            onTap: () => runNativeAction(context, ref, action, scope: KacrAiScope(sessionId: sessionId)),
           ),
       ],
     );

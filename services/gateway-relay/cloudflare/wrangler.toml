@@ -1,4 +1,4 @@
-name = "dsh-go-gateway-relay"
+name = "kacrai-gateway-relay"
 main = "src/worker.js"
 compatibility_date = "2025-05-01"
 

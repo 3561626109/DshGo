@@ -3,7 +3,7 @@
     "@ccch1mneyyy/dsh-media"
   ],
   "blockedVersions": {
-    "dsh-go-purge": [
+    "kacrai-purge": [
       "0.0.0-stage",
       "0.4.2",
       "0.4.3",

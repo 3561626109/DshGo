@@ -10,7 +10,7 @@ import 'package:test/test.dart';
 
 import 'support/gateway_peer.dart';
 
-/// Minimal loopback `dsh-go-relay/1` dial server for integration tests.
+/// Minimal loopback `kacrai-relay/1` dial server for integration tests.
 class _LoopbackRelay {
   _LoopbackRelay._(this._server, {required this.basePath});
 
@@ -241,12 +241,12 @@ void main() {
 
     test('rejects invalid relay parameter or links with neither addresses nor relay', () {
       for (final bad in [
-        'dshgo://pair?v=1&k=$key&s=$secret',
-        'dshgo://pair?v=1&k=$key&s=$secret&a=junk',
-        'dshgo://pair?v=1&k=$key&s=$secret&a=10.0.0.1:47116&r=',
-        'dshgo://pair?v=1&k=$key&s=$secret&a=10.0.0.1:47116&r=http%3A%2F%2Frelay.example.com',
-        'dshgo://pair?v=1&k=$key&s=$secret&a=10.0.0.1:47116&r=not-a-url',
-        'dshgo://pair?v=1&k=$key&s=$secret&r=https%3A%2F%2Frelay.example.com%3Fq%3D1',
+        'kacrai://pair?v=1&k=$key&s=$secret',
+        'kacrai://pair?v=1&k=$key&s=$secret&a=junk',
+        'kacrai://pair?v=1&k=$key&s=$secret&a=10.0.0.1:47116&r=',
+        'kacrai://pair?v=1&k=$key&s=$secret&a=10.0.0.1:47116&r=http%3A%2F%2Frelay.example.com',
+        'kacrai://pair?v=1&k=$key&s=$secret&a=10.0.0.1:47116&r=not-a-url',
+        'kacrai://pair?v=1&k=$key&s=$secret&r=https%3A%2F%2Frelay.example.com%3Fq%3D1',
       ]) {
         expect(GatewayPairLink.tryParse(bad), isNull, reason: bad);
       }
@@ -1017,7 +1017,7 @@ class _ReplacingGatewayHost {
     channel.input.listen((chunk) {
       for (final message in reader.add(chunk)) {
         if (noise == null) {
-          final prologue = utf8.encode('dsh-go-gateway/1');
+          final prologue = utf8.encode('kacrai-gateway/1');
           final opened = NoiseIkSession.openFirstMessage(recipient: keys, prologue: prologue, message: message);
           final sender = toBase64Url(opened.senderPublicKey);
           final session = NoiseIkSession(

@@ -515,7 +515,7 @@ internal object PetOverlay {
     }
 
     private fun openCompanion() = openIntent(Intent(app, MainActivity::class.java)
-        .setAction(Intent.ACTION_VIEW).setData(Uri.parse("dshgo://open/companion")), companionName)
+        .setAction(Intent.ACTION_VIEW).setData(Uri.parse("kacrai://open/companion")), companionName)
 
     fun setEnabled(on: Boolean): Map<String, Any?> {
         if (!on) capture.invalidate()
@@ -2171,7 +2171,7 @@ internal object PetOverlay {
         PetScreenshot.capture(app) { result ->
             val accepted = capture.finish(request) && alive(ticket) && interactive() && machine.enabled &&
                 started == 0 && !machine.appForeground && !machine.snoozed(now()) &&
-                // A phone task that began meanwhile keeps the screen; DSH Go doesn't jump in front of it.
+                // A phone task that began meanwhile keeps the screen; KacrAi doesn't jump in front of it.
                 PhoneControl.peek()?.foregroundLine() == null
             val path = result.path
             if (accepted && path != null) {

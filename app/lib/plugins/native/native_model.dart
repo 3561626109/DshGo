@@ -13,30 +13,30 @@ import 'native_icons.dart';
 
 /// Places a native plugin can contribute to.
 enum NativeSurface {
-  composerActions(DshGoSurfaces.composerActions, DshGoSurfaces.composerActions),
-  messageActions(DshGoSurfaces.messageActions, DshGoSurfaces.messageActions),
-  composerStrip(DshGoSurfaces.composerStrip, DshGoSurfaces.composerStrip),
-  panel(DshGoSurfaces.panels, DshGoSurfaces.panel),
-  composerTools(DshGoSurfaces.composerTools, DshGoSurfaces.composerTools),
-  sessionActions(DshGoSurfaces.sessionActions, DshGoSurfaces.sessionActions),
-  turnNote(DshGoSurfaces.turnNote, DshGoSurfaces.turnNote),
-  settingsItems(DshGoSurfaces.settingsItems, DshGoSurfaces.settingsItems),
-  chatHeaderActions(DshGoSurfaces.chatHeaderActions, DshGoSurfaces.chatHeaderActions),
-  emptyStateStarters(DshGoSurfaces.emptyStateStarters, DshGoSurfaces.emptyStateStarters),
-  quickPanelEntries(DshGoSurfaces.quickPanelEntries, DshGoSurfaces.quickPanelEntries),
-  drawerShortcuts(DshGoSurfaces.drawerShortcuts, DshGoSurfaces.drawerShortcuts),
-  drawerSessionBadge(DshGoSurfaces.drawerSessionBadge, DshGoSurfaces.drawerSessionBadge),
-  overviewCards(DshGoSurfaces.overviewCards, DshGoSurfaces.overviewCards),
-  filesActions(DshGoSurfaces.filesActions, DshGoSurfaces.filesActions),
-  diffActions(DshGoSurfaces.diffActions, DshGoSurfaces.diffActions),
-  artifactsActions(DshGoSurfaces.artifactsActions, DshGoSurfaces.artifactsActions),
-  terminalToolbar(DshGoSurfaces.terminalToolbar, DshGoSurfaces.terminalToolbar),
-  composerCommands(DshGoSurfaces.composerCommands, DshGoSurfaces.composerCommands),
-  composerMentions(DshGoSurfaces.composerMentions, DshGoSurfaces.composerMentions),
-  messageFences(DshGoSurfaces.messageFences, DshGoSurfaces.messageFences),
-  composerDocks(DshGoSurfaces.composerDocks, DshGoSurfaces.composerDocks),
-  themes(DshGoSurfaces.themes, DshGoSurfaces.themes),
-  canvases(DshGoSurfaces.canvases, DshGoSurfaces.canvas);
+  composerActions(KacrAiSurfaces.composerActions, KacrAiSurfaces.composerActions),
+  messageActions(KacrAiSurfaces.messageActions, KacrAiSurfaces.messageActions),
+  composerStrip(KacrAiSurfaces.composerStrip, KacrAiSurfaces.composerStrip),
+  panel(KacrAiSurfaces.panels, KacrAiSurfaces.panel),
+  composerTools(KacrAiSurfaces.composerTools, KacrAiSurfaces.composerTools),
+  sessionActions(KacrAiSurfaces.sessionActions, KacrAiSurfaces.sessionActions),
+  turnNote(KacrAiSurfaces.turnNote, KacrAiSurfaces.turnNote),
+  settingsItems(KacrAiSurfaces.settingsItems, KacrAiSurfaces.settingsItems),
+  chatHeaderActions(KacrAiSurfaces.chatHeaderActions, KacrAiSurfaces.chatHeaderActions),
+  emptyStateStarters(KacrAiSurfaces.emptyStateStarters, KacrAiSurfaces.emptyStateStarters),
+  quickPanelEntries(KacrAiSurfaces.quickPanelEntries, KacrAiSurfaces.quickPanelEntries),
+  drawerShortcuts(KacrAiSurfaces.drawerShortcuts, KacrAiSurfaces.drawerShortcuts),
+  drawerSessionBadge(KacrAiSurfaces.drawerSessionBadge, KacrAiSurfaces.drawerSessionBadge),
+  overviewCards(KacrAiSurfaces.overviewCards, KacrAiSurfaces.overviewCards),
+  filesActions(KacrAiSurfaces.filesActions, KacrAiSurfaces.filesActions),
+  diffActions(KacrAiSurfaces.diffActions, KacrAiSurfaces.diffActions),
+  artifactsActions(KacrAiSurfaces.artifactsActions, KacrAiSurfaces.artifactsActions),
+  terminalToolbar(KacrAiSurfaces.terminalToolbar, KacrAiSurfaces.terminalToolbar),
+  composerCommands(KacrAiSurfaces.composerCommands, KacrAiSurfaces.composerCommands),
+  composerMentions(KacrAiSurfaces.composerMentions, KacrAiSurfaces.composerMentions),
+  messageFences(KacrAiSurfaces.messageFences, KacrAiSurfaces.messageFences),
+  composerDocks(KacrAiSurfaces.composerDocks, KacrAiSurfaces.composerDocks),
+  themes(KacrAiSurfaces.themes, KacrAiSurfaces.themes),
+  canvases(KacrAiSurfaces.canvases, KacrAiSurfaces.canvas);
 
   const NativeSurface(this.wire, this.invoke);
 
@@ -190,8 +190,8 @@ abstract final class NativeLimits {
 class NativeIssue {
   const NativeIssue(this.pointer, this.message, {this.code = '', this.error = false, this.at});
 
-  /// From the bridge: [DshGoIssue.path], its code put in the app's words.
-  factory NativeIssue.fromBridge(DshGoIssue issue, {DateTime? at}) => NativeIssue(
+  /// From the bridge: [KacrAiIssue.path], its code put in the app's words.
+  factory NativeIssue.fromBridge(KacrAiIssue issue, {DateTime? at}) => NativeIssue(
     issue.path,
     nativeIssueText(issue.code, count: issue.count),
     code: issue.code,
@@ -398,7 +398,7 @@ class NativePanel {
   /// IconName.
   final String? icon;
 
-  /// [DshGoPanel.sessionTab], [DshGoPanel.features].
+  /// [KacrAiPanel.sessionTab], [KacrAiPanel.features].
   final Set<String> placement;
 
   /// The plugin pushes data after the view.
@@ -480,7 +480,7 @@ class NativeSettingsItem {
   final String label;
   final String? subtitle;
   final IconData? icon;
-  final List<DshGoOption> options;
+  final List<KacrAiOption> options;
   final String? panel;
   final List<Map<String, Object?>> effects;
   final Object? defaultValue;
@@ -784,7 +784,7 @@ class NativeTheme {
   const NativeTheme({required this.package, required this.contribution, this.pluginTitle});
 
   final String package;
-  final DshGoThemeContribution contribution;
+  final KacrAiThemeContribution contribution;
   final String? pluginTitle;
 
   String get id => contribution.id;
@@ -962,7 +962,7 @@ class NativePlugin {
   final Set<String> capabilities;
   final List<String> media;
   final List<String> micro;
-  final List<DshGoOverlay> overlays;
+  final List<KacrAiOverlay> overlays;
 
   /// The native part shows ([state] is `ok`).
   bool get native => state == 'ok';
@@ -1128,7 +1128,7 @@ class NativeContributions {
 ///   panel titles 16, only the 对话详情 and 全部功能 placements.
 /// - v1.2: a button that `requires` a capability shows only when [features]
 ///   (what this app supports now) has it.
-NativeContributions nativeContributionsFrom(DshGoContributions raw, {Set<String> features = const {}}) {
+NativeContributions nativeContributionsFrom(KacrAiContributions raw, {Set<String> features = const {}}) {
   final seen = <String>{};
   return NativeContributions(
     rev: raw.rev,
@@ -1139,7 +1139,7 @@ NativeContributions nativeContributionsFrom(DshGoContributions raw, {Set<String>
   );
 }
 
-NativePlugin _plugin(DshGoPlugin p, Set<String> features) {
+NativePlugin _plugin(KacrAiPlugin p, Set<String> features) {
   final issues = [for (final i in p.issues) NativeIssue.fromBridge(i)];
   if (!p.native) {
     return NativePlugin(
@@ -1160,7 +1160,7 @@ NativePlugin _plugin(DshGoPlugin p, Set<String> features) {
 
   List<NativeAction> actions(
     NativeSurface surface,
-    List<DshGoAction> declared,
+    List<KacrAiAction> declared,
     int labelMax, {
     int limit = NativeLimits.actionsPerPlugin,
     int subtitleMax = 24,
@@ -1197,10 +1197,10 @@ NativePlugin _plugin(DshGoPlugin p, Set<String> features) {
 
   Set<String> validPlacement(List<String> raw) => {
     for (final where in raw)
-      if (where == DshGoPanel.sessionTab ||
-          where == DshGoPanel.features ||
-          where == DshGoPanel.chatPanel ||
-          where == DshGoPanel.pluginPage)
+      if (where == KacrAiPanel.sessionTab ||
+          where == KacrAiPanel.features ||
+          where == KacrAiPanel.chatPanel ||
+          where == KacrAiPanel.pluginPage)
         where,
   };
 
@@ -1216,7 +1216,7 @@ NativePlugin _plugin(DshGoPlugin p, Set<String> features) {
           placement: placement,
           live: panel.live,
           micro: p.capabilities.contains('micro') && p.micro.contains(panel.micro) ? panel.micro : null,
-          sheet: panel.presentation == DshGoPanel.sheet,
+          sheet: panel.presentation == KacrAiPanel.sheet,
           backends: panel.backends,
         ),
   ];

@@ -191,7 +191,7 @@ class _NativeInvokeGuard {
   final bool Function()? stillCurrent;
   NativeSurfaceController? surface;
   int? generation;
-  DshGoStream? stream;
+  KacrAiStream? stream;
   String? connection;
 
   bool get current {
@@ -221,7 +221,7 @@ class _NativeInvokeGuard {
 /// Toasts per plugin, at most one every 2 s.
 final _toasts = ToastThrottle();
 
-String _backendOf(DshGoScope scope, NativeComposerHost? composer) {
+String _backendOf(KacrAiScope scope, NativeComposerHost? composer) {
   if (scope.backend case final b? when b.isNotEmpty) return b;
   if (composer is NativeBackendComposerHost && composer.backend.isNotEmpty) return composer.backend;
   return 'dsh';
@@ -235,7 +235,7 @@ Future<void> runNativeAction(
   BuildContext context,
   WidgetRef ref,
   NativeAction action, {
-  DshGoScope scope = DshGoScope.none,
+  KacrAiScope scope = KacrAiScope.none,
   String? message,
   String? diff,
   NativeComposerHost? composer,
@@ -343,7 +343,7 @@ Future<bool> runNativeTap(
   required String package,
   required NativeSurface surface,
   required String id,
-  DshGoScope scope = DshGoScope.none,
+  KacrAiScope scope = KacrAiScope.none,
   String? action,
   Object? value,
   String? message,
@@ -455,7 +455,7 @@ Future<bool> runNativeTap(
       composer: composer,
       onReveal: onReveal,
       isPromptResult: isPromptResult,
-      invocation: DshGoInvocation(
+      invocation: KacrAiInvocation(
         pkg: package,
         id: id,
         surface: surface.invoke,
@@ -485,7 +485,7 @@ Future<bool> runNativeTap(
 Future<void> _releaseFiles(
   NativeFileCoordinator? files,
   List<NativeEffect> effects,
-  DshGoInvocation invocation,
+  KacrAiInvocation invocation,
   DateTime tappedAt,
   DateTime Function() now,
 ) async {
@@ -514,17 +514,17 @@ Future<bool> _invoke(
   required String title,
   required NativeSurface surface,
   required String id,
-  required DshGoScope scope,
+  required KacrAiScope scope,
   required String? action,
   required Object? value,
   required NativeSurfaceKey? target,
   required String control,
   required DateTime tappedAt,
-  required DshGoStream? stream,
+  required KacrAiStream? stream,
   required NativeComposerHost? composer,
   VoidCallback? onReveal,
   bool isPromptResult = false,
-  required DshGoInvocation invocation,
+  required KacrAiInvocation invocation,
 }) async {
   final l10n = context.l10n;
   final package = plugin.package;
@@ -533,14 +533,14 @@ Future<bool> _invoke(
   final clock = ref.read(nativeClockProvider);
   // Read now: the panel may be gone (and its ref with it) when the answer comes.
   final files = ref.read(nativeFileCoordinatorProvider);
-  final DshGoInvokeResult result;
+  final KacrAiInvokeResult result;
   final invokedAt = clock();
   try {
     result = await client.invoke(invocation);
   } on DshException catch (e) {
     if (!guard.current) return false;
     diagnostics.invoked(package, clock().difference(invokedAt));
-    final code = e is DshRemoteException && e.code.startsWith('dsh-go/') ? e.code.substring(7) : null;
+    final code = e is DshRemoteException && e.code.startsWith('kacrai/') ? e.code.substring(7) : null;
     final known = code != null && !code.startsWith('http-') && code != 'unsupported';
     diagnostics.report(package, '/runtime/$id', [
       NativeIssue('', nativeIssueText(known ? code : 'timeout'), code: known ? code : 'timeout'),
@@ -829,7 +829,7 @@ Future<bool> _invoke(
   // The control's own context may be gone (a closed menu): the chat's stays.
   final host = context.mounted ? context : composer?.context;
   switch (outcome) {
-    case DshGoDone(effects: final done, issues: final dropped):
+    case KacrAiDone(effects: final done, issues: final dropped):
       final later = [for (final i in dropped) NativeIssue.fromBridge(i)];
       var deferredAttached = 0;
       for (final effect in parseNativeEffects(done, later)) {
@@ -884,7 +884,7 @@ Future<bool> _invoke(
         }
       }
       if (guard.current) diagnostics.report(package, '/runtime/$id', later);
-    case DshGoVoid(:final reason):
+    case KacrAiVoid(:final reason):
       if (!(cancelled && reason == 'cancelled')) {
         diagnostics.report(package, '/runtime/$id', [NativeIssue('', nativeIssueText(reason), code: reason)]);
         if (authorisedResponse && host != null && host.mounted) _toast(host, l10n.plugslotsNotDone);
@@ -924,7 +924,7 @@ NativeSurfaceController? _dataEffect(
   var key = target;
   if (named != null && named != target?.id) {
     final panel = plugin.panels.where((p) => p.id == named).firstOrNull;
-    key = panel == null ? null : nativePanelKey(panel, target?.scope ?? DshGoScope.none);
+    key = panel == null ? null : nativePanelKey(panel, target?.scope ?? KacrAiScope.none);
   }
   if (key == null || !ref.exists(nativeSurfaceProvider(key))) return null;
   final surface = ref.read(nativeSurfaceProvider(key).notifier);
@@ -941,7 +941,7 @@ NativeSurfaceController? _dataEffect(
 }
 
 /// The surface key of [panel] in [scope].
-NativeSurfaceKey nativePanelKey(NativePanel panel, DshGoScope scope) => NativeSurfaceKey(
+NativeSurfaceKey nativePanelKey(NativePanel panel, KacrAiScope scope) => NativeSurfaceKey(
   package: panel.package,
   surface: NativeSurface.panel,
   id: panel.id,
@@ -954,7 +954,7 @@ Future<void> _runEffect(
   WidgetRef ref,
   NativeEffect effect, {
   required NativePlugin plugin,
-  required DshGoScope scope,
+  required KacrAiScope scope,
   NativeComposerHost? composer,
   required List<NativeIssue> issues,
   bool Function()? stillCurrent,
@@ -1021,7 +1021,7 @@ Future<void> _runAttach(
   required NativePlugin plugin,
   required NativeBridge? bridge,
   String? streamConn,
-  required DshGoScope scope,
+  required KacrAiScope scope,
   NativeComposerHost? composer,
   required List<NativeIssue> issues,
   bool Function()? stillCurrent,
@@ -1083,7 +1083,7 @@ Future<void> _hostRoot(
   WidgetRef ref,
   HostRootEffect effect, {
   required NativePlugin plugin,
-  required DshGoStream? stream,
+  required KacrAiStream? stream,
   required bool fresh,
   required List<NativeIssue> issues,
   VoidCallback? onDone,
@@ -1099,12 +1099,12 @@ Future<void> _hostRoot(
     return;
   }
   switch (effect.op) {
-    case DshGoHostRootEffect.authorize:
+    case KacrAiHostRootEffect.authorize:
       await authorizeRoot(context, ref);
       onDone?.call();
-    case DshGoHostRootEffect.terminal:
+    case KacrAiHostRootEffect.terminal:
       await openRootTerminal(context, ref);
-    case DshGoHostRootEffect.settings:
+    case KacrAiHostRootEffect.settings:
       await showRootSettingsSheet(context);
       onDone?.call();
   }

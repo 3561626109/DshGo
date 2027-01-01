@@ -11,9 +11,9 @@ Check the host status at the bottom of the chat list:
 Reset and uninstall both erase on-device data; you rarely need them for troubleshooting.
 
 <!-- nav: commonSettings,phoneEngineDiagnostics -->
-`Settings › Diagnostics` · [Open](dshgo://open/diagnostics)
+`Settings › Diagnostics` · [Open](kacrai://open/diagnostics)
 
-Export a diagnostics bundle when reporting bugs (version, device, bounded engine logs and captured errors; not full system logs or complete crash stacks. The app strips keys and tokens, but inspect the file before sharing). Or tap **Let the AI read diagnostics** so the bundled `dsh-go-support` skill inspects a bounded snapshot and drafts an issue.
+Export a diagnostics bundle when reporting bugs (version, device, bounded engine logs and captured errors; not full system logs or complete crash stacks. The app strips keys and tokens, but inspect the file before sharing). Or tap **Let the AI read diagnostics** so the bundled `kacrai-support` skill inspects a bounded snapshot and drafts an issue.
 
 ### Crashes and automatic failure analysis
 
@@ -31,13 +31,13 @@ Export a diagnostics bundle when reporting bugs (version, device, bounded engine
 ## The engine stops in the background, or notifications don't arrive
 
 <!-- nav: commonSettings,phoneEngineKeepAlive -->
-`Settings › Background running` · [Open](dshgo://open/background)
+`Settings › Background running` · [Open](kacrai://open/background)
 
 - Android (local): disable battery optimization, keep the "engine running" notification, and lock the app in Recents. After full process reclamation, a local engine with saved launch options requests restart (except manual stops or temporary env launches), without replaying interrupted commands or phone actions.
 - Android enhanced keep-alive: supported versions offer separate **Silent audio protection** and **Background location protection** switches (both off by default, active only while a local task runs in the background; higher battery use, still not guaranteed against system kills). Location uses approximate access ("Allow all the time" on Android 10+; adjust via **Current status**), never stores or sends coordinates, and turning the switch off doesn't revoke the system permission.
 - Android (remote): a dedicated service keeps remote connections alive without an app time limit and without starting the local engine; optional silent audio and background location protections are also off by default and never save or send coordinates.
 - iOS: iOS 26 continued tasks remain the default path and can be refused or expired by iOS. Optional audio protection (plays silence, yields to calls/recording) and location protection (needs Always access, never stores coordinates) are off by default and best-effort only. Keep long tasks in the foreground or run them on a remote host.
-- **Notifications**: enable the alert types you want under **Notifications** and allow DSH Go notifications in system settings; remote alerts need the app running and connected.
+- **Notifications**: enable the alert types you want under **Notifications** and allow KacrAi notifications in system settings; remote alerts need the app running and connected.
 
 ## The engine keeps failing to start
 
@@ -76,12 +76,12 @@ See [Pets](06-pets.md).
 
 ## A plugin is installed but doesn't show up
 
-Ensure the plugin is enabled and restart the engine if prompted. Native UI requires the dsh-go bridge (built into the local engine, usually absent on remote hosts, and not shown over DSH Remote); also check whether a display slot was turned off in the plugin's details. Panels without native UI appear under Plugins in All features; see [Plugins](08-plugins.md).
+Ensure the plugin is enabled and restart the engine if prompted. Native UI requires the kacrai bridge (built into the local engine, usually absent on remote hosts, and not shown over DSH Remote); also check whether a display slot was turned off in the plugin's details. Panels without native UI appear under Plugins in All features; see [Plugins](08-plugins.md).
 
 ## What the app sends
 
 <!-- nav: commonSettings,hubPrivacy,usageStatsTitle -->
-`Settings › Privacy and sharing › Send anonymous usage stats` · [Open](dshgo://open/usage-stats)
+`Settings › Privacy and sharing › Send anonymous usage stats` · [Open](kacrai://open/usage-stats)
 
 Anonymous usage statistics are on by default (toggle on the welcome screen or here anytime) and send at most one daily summary for prior days, keyed by a random ID rotated every 90 days:
 

@@ -5,7 +5,7 @@
 # --entry builds another entry point and names artifacts with -entry; the shipped build omits --entry.
 # Each build passes --build-name, --build-number, and --dart-define=DSH_APP_VERSION=<name>+<code>
 # (UTC+8 build minute from tooling/build_number.py unless --build-number or a non-placeholder pubspec +N
-# is set) so AppInfo.version matches the build and LocalHost upgrades ~/.dsh-go/host automatically.
+# is set) so AppInfo.version matches the build and LocalHost upgrades ~/.kacrai/host automatically.
 # Packages the release bundle plus SHA-256-verified Node 22 LTS (data/node/node), non-default GTK
 # desktop plugin libs (libayatana-appindicator3 / libdbusmenu / libsecret) with $ORIGIN RPATH,
 # and either a Type 2 FUSE3 AppImage (default) or portable tar.gz with Freedesktop launcher files.
@@ -23,7 +23,7 @@ readonly APPIMAGE_RUNTIME_FILE="runtime-x86_64-${APPIMAGE_RUNTIME_VERSION}"
 readonly APPIMAGE_RUNTIME_URL="https://github.com/AppImage/type2-runtime/releases/download/${APPIMAGE_RUNTIME_VERSION}/runtime-x86_64"
 readonly APPIMAGE_RUNTIME_SHA256="2fca8b443c92510f1483a883f60061ad09b46b978b2631c807cd873a47ec260d"
 
-readonly APP_ID="io.github.ccch1mneyyy.dsh_go"
+readonly APP_ID="io.github.ccch1mneyyy.kacrai"
 
 # Optional desktop runtime libraries not pre-installed on stock Ubuntu/Fedora/Arch desktops.
 # Core platform libraries (glibc, GTK3, GLib, X11, EGL/GL, PulseAudio/PipeWire) stay on the host.
@@ -215,7 +215,7 @@ entry_suffix=""
 if [[ -n "$entry" ]]; then
   entry_suffix="-entry"
 fi
-bundle_name="dsh-go-linux-x64-${version}${entry_suffix}"
+bundle_name="kacrai-linux-x64-${version}${entry_suffix}"
 
 work_dir=$(mktemp -d "$cache_dir/work.XXXXXX")
 extract_dir="$work_dir/extract"
@@ -259,7 +259,7 @@ for soname in "${BUNDLED_SYSTEM_LIBS[@]}"; do
   patchelf --set-rpath '$ORIGIN' "$stage_dir/lib/$soname"
 done
 
-install -Dm644 "$ROOT/tooling/desktop/dsh-go.desktop" "$stage_dir/dsh-go.desktop"
+install -Dm644 "$ROOT/tooling/desktop/kacrai.desktop" "$stage_dir/kacrai.desktop"
 install -Dm755 "$ROOT/tooling/desktop/install-linux.sh" "$stage_dir/install-linux.sh"
 
 forbidden=(
@@ -277,7 +277,7 @@ for rel in "${forbidden[@]}"; do
 done
 
 required_files=(
-  "dsh_go"
+  "kacrai"
   "lib/libapp.so"
   "lib/libflutter_linux_gtk.so"
   "lib/libsqlite3.so"
@@ -289,7 +289,7 @@ required_files=(
   "data/node/VERSION"
   "data/flutter_assets/NativeAssetsManifest.json"
   "data/flutter_assets/desktop/app_icon.png"
-  "dsh-go.desktop"
+  "kacrai.desktop"
   "install-linux.sh"
 )
 for soname in "${BUNDLED_SYSTEM_LIBS[@]}"; do
@@ -302,7 +302,7 @@ for rel in "${required_files[@]}"; do
 done
 
 required_execs=(
-  "dsh_go"
+  "kacrai"
   "data/node/node"
   "install-linux.sh"
 )
@@ -315,7 +315,7 @@ done
 grep -Fq 'libsqlite3.so' "$stage_dir/data/flutter_assets/NativeAssetsManifest.json" \
   || die "data/flutter_assets/NativeAssetsManifest.json does not reference libsqlite3.so"
 
-# Verify dynamic resolution of dsh_go and bundled shared libraries (skip libapp.so AOT
+# Verify dynamic resolution of kacrai and bundled shared libraries (skip libapp.so AOT
 # snapshot and libdartjni.so which only links JVM on Android/JVM platforms).
 check_ldd_target() {
   local target="$1"
@@ -325,7 +325,7 @@ check_ldd_target() {
     die "unresolved shared libraries in $(basename "$target"): $missing"
   fi
 }
-check_ldd_target "$stage_dir/dsh_go"
+check_ldd_target "$stage_dir/kacrai"
 for so in "$stage_dir/lib"/*.so*; do
   [[ -f "$so" ]] || continue
   base=$(basename "$so")
@@ -351,7 +351,7 @@ if ((want_appimage)); then
   appdir="$work_dir/AppDir"
   mkdir -p "$appdir/usr/bin" "$appdir/usr/share/applications" "$appdir/usr/share/icons/hicolor/256x256/apps"
   install -Dm755 "$ROOT/tooling/desktop/AppRun" "$appdir/AppRun"
-  cp -a "$stage_dir/dsh_go" "$stage_dir/lib" "$stage_dir/data" "$appdir/usr/bin/"
+  cp -a "$stage_dir/kacrai" "$stage_dir/lib" "$stage_dir/data" "$appdir/usr/bin/"
 
   icon_src="$stage_dir/data/flutter_assets/desktop/app_icon.png"
   install -Dm644 "$icon_src" "$appdir/${APP_ID}.png"
@@ -359,7 +359,7 @@ if ((want_appimage)); then
   ln -sf "${APP_ID}.png" "$appdir/.DirIcon"
 
   app_desktop="$appdir/${APP_ID}.desktop"
-  sed -E "s|^Icon=.*|Icon=${APP_ID}|" "$ROOT/tooling/desktop/dsh-go.desktop" > "$app_desktop"
+  sed -E "s|^Icon=.*|Icon=${APP_ID}|" "$ROOT/tooling/desktop/kacrai.desktop" > "$app_desktop"
   chmod 0644 "$app_desktop"
   install -Dm644 "$app_desktop" "$appdir/usr/share/applications/${APP_ID}.desktop"
   if command -v desktop-file-validate >/dev/null 2>&1; then

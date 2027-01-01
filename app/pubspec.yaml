@@ -17,7 +17,7 @@ publish_to: 'none' # Remove this line if you wish to publish to pub.dev
 # In Windows, build-name is used as the major, minor, and patch parts
 # of the product and file versions while build-number is used as the build suffix.
 #
-# dsh-go: only the version name is kept here. `+1` is a placeholder: the
+# kacrai: only the version name is kept here. `+1` is a placeholder: the
 # versionCode is the build minute, stamped by tooling/build-apk.sh (see
 # docs/release.md「构建号」). Don't bump it by hand.
 version: 2.3.3+1
@@ -227,13 +227,13 @@ flutter:
     - assets/whale_island/covers/
     # The card's fallback cut-outs when the live shot is missing (whale_island_poster.dart).
     - assets/whale_island/cutouts/
-    - assets/skills/dsh-go-ui/
-    - assets/skills/dsh-go-plugin/
-    - assets/skills/dsh-go-guide/
-    - assets/skills/dsh-go-support/
+    - assets/skills/kacrai-ui/
+    - assets/skills/kacrai-plugin/
+    - assets/skills/kacrai-guide/
+    - assets/skills/kacrai-support/
     - assets/skills/companion-adapt/
     - assets/skills/pet-theme/
-    - assets/skills/dsh-go-visual/
+    - assets/skills/kacrai-visual/
 
 
   # To add assets to your application, add an assets section, like this:

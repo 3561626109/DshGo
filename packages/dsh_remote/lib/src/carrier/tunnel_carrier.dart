@@ -67,7 +67,7 @@ class RemoteHostSession {
 
   /// `harness.transport.describe` capabilities (`harness.remote.v3`,
   /// `harness.remote.transfer.v1`, `remote.history.compact.v1`,
-  /// `harness.terminal.v1`, `dshgo.agents-only.v1`, ...).
+  /// `harness.terminal.v1`, `kacrai.agents-only.v1`, ...).
   final List<String> capabilities;
   final Object? workspaceTypes;
 

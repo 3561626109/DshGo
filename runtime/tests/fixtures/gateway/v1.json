@@ -1,11 +1,11 @@
 {
-  "fixtureFormat": "dsh-go.gateway-vectors",
+  "fixtureFormat": "kacrai.gateway-vectors",
   "fixtureFormatVersion": 1,
   "suite": "Noise_IK_25519_ChaChaPoly_SHA256",
   "encoding": "base64url-no-padding",
   "note": "Synthetic keys. The handshake payloads are the exact UTF-8 bytes of the JSON given. A message on the pipe is u16 big endian length + Noise message (framed, hex).",
   "prologue": {
-    "text": "dsh-go-gateway/1",
+    "text": "kacrai-gateway/1",
     "bytes": "ZHNoLWdvLWdhdGV3YXkvMQ"
   },
   "staticKeys": {
@@ -107,7 +107,7 @@
     }
   ],
   "link": {
-    "text": "dshgo://pair?v=1&k=OS0XSjizsb6vrx_oJIcIQcX6UxvG6v22QCwSRmRIjBw&s=cGFpci1zZWNyZXQtMTIzNA&n=Desk&a=192.168.1.20:47200,10.0.0.5:47200",
+    "text": "kacrai://pair?v=1&k=OS0XSjizsb6vrx_oJIcIQcX6UxvG6v22QCwSRmRIjBw&s=cGFpci1zZWNyZXQtMTIzNA&n=Desk&a=192.168.1.20:47200,10.0.0.5:47200",
     "parsed": {
       "v": 1,
       "k": "OS0XSjizsb6vrx_oJIcIQcX6UxvG6v22QCwSRmRIjBw",
@@ -120,7 +120,7 @@
     }
   },
   "discovery": {
-    "find": "{\"dshgo\":1,\"find\":\"c48949995e535be0\"}",
-    "here": "{\"dshgo\":1,\"here\":\"c48949995e535be0\",\"port\":47200}"
+    "find": "{\"kacrai\":1,\"find\":\"c48949995e535be0\"}",
+    "here": "{\"kacrai\":1,\"here\":\"c48949995e535be0\",\"port\":47200}"
   }
 }

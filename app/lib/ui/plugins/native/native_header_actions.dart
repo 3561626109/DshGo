@@ -9,7 +9,7 @@
 
 import 'dart:async';
 
-import 'package:dsh_client/dsh_client.dart' show DshGoScope;
+import 'package:dsh_client/dsh_client.dart' show KacrAiScope;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -99,7 +99,7 @@ class NativeHeaderActions extends ConsumerWidget {
           source: source,
           busyKey: busyKey,
           onTap: () => unawaited(
-            runNativeAction(context, ref, action, scope: DshGoScope(sessionId: sessionId, backend: backend)),
+            runNativeAction(context, ref, action, scope: KacrAiScope(sessionId: sessionId, backend: backend)),
           ),
         ),
       );

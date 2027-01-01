@@ -48,7 +48,7 @@ jobs:
     name: Build the release and debug APKs
     # The only runner carrying this label, so a release does not wait behind
     # the CI queue on the other two. It still takes CI jobs when idle.
-    runs-on: [self-hosted, dsh-go-release]
+    runs-on: [self-hosted, kacrai-release]
     timeout-minutes: 45
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7
@@ -71,7 +71,7 @@ jobs:
       - name: Find the companion pack
         run: |
           set -euo pipefail
-          pack="${DSH_COMPANION_PACK:-$HOME/keys/dsh-go/companion-pack-whale-girl.zip}"
+          pack="${DSH_COMPANION_PACK:-$HOME/keys/kacrai/companion-pack-whale-girl.zip}"
           if [ ! -f "$pack" ]; then
             echo "No companion pack at $pack on this runner." >&2
             echo "Release builds embed it; --no-companion is not what a release ships." >&2
@@ -109,7 +109,7 @@ jobs:
       # local runner keep runtime/.cache on host disk instead of uploading 100 MB
       # over a slow link to GitHub's cache service.
       - name: Use local runtime download cache on the self-hosted runner
-        if: ${{ startsWith(runner.name, 'dshgo-arch') }}
+        if: ${{ startsWith(runner.name, 'kacrai-arch') }}
         run: |
           keep="$HOME/.cache/dsh-ci/$RUNNER_NAME/runtime-downloads"
           mkdir -p "$keep"
@@ -118,7 +118,7 @@ jobs:
 
       - name: Restore the runtime download cache
         id: runtime-cache
-        if: ${{ !startsWith(runner.name, 'dshgo-arch') }}
+        if: ${{ !startsWith(runner.name, 'kacrai-arch') }}
         uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: runtime/.cache
@@ -129,7 +129,7 @@ jobs:
         run: bash runtime/build-runtime.sh arm64-v8a
 
       - name: Save the runtime download cache
-        if: ${{ always() && !startsWith(runner.name, 'dshgo-arch') }}
+        if: ${{ always() && !startsWith(runner.name, 'kacrai-arch') }}
         uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9 # v6.1.0
         with:
           path: runtime/.cache
@@ -174,12 +174,12 @@ jobs:
         run: |
           set -euo pipefail
           out=app/build/app/outputs/flutter-apk
-          rm -f "$out"/dsh-go-*.apk "$out/SHA256SUMS"
-          release_apk="dsh-go-$VERSION_NAME-arm64.apk"
+          rm -f "$out"/kacrai-*.apk "$out/SHA256SUMS"
+          release_apk="kacrai-$VERSION_NAME-arm64.apk"
           mv "$out/app-arm64-release.apk" "$out/$release_apk"
           debug_apk=""
           if [ "$INCLUDE_DEBUG" = "true" ]; then
-            debug_apk="dsh-go-$VERSION_NAME-arm64-debug.apk"
+            debug_apk="kacrai-$VERSION_NAME-arm64-debug.apk"
             mv "$out/app-arm64-debug.apk" "$out/$debug_apk"
           fi
           (cd "$out" && sha256sum "$release_apk" ${debug_apk:+"$debug_apk"} > SHA256SUMS)
@@ -199,7 +199,7 @@ jobs:
         with:
           name: apk-${{ steps.version.outputs.name }}
           path: |
-            ${{ steps.assets.outputs.out }}/dsh-go-*.apk
+            ${{ steps.assets.outputs.out }}/kacrai-*.apk
             ${{ steps.assets.outputs.out }}/SHA256SUMS
           retention-days: 14
 

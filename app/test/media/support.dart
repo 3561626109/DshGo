@@ -158,7 +158,7 @@ List<MethodCall> mockGallery() {
   final messenger = TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger;
   messenger.setMockMethodCallHandler(channel, (call) async {
     calls.add(call);
-    return 'Pictures/DSH Go/${(call.arguments as Map)['name']}';
+    return 'Pictures/KacrAi/${(call.arguments as Map)['name']}';
   });
   addTearDown(() => messenger.setMockMethodCallHandler(channel, null));
   return calls;
@@ -177,7 +177,7 @@ class _NoRiskNotices implements RiskNoticeStore {
 /// synthetic transcripts' own.
 Map<String, Object?> testCatalogMeta() => {
   'v': 1,
-  'contract': 'dsh-go/media/catalog',
+  'contract': 'kacrai/media/catalog',
   'capabilities': {'image': true, 'video': true},
   'models': [
     {
@@ -246,7 +246,7 @@ SettingsNamespaceView testMediaNamespace({
         'meta': {
           'default': <Object?>[],
           // null: no catalogue at all.
-          'extra': {'dsh-go/media/catalog': ?(catalog is _Default ? testCatalogMeta() : catalog)},
+          'extra': {'kacrai/media/catalog': ?(catalog is _Default ? testCatalogMeta() : catalog)},
         },
         'inner': {
           'type': 'array',

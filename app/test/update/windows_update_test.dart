@@ -47,23 +47,23 @@ void main() {
     test('parseGithubRelease prefers -setup.exe over portable .zip', () {
       final info = parseGithubRelease({
         'tag_name': 'v2.2.0',
-        'name': 'DSH Go 2.2.0',
+        'name': 'KacrAi 2.2.0',
         'body': '### 中文\n桌面端升级\n### English\nDesktop upgrade',
         'assets': [
           {
-            'name': 'dsh-go-windows-x64-2.2.0.zip',
-            'browser_download_url': 'https://example.test/dsh-go-windows-x64-2.2.0.zip',
+            'name': 'kacrai-windows-x64-2.2.0.zip',
+            'browser_download_url': 'https://example.test/kacrai-windows-x64-2.2.0.zip',
             'size': 1000,
           },
           {
-            'name': 'dsh-go-windows-x64-2.2.0-setup.exe',
-            'browser_download_url': 'https://example.test/dsh-go-windows-x64-2.2.0-setup.exe',
+            'name': 'kacrai-windows-x64-2.2.0-setup.exe',
+            'browser_download_url': 'https://example.test/kacrai-windows-x64-2.2.0-setup.exe',
             'size': 900,
             'digest': 'sha256:${'a' * 64}',
           },
         ],
       });
-      expect(info.desktopAsset?.name, 'dsh-go-windows-x64-2.2.0-setup.exe');
+      expect(info.desktopAsset?.name, 'kacrai-windows-x64-2.2.0-setup.exe');
       expect(info.desktopAsset?.sha256, 'a' * 64);
     });
 
@@ -72,13 +72,13 @@ void main() {
         'tag_name': 'v2.2.0',
         'assets': [
           {
-            'name': 'dsh-go-windows-x64-2.2.0.zip',
-            'browser_download_url': 'https://example.test/dsh-go-windows-x64-2.2.0.zip',
+            'name': 'kacrai-windows-x64-2.2.0.zip',
+            'browser_download_url': 'https://example.test/kacrai-windows-x64-2.2.0.zip',
             'size': 1000,
           },
         ],
       });
-      expect(info.desktopAsset?.name, 'dsh-go-windows-x64-2.2.0.zip');
+      expect(info.desktopAsset?.name, 'kacrai-windows-x64-2.2.0.zip');
     });
 
     test('toManifestJson and parseUpdateManifest round-trip windows-x64 alongside Android APKs', () {
@@ -89,22 +89,22 @@ void main() {
         'tag': 'v2.2.0',
         'notes': '### 中文\n新版',
         'assets': {
-          'arm64': {'name': 'dsh-go-2.2.0-arm64.apk', 'size': 200, 'sha256': 'b' * 64},
+          'arm64': {'name': 'kacrai-2.2.0-arm64.apk', 'size': 200, 'sha256': 'b' * 64},
           'windows-x64': {
-            'name': 'dsh-go-windows-x64-2.2.0-setup.exe',
-            'url': 'download/2.2.0/dsh-go-windows-x64-2.2.0-setup.exe',
+            'name': 'kacrai-windows-x64-2.2.0-setup.exe',
+            'url': 'download/2.2.0/kacrai-windows-x64-2.2.0-setup.exe',
             'size': 123456,
             'sha256': 'c' * 64,
           },
         },
       };
       final parsed = parseUpdateManifest(manifest, base: base);
-      expect(parsed.apks[ApkFlavor.arm64]?.name, 'dsh-go-2.2.0-arm64.apk');
-      expect(parsed.desktopAsset?.name, 'dsh-go-windows-x64-2.2.0-setup.exe');
-      expect(parsed.desktopAsset?.url.toString(), 'https://dl.chimneys.ai/download/2.2.0/dsh-go-windows-x64-2.2.0-setup.exe');
+      expect(parsed.apks[ApkFlavor.arm64]?.name, 'kacrai-2.2.0-arm64.apk');
+      expect(parsed.desktopAsset?.name, 'kacrai-windows-x64-2.2.0-setup.exe');
+      expect(parsed.desktopAsset?.url.toString(), 'https://dl.chimneys.ai/download/2.2.0/kacrai-windows-x64-2.2.0-setup.exe');
 
       final roundTripped = parseUpdateManifest(parsed.toManifestJson());
-      expect(roundTripped.desktopAsset?.name, 'dsh-go-windows-x64-2.2.0-setup.exe');
+      expect(roundTripped.desktopAsset?.name, 'kacrai-windows-x64-2.2.0-setup.exe');
       expect(roundTripped.desktopAsset?.sha256, 'c' * 64);
     });
   });
@@ -123,7 +123,7 @@ void main() {
       final payload = Uint8List.fromList([0x4D, 0x5A, ...utf8.encode('fake-inno-installer-bytes')]);
       final digest = sha256.convert(payload).toString();
       const feed = 'https://dl.chimneys.ai/update.json';
-      const exeUrl = 'https://dl.chimneys.ai/download/2.2.0/dsh-go-windows-x64-2.2.0-setup.exe';
+      const exeUrl = 'https://dl.chimneys.ai/download/2.2.0/kacrai-windows-x64-2.2.0-setup.exe';
 
       http.routes[feed] = (_, _) => textResponse(
         jsonEncode({
@@ -133,7 +133,7 @@ void main() {
           'notes': '### 中文\n一键更新测试',
           'assets': {
             'windows-x64': {
-              'name': 'dsh-go-windows-x64-2.2.0-setup.exe',
+              'name': 'kacrai-windows-x64-2.2.0-setup.exe',
               'url': exeUrl,
               'size': payload.length,
               'sha256': digest,
@@ -149,8 +149,8 @@ void main() {
         return switch (call.method) {
           'getDesktopInstallInfo' => {
             'installed': true,
-            'installDir': r'C:\Users\Tester\AppData\Local\Programs\DSH Go',
-            'exePath': r'C:\Users\Tester\AppData\Local\Programs\DSH Go\dsh_go.exe',
+            'installDir': r'C:\Users\Tester\AppData\Local\Programs\KacrAi',
+            'exePath': r'C:\Users\Tester\AppData\Local\Programs\KacrAi\kacrai.exe',
             'freeBytes': 10 * 1024 * 1024 * 1024,
           },
           'launchDesktopInstaller' => true,
@@ -184,7 +184,7 @@ void main() {
       expect(container.read(appUpdateProvider).installable, isTrue);
 
       expect(await controller.check(), UpdateCheckPhase.available);
-      expect(container.read(appUpdateProvider).asset?.name, 'dsh-go-windows-x64-2.2.0-setup.exe');
+      expect(container.read(appUpdateProvider).asset?.name, 'kacrai-windows-x64-2.2.0-setup.exe');
 
       await controller.startDownload();
       expect(container.read(appUpdateProvider).task, UpdateTaskPhase.ready);
@@ -195,7 +195,7 @@ void main() {
       final launch = calls.where((c) => c.method == 'launchDesktopInstaller').single;
       final args = launch.arguments as Map;
       expect(args['silent'], isTrue);
-      expect(args['installDir'], r'C:\Users\Tester\AppData\Local\Programs\DSH Go');
+      expect(args['installDir'], r'C:\Users\Tester\AppData\Local\Programs\KacrAi');
       expect(quitCalled, isTrue);
     });
 
@@ -207,8 +207,8 @@ void main() {
         'tag': 'v2.1.1',
         'assets': {
           'windows-x64': {
-            'name': 'dsh-go-windows-x64-2.1.1-setup.exe',
-            'url': 'https://dl.chimneys.ai/download/2.1.1/dsh-go-windows-x64-2.1.1-setup.exe',
+            'name': 'kacrai-windows-x64-2.1.1-setup.exe',
+            'url': 'https://dl.chimneys.ai/download/2.1.1/kacrai-windows-x64-2.1.1-setup.exe',
             'size': 69637036,
             'sha256': 'a' * 64,
           },
@@ -219,7 +219,7 @@ void main() {
 
       messenger.setMockMethodCallHandler(channel, (call) async {
         if (call.method == 'getDesktopInstallInfo') {
-          return {'installed': true, 'installDir': r'C:\Apps\DSH Go', 'freeBytes': 10 << 30};
+          return {'installed': true, 'installDir': r'C:\Apps\KacrAi', 'freeBytes': 10 << 30};
         }
         return null;
       });
@@ -262,8 +262,8 @@ void main() {
           tag: 'v2.2.0',
           apks: const {},
           desktopAsset: ReleaseAsset(
-            name: 'dsh-go-windows-x64-2.2.0-setup.exe',
-            url: Uri.parse('https://dl.chimneys.ai/download/2.2.0/dsh-go-windows-x64-2.2.0-setup.exe'),
+            name: 'kacrai-windows-x64-2.2.0-setup.exe',
+            url: Uri.parse('https://dl.chimneys.ai/download/2.2.0/kacrai-windows-x64-2.2.0-setup.exe'),
             size: 104 * 1024 * 1024,
             sha256: 'd' * 64,
           ),
@@ -285,7 +285,7 @@ void main() {
       );
       await tester.pumpAndSettle();
 
-      expect(find.text('DSH Go 2.2.0'), findsOneWidget);
+      expect(find.text('KacrAi 2.2.0'), findsOneWidget);
       expect(find.text('2.1.1 → 2.2.0'), findsOneWidget);
       expect(find.text('安装并重启'), findsOneWidget);
       expect(find.byKey(const ValueKey('update-route-system')), findsNothing);

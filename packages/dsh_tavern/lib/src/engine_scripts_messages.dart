@@ -33,7 +33,7 @@ TavernScriptException _messageScriptError(
 
 Map<String, Object?> _scriptUserExtra(Map<String, Object?> extra) => {
   for (final entry in extra.entries)
-    if (entry.key != 'dshgo') entry.key: entry.value,
+    if (entry.key != 'kacrai') entry.key: entry.value,
 };
 
 class _ScriptProjection<T> {
@@ -110,7 +110,7 @@ extension _ScriptMessageOperations on _ScriptCoordinator {
       final previous = cache.states[nodeId];
       if (previous != null) return previous;
     }
-    final own = node.extra['dshgo'];
+    final own = node.extra['kacrai'];
     final override = own is Map<String, Object?> ? own['tavernState'] : null;
     final state = override is Map<String, Object?> ? override : engine._store.nodeState(chatId, nodeId);
     if (cache != null) cache.states[nodeId] = state;
@@ -370,13 +370,13 @@ extension _ScriptMessageOperations on _ScriptCoordinator {
   }
 
   void _checkUserExtra(String contextId, String operation, Object? value, String path) {
-    if (value is Map<String, Object?> && value.containsKey('dshgo')) {
+    if (value is Map<String, Object?> && value.containsKey('kacrai')) {
       throw _messageScriptError(
         contextId,
         operation,
         TavernScriptErrorCode.reservedField,
-        'extra.dshgo is owned by the engine; edit state through data.',
-        fieldPath: '$path/dshgo',
+        'extra.kacrai is owned by the engine; edit state through data.',
+        fieldPath: '$path/kacrai',
       );
     }
   }
@@ -650,9 +650,9 @@ extension _ScriptMessageOperations on _ScriptCoordinator {
         needsData &&
         patches.any(
           (patch) =>
-              patch.entryState?.containsKey('dshgoPackDefinitionConfigId') == true ||
+              patch.entryState?.containsKey('kacraiPackDefinitionConfigId') == true ||
               patch.familyIds.any(
-                (id) => engine._stateAt(capture.chatId, id).containsKey('dshgoPackDefinitionConfigId'),
+                (id) => engine._stateAt(capture.chatId, id).containsKey('kacraiPackDefinitionConfigId'),
               ),
         );
     final dataContext = needsData ? await _prepareDataContext(capture.chatId, forceGameplay: forceGameplay) : null;
@@ -738,7 +738,7 @@ extension _ScriptMessageOperations on _ScriptCoordinator {
         ? null
         : await _prepareDataContext(
             capture.chatId,
-            forceGameplay: engine._stateAt(capture.chatId, capturedParent).containsKey('dshgoPackDefinitionConfigId'),
+            forceGameplay: engine._stateAt(capture.chatId, capturedParent).containsKey('kacraiPackDefinitionConfigId'),
           );
     final speakers = await _messageSpeakers(capture, [
       for (final draft in drafts) ?draft.speakerCharacterId,
@@ -1137,7 +1137,7 @@ class _ScriptMessagePlan {
   void setExtra(_ScriptWorkingPage target, Map<String, Object?> value) {
     final next = <String, Object?>{
       ..._copy(value),
-      if (target.extra.containsKey('dshgo')) 'dshgo': target.extra['dshgo'],
+      if (target.extra.containsKey('kacrai')) 'kacrai': target.extra['kacrai'],
     };
     if (_stateJsonEqual(target.extra, next)) {
       return;
@@ -1229,7 +1229,7 @@ class _ScriptMessagePlan {
         );
         add(value, parent);
         // An inherited object traverses the common validator without changing
-        // dshgo or its runtime. Absent/malformed historical data is inherited
+        // kacrai or its runtime. Absent/malformed historical data is inherited
         // verbatim, never silently replaced by an empty successful object.
         if (state['messageVariables'] case final Map<String, Object?> inherited) {
           setData(value, inherited, dataContext!);
@@ -1403,7 +1403,7 @@ class _ScriptMessagePlan {
     }
     final beforeChat = engine._store.chat(chatId);
     final storedLatest = removed.isEmpty ? null : engine._storedLatestInspection(beforeChat);
-    final latestPointer = _map(_map(beforeChat.metadata['dshgo'])['latestInspection'])['nodeId'];
+    final latestPointer = _map(_map(beforeChat.metadata['kacrai'])['latestInspection'])['nodeId'];
     final storedAnchor = storedLatest?.nodeId ?? storedLatest?.contextNodeId;
     final cachedLatest = engine._latestInspections[chatId];
     final cachedAnchor = cachedLatest?.nodeId ?? cachedLatest?.contextNodeId;
@@ -1508,7 +1508,7 @@ class _ScriptMessagePlan {
             if (originalLinks.containsKey(id)) id,
         },
         capturePortableState: (node, physical) {
-          final override = _map(node.extra['dshgo'])['tavernState'];
+          final override = _map(node.extra['kacrai'])['tavernState'];
           return engine._withStateHash(beforeChat, _copy(override is Map<String, Object?> ? override : physical));
         },
       );

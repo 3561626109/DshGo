@@ -32,7 +32,7 @@ async function run(env: ReturnType<typeof makeEnv>['env'], path: string) {
 
 function catalog() {
   return {
-    index: { format: 1, title: { en: 'DSH Go' }, plugins: [
+    index: { format: 1, title: { en: 'KacrAi' }, plugins: [
       { name: '@scope/plugin', versions: [{ version: '1.2.3', source: { type: 'npm' } }] },
     ] },
     sidecar: { schema: 1, generatedAt: '2026-10-30T00:00:00Z', plugins: {
@@ -82,12 +82,12 @@ describe('download test day-reference boundary', () => {
       const t0 = Date.parse(crossing ? '2026-10-30T15:59:59.999Z' : '2026-10-30T04:00:00.000Z');
       const clock = vi.spyOn(Date, 'now').mockReturnValue(t0);
       const { env, bucket, downloads } = makeEnv({
-        DOWNLOAD_ACCESS: 'public', CN_BASE_URL: 'https://dshgo-cn.oss-cn-hongkong.aliyuncs.com/',
+        DOWNLOAD_ACCESS: 'public', CN_BASE_URL: 'https://kacrai-cn.oss-cn-hongkong.aliyuncs.com/',
       });
       const manifest = {
         schema: 1, version: '0.9.8+10301000', publishedAt: '2026-10-30T02:00:00Z',
         notesByLocale: { zh: '- 说明', en: '- notes' }, routes: ['global', 'cn', 'github'],
-        assets: { arm64: { name: 'dsh-go-0.9.8-arm64.apk', size: 10, sha256: 'ab'.repeat(32) } },
+        assets: { arm64: { name: 'kacrai-0.9.8-arm64.apk', size: 10, sha256: 'ab'.repeat(32) } },
       };
       bucket.objects.set('beta/update.json', {
         bytes: new TextEncoder().encode(JSON.stringify(manifest)), uploaded: new Date(t0), customMetadata: {},

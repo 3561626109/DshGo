@@ -8,7 +8,7 @@ import { fileURLToPath, pathToFileURL } from 'node:url';
 import { promisify } from 'node:util';
 import { desktopHive } from '../agent-host/lib/desktop-hive.js';
 
-const cli = fileURLToPath(new URL('../agent-host/bin/dsh-go-agents.js', import.meta.url));
+const cli = fileURLToPath(new URL('../agent-host/bin/kacrai-agents.js', import.meta.url));
 
 async function fixture(t) {
   const root = await mkdtemp(join(tmpdir(), 'dsh desktop '));
@@ -32,7 +32,7 @@ test('Desktop CLI installs a self-contained plugin and restores the original pro
   const [entry] = JSON.parse(installed.split('\n')[1])[0].insert;
   assert.equal(entry.config.desktop, true);
   assert.equal(entry.config.dataRoot, data);
-  assert.equal((await import(pathToFileURL(entry.name))).name, 'dsh-go-hive');
+  assert.equal((await import(pathToFileURL(entry.name))).name, 'kacrai-hive');
   await run('on');
   assert.equal(await read(), installed);
   await run('off');
@@ -52,7 +52,7 @@ test('Desktop installation preserves other plugins, comments and expressions, an
     await desktopHive('off', data, root);
     assert.equal(await read(), original);
   }
-  for (const original of ['invalid: document', '- id: dsh-go-desktop-hive\n']) {
+  for (const original of ['invalid: document', '- id: kacrai-desktop-hive\n']) {
     await writeFile(file, original);
     await assert.rejects(desktopHive('on', data, root));
     assert.equal(await read(), original);

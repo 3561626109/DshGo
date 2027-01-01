@@ -477,7 +477,7 @@ private final class EngineLifecycle: NSObject, URLSessionTaskDelegate {
   }
 
   private func send(origin: String, revision: Int, current: @escaping () -> Bool, done: @escaping (String?) -> Void) {
-    guard let url = URL(string: origin + "/dsh-go/v1/lifecycle"), let cookie else { return done("ios_lifecycle_endpoint") }
+    guard let url = URL(string: origin + "/kacrai/v1/lifecycle"), let cookie else { return done("ios_lifecycle_endpoint") }
     var request = URLRequest(url: url)
     request.httpMethod = "POST"
     request.setValue(cookie, forHTTPHeaderField: "Cookie")
@@ -1020,7 +1020,7 @@ final class EngineChannel: NSObject, FlutterStreamHandler {
 
   /// Relative to the guest root, as on Android. None lies inside another.
   private static let keepable = [
-    "uiAndSkills": ["root/.dsh/dsh-go", "root/.dsh/skills", "root/.agents/skills"],
+    "uiAndSkills": ["root/.dsh/kacrai", "root/.dsh/skills", "root/.agents/skills"],
     "pluginsAndSettings": ["root/.dsh/profiles", "root/.dsh/cordis.patch.yml", "root/.dsh/.env"],
   ]
 
@@ -1448,7 +1448,7 @@ final class EngineChannel: NSObject, FlutterStreamHandler {
         {"type":"stack","title":"近 4 个月支出","children":[{"type":"metric","label":"月均","value":"¥4,180"},{"type":"chart","kind":"bar","categories":["5月","6月","7月","8月"],"series":[{"values":[3800,4100,4520,4300]}],"unit":"元"}]}
         ```
         - 含 options 或 confirm 的卡片放在回复最后，然后结束这一轮；用户的选择会以 "[dsh-ui reply]" 开头的消息发回来。只问一个简单问题时用 ask_user_question。不要用卡片收集密码、密钥或验证码。
-        - 要写交互卡（"v":2，滑块、输入、公式）、题目或表单、函数图 plot、计时器 / 倒计时 / 清单、bar/hbar/line/area/donut 以外的图表，或 ```dsh-app 单文件 HTML 小应用（游戏、动画模拟这类 dsh-ui 做不到的）时，先加载 `dsh-go-visual` 技能，照它写。
+        - 要写交互卡（"v":2，滑块、输入、公式）、题目或表单、函数图 plot、计时器 / 倒计时 / 清单、bar/hbar/line/area/donut 以外的图表，或 ```dsh-app 单文件 HTML 小应用（游戏、动画模拟这类 dsh-ui 做不到的）时，先加载 `kacrai-visual` 技能，照它写。
 
         """
     }
@@ -1561,7 +1561,7 @@ final class EngineChannel: NSObject, FlutterStreamHandler {
       if let prepared {
         entries = [[
           "insert": [[
-            "id": "dsh-go-ios-phone",
+            "id": "kacrai-ios-phone",
             "name": target.appendingPathComponent("plugin.mjs").path,
             "config": ["directory": prepared.directory.path, "runId": prepared.runId],
           ]],

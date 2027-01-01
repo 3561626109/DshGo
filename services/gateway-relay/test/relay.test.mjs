@@ -521,7 +521,7 @@ test('optional ?id on /v1/host and /v1/dial works and graceful close sends 1001'
 });
 
 test('CLI binary starts with env config, serves healthz, and never logs RELAY_TOKEN', async (t) => {
-  const binPath = fileURLToPath(new URL('../bin/dsh-go-relay.js', import.meta.url));
+  const binPath = fileURLToPath(new URL('../bin/kacrai-relay.js', import.meta.url));
   const secret = 'super-secret-never-log-me';
   const child = spawn(process.execPath, [binPath], {
     env: {

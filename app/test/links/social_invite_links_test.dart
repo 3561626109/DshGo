@@ -30,7 +30,7 @@ void main() {
     );
     addTearDown(container.dispose);
     addTearDown(links.dispose);
-    final cold = link('dshgo', 'go.chimneys.ai', 1);
+    final cold = link('kacrai', 'go.chimneys.ai', 1);
     links.add(cold);
     await tester.pumpWidget(
       UncontrolledProviderScope(
@@ -42,7 +42,7 @@ void main() {
     expect(container.read(pendingSocialInviteProvider), cold);
     final router = container.read(linkRouterProvider);
     final pending = container.read(pendingSocialInviteProvider.notifier);
-    for (final scheme in ['dshgo', 'https']) {
+    for (final scheme in ['kacrai', 'https']) {
       for (final host in ['go.chimneys.ai', 'go.dshtui.com']) {
         final warm = link(scheme, host, 2);
         expect(await router.open(warm), isTrue);
@@ -61,7 +61,7 @@ void main() {
     addTearDown(router.dispose);
     addTearDown(container.dispose);
     final off = registerSocialInviteLinks(router, container.read(pendingSocialInviteProvider.notifier));
-    final valid = link('dshgo', 'go.dshtui.com', 3);
+    final valid = link('kacrai', 'go.dshtui.com', 3);
     expect(await router.open(valid), isTrue);
     for (final uri in [
       valid.replace(scheme: 'http'),

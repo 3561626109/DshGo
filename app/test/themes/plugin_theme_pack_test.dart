@@ -31,62 +31,62 @@ class _FakeBridge implements NativeBridge {
   final List<String> lifecycleEvents = [];
 
   @override
-  Future<bool> lifecycleEvent(String event, {DshGoScope scope = DshGoScope.none}) async {
+  Future<bool> lifecycleEvent(String event, {KacrAiScope scope = KacrAiScope.none}) async {
     lifecycleEvents.add(event);
     return true;
   }
 
   @override
-  DshGoStream openStream({String? locale}) => throw UnimplementedError();
+  KacrAiStream openStream({String? locale}) => throw UnimplementedError();
 
   @override
-  Future<DshGoContributions?> contributions(DshGoCaps caps, {DshGoContributions? previous}) async => null;
+  Future<KacrAiContributions?> contributions(KacrAiCaps caps, {KacrAiContributions? previous}) async => null;
 
   @override
-  Future<DshGoView> view(String pkg, String id, {DshGoScope scope = DshGoScope.none, required DshGoCaps caps}) =>
+  Future<KacrAiView> view(String pkg, String id, {KacrAiScope scope = KacrAiScope.none, required KacrAiCaps caps}) =>
       throw UnimplementedError();
 
   @override
-  Future<DshGoInvokeResult> invoke(DshGoInvocation invocation) => throw UnimplementedError();
+  Future<KacrAiInvokeResult> invoke(KacrAiInvocation invocation) => throw UnimplementedError();
 
   @override
   ImageProvider? asset(String pkg, String path) => null;
 
   @override
-  Future<DshGoMentionResult> queryMentions({
+  Future<KacrAiMentionResult> queryMentions({
     required String query,
     String? prefix,
-    DshGoScope scope = DshGoScope.none,
+    KacrAiScope scope = KacrAiScope.none,
     String? locale,
   }) => throw UnimplementedError();
 
   @override
-  Future<DshGoFenceResult> renderFence({
+  Future<KacrAiFenceResult> renderFence({
     required String pkg,
     required String id,
     required String language,
     required String content,
-    DshGoScope scope = DshGoScope.none,
+    KacrAiScope scope = KacrAiScope.none,
     String? locale,
   }) => throw UnimplementedError();
 
   @override
-  Future<DshGoBeforeSendResult> beforeSend({
+  Future<KacrAiBeforeSendResult> beforeSend({
     required List<String> plugins,
     required String text,
-    DshGoScope scope = DshGoScope.none,
-    List<DshGoAttachmentMeta> attachments = const [],
+    KacrAiScope scope = KacrAiScope.none,
+    List<KacrAiAttachmentMeta> attachments = const [],
     String? locale,
   }) => throw UnimplementedError();
 
   @override
-  Future<DshGoBinary> readAttachment(String pkg, {required String src, String? stream}) => throw UnimplementedError();
+  Future<KacrAiBinary> readAttachment(String pkg, {required String src, String? stream}) => throw UnimplementedError();
 
   @override
-  Future<DshGoCanvasManifest> fetchCanvasManifest(String pkg, String id) => throw UnimplementedError();
+  Future<KacrAiCanvasManifest> fetchCanvasManifest(String pkg, String id) => throw UnimplementedError();
 
   @override
-  Future<DshGoBinary> fetchCanvasAsset(String pkg, String id, String relPath) => throw UnimplementedError();
+  Future<KacrAiBinary> fetchCanvasAsset(String pkg, String id, String relPath) => throw UnimplementedError();
 
   @override
   Future<bool> deleteStorage(String pkg) async => false;
@@ -95,14 +95,14 @@ class _FakeBridge implements NativeBridge {
 class _StreamFakeBridge extends _FakeBridge {
   _StreamFakeBridge(this._stream, this._eventsOut);
 
-  final DshGoStream _stream;
+  final KacrAiStream _stream;
   final List<String> _eventsOut;
 
   @override
-  DshGoStream openStream({String? locale}) => _stream;
+  KacrAiStream openStream({String? locale}) => _stream;
 
   @override
-  Future<bool> lifecycleEvent(String event, {DshGoScope scope = DshGoScope.none}) async {
+  Future<bool> lifecycleEvent(String event, {KacrAiScope scope = KacrAiScope.none}) async {
     _eventsOut.add(event);
     return true;
   }
@@ -117,7 +117,7 @@ NativeTheme _samplePluginTheme({
 }) => NativeTheme(
   package: pkg,
   pluginTitle: pluginTitle,
-  contribution: DshGoThemeContribution(
+  contribution: KacrAiThemeContribution(
     id: id,
     label: label,
     description: '冷色调阅读主题',
@@ -313,7 +313,7 @@ void main() {
         pluginThemeCacheKey: snapshot,
       });
 
-      final loading = Completer<DshGoContributions?>();
+      final loading = Completer<KacrAiContributions?>();
       final container = ProviderContainer(
         overrides: [
           localSafeModeProvider.overrideWithValue(false),
@@ -333,7 +333,7 @@ void main() {
       expect(container.read(pluginThemeFallbackReasonProvider), PluginThemeFallbackReason.none);
 
       // Contributions resolve with a real snapshot missing that plugin (disabled / uninstalled): immediate smooth fallback.
-      loading.complete(const DshGoContributions(rev: 'r-empty', plugins: []));
+      loading.complete(const KacrAiContributions(rev: 'r-empty', plugins: []));
       await Future<void>.delayed(Duration.zero);
       await Future<void>.delayed(Duration.zero);
 
@@ -350,7 +350,7 @@ void main() {
         pluginThemeCacheKey: snapshot,
       });
 
-      DshGoContributions? rawAnswer;
+      KacrAiContributions? rawAnswer;
       final container = ProviderContainer(
         overrides: [
           localSafeModeProvider.overrideWithValue(false),
@@ -375,7 +375,7 @@ void main() {
       expect(prefsBefore.getString(pluginThemeCacheKey), snapshot);
 
       // Once bridge connects and returns a real snapshot without that theme, fallback & clear stale cache.
-      rawAnswer = const DshGoContributions(rev: 'r-real', plugins: []);
+      rawAnswer = const KacrAiContributions(rev: 'r-real', plugins: []);
       container.invalidate(nativeRawContributionsProvider);
       await container.read(nativeRawContributionsProvider.future);
       await Future<void>.delayed(Duration.zero);
@@ -487,7 +487,7 @@ void main() {
     testWidgets('nativeStreamProvider rebuild never emits spurious app.foreground and resume emits once', (tester) async {
       final bridge = _FakeBridge();
       final socket = FakeSocket();
-      final fakeStream = DshGoStream(
+      final fakeStream = KacrAiStream(
         () async => socket,
         locale: 'zh-CN',
       );

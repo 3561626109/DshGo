@@ -4,7 +4,7 @@
 
 import 'dart:convert';
 
-import 'package:dsh_client/dsh_client.dart' show DshGoThemeContribution;
+import 'package:dsh_client/dsh_client.dart' show KacrAiThemeContribution;
 
 import '../plugins/native/native_model.dart' show NativeTheme;
 import 'theme_contrast_guard.dart';
@@ -79,7 +79,7 @@ double? _boundedDouble(Object? raw, double min, double max) {
   return raw.toDouble().clamp(min, max);
 }
 
-/// Converts a plugin's [DshGoThemeContribution] into a zero-asset [ThemePack].
+/// Converts a plugin's [KacrAiThemeContribution] into a zero-asset [ThemePack].
 ///
 /// - Enforces `plugin:<package>:<id>` namespace so plugins can never shadow built-in or user packs.
 /// - Inherits visual palette/surfaces/shapes/structural components when `extends` names a built-in pack,
@@ -87,7 +87,7 @@ double? _boundedDouble(Object? raw, double min, double max) {
 /// - Runs [sanitizeThemePackContrast] by default so unreadable colors are auto-corrected.
 ThemePack mapPluginThemeToPack({
   required String package,
-  required DshGoThemeContribution contribution,
+  required KacrAiThemeContribution contribution,
   String? pluginTitle,
   bool sanitize = true,
 }) {

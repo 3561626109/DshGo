@@ -236,18 +236,18 @@ void main() {
       final bridge = FakeBridge();
       final htmlBytes = Uint8List.fromList(utf8.encode('<html><head></head><body>FromBridge</body></html>'));
       final cssBytes = Uint8List.fromList(utf8.encode('body{color:var(--dsh-ink)}'));
-      bridge.canvasManifests['demo/board'] = DshGoCanvasManifest(
+      bridge.canvasManifests['demo/board'] = KacrAiCanvasManifest(
         pkg: 'demo',
         id: 'board',
         entry: 'index.html',
         files: [
-          DshGoCanvasFile(path: 'index.html', bytes: htmlBytes.length, mediaType: 'text/html; charset=utf-8'),
-          DshGoCanvasFile(path: 'styles/main.css', bytes: cssBytes.length, mediaType: 'text/css; charset=utf-8'),
+          KacrAiCanvasFile(path: 'index.html', bytes: htmlBytes.length, mediaType: 'text/html; charset=utf-8'),
+          KacrAiCanvasFile(path: 'styles/main.css', bytes: cssBytes.length, mediaType: 'text/css; charset=utf-8'),
         ],
         totalBytes: htmlBytes.length + cssBytes.length,
       );
-      bridge.canvasAssets['demo/board/index.html'] = DshGoBinary(htmlBytes, 'text/html; charset=utf-8');
-      bridge.canvasAssets['demo/board/styles/main.css'] = DshGoBinary(cssBytes, 'text/css; charset=utf-8');
+      bridge.canvasAssets['demo/board/index.html'] = KacrAiBinary(htmlBytes, 'text/html; charset=utf-8');
+      bridge.canvasAssets['demo/board/styles/main.css'] = KacrAiBinary(cssBytes, 'text/css; charset=utf-8');
 
       final server = await CanvasServer.startFromBridge(
         bridge: bridge,

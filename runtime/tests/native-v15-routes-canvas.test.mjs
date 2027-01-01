@@ -12,8 +12,8 @@ import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
-import { apply } from "../bridge/dsh-go-bridge/lib/index.js";
-import { encodeFrame } from "../bridge/dsh-go-bridge/lib/native/ws.js";
+import { apply } from "../bridge/kacrai-bridge/lib/index.js";
+import { encodeFrame } from "../bridge/kacrai-bridge/lib/native/ws.js";
 
 async function startFixture(t, pluginSpecs, { guardReject = false, nativeLimits = {} } = {}) {
   const root = mkdtempSync(join(tmpdir(), "dsh-v15-routes-"));
@@ -133,7 +133,7 @@ async function startFixture(t, pluginSpecs, { guardReject = false, nativeLimits 
     const socket = connect(port, "127.0.0.1");
     await once(socket, "connect");
     socket.write(
-      `GET /dsh-go/v1/stream HTTP/1.1\r\nHost: 127.0.0.1:${port}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n`,
+      `GET /kacrai/v1/stream HTTP/1.1\r\nHost: 127.0.0.1:${port}\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\nSec-WebSocket-Version: 13\r\n\r\n`,
     );
     let buf = Buffer.alloc(0);
     let upgraded = false;
@@ -214,24 +214,24 @@ test("mentions/query, fence/render with LRU cache, views + WS feeds for cards/do
   });
 
   // Capabilities includes v1.5 families
-  const capsRes = await f.req("/dsh-go/v1/capabilities");
+  const capsRes = await f.req("/kacrai/v1/capabilities");
   assert.equal(capsRes.status, 200);
   for (const cap of ["native-mentions", "native-fences", "native-hooks", "native-storage", "native-canvas", "native-attachments"]) {
     assert.ok(capsRes.json.capabilities.includes(cap), cap);
   }
 
   // Mentions respects backends filter
-  const mDsh = await f.req("/dsh-go/v1/mentions/query", { method: "POST", body: { v: 1, query: "api", scope: { sessionId: "s1", backend: "dsh" } } });
+  const mDsh = await f.req("/kacrai/v1/mentions/query", { method: "POST", body: { v: 1, query: "api", scope: { sessionId: "s1", backend: "dsh" } } });
   assert.equal(mDsh.status, 200);
   assert.equal(mDsh.json.items.length, 1);
   assert.equal(mDsh.json.items[0].prefix, "doc");
-  const mExt = await f.req("/dsh-go/v1/mentions/query", { method: "POST", body: { v: 1, query: "42", scope: { sessionId: "claude/1", backend: "claude" } } });
+  const mExt = await f.req("/kacrai/v1/mentions/query", { method: "POST", body: { v: 1, query: "42", scope: { sessionId: "claude/1", backend: "claude" } } });
   assert.equal(mExt.json.items.length, 1);
   assert.equal(mExt.json.items[0].prefix, "pr");
 
   // Fence render + LRU cache
-  const fr1 = await f.req("/dsh-go/v1/fence/render", { method: "POST", body: { v: 1, pkg: "alpha", id: "f-chart", language: "chart", content: "a=1", scope: { sessionId: "s1", backend: "claude" } } });
-  const fr2 = await f.req("/dsh-go/v1/fence/render", { method: "POST", body: { v: 1, pkg: "alpha", id: "f-chart", language: "chart", content: "a=1", scope: { sessionId: "s1", backend: "claude" } } });
+  const fr1 = await f.req("/kacrai/v1/fence/render", { method: "POST", body: { v: 1, pkg: "alpha", id: "f-chart", language: "chart", content: "a=1", scope: { sessionId: "s1", backend: "claude" } } });
+  const fr2 = await f.req("/kacrai/v1/fence/render", { method: "POST", body: { v: 1, pkg: "alpha", id: "f-chart", language: "chart", content: "a=1", scope: { sessionId: "s1", backend: "claude" } } });
   assert.equal(fr1.status, 200);
   assert.equal(fr1.json.view.text, "Rendered:a=1");
   assert.deepEqual(fr1.json.data, { len: 3 });
@@ -239,11 +239,11 @@ test("mentions/query, fence/render with LRU cache, views + WS feeds for cards/do
   assert.equal(fenceCalls, 1, "second identical fence render served from LRU cache");
 
   // Views route serves overview.cards & composer.docks
-  const cardRes = await f.req("/dsh-go/v1/views/alpha/card?v=1&sessionId=s1");
+  const cardRes = await f.req("/kacrai/v1/views/alpha/card?v=1&sessionId=s1");
   assert.equal(cardRes.status, 200);
   assert.equal(cardRes.json.title, "Metrics");
   assert.deepEqual(cardRes.json.data, { count: 7 });
-  const dockRes = await f.req("/dsh-go/v1/views/alpha/dock?v=1&sessionId=s1");
+  const dockRes = await f.req("/kacrai/v1/views/alpha/dock?v=1&sessionId=s1");
   assert.equal(dockRes.status, 200);
   assert.deepEqual(dockRes.json.data, { open: true });
 
@@ -298,7 +298,7 @@ test("attach single-use download + disconnect revocation, and prompt round-trip 
 
   const ws = await f.openWs();
   // 1. Attach single-use flow
-  const inv1 = await f.req("/dsh-go/v1/invoke", {
+  const inv1 = await f.req("/kacrai/v1/invoke", {
     method: "POST",
     body: { v: 1, pkg: "helper", id: "go", surface: "composer.actions", stream: ws.conn, userGesture: true, scope: { sessionId: "s1" } },
   });
@@ -307,17 +307,17 @@ test("attach single-use download + disconnect revocation, and prompt round-trip 
   assert.equal(eff.type, "attach");
   assert.equal(eff.bytes, 12);
   const tok = eff.src.slice("stage:".length);
-  const dl1 = await f.req(`/dsh-go/v1/attachments/helper/${tok}?stream=${ws.conn}`);
+  const dl1 = await f.req(`/kacrai/v1/attachments/helper/${tok}?stream=${ws.conn}`);
   assert.equal(dl1.status, 200);
   assert.equal(dl1.buf.toString("utf8"), "hello-attach");
   assert.equal(dl1.headers.get("cache-control"), "no-store");
   assert.equal(dl1.headers.get("x-content-type-options"), "nosniff");
   // Single-use: second read is 404
-  const dl2 = await f.req(`/dsh-go/v1/attachments/helper/${tok}?stream=${ws.conn}`);
+  const dl2 = await f.req(`/kacrai/v1/attachments/helper/${tok}?stream=${ws.conn}`);
   assert.equal(dl2.status, 404);
 
   // 2. Prompt round-trip + replay rejected + recursive prompt blocked
-  const p1 = await f.req("/dsh-go/v1/invoke", {
+  const p1 = await f.req("/kacrai/v1/invoke", {
     method: "POST",
     body: { v: 1, pkg: "helper", id: "ask", surface: "composer.actions", stream: ws.conn, userGesture: true, scope: { sessionId: "s1" } },
   });
@@ -325,35 +325,35 @@ test("attach single-use download + disconnect revocation, and prompt round-trip 
   const promptId = p1.json.effects[0].promptId;
   assert.equal(promptId.length, 32);
   // Whitespace-only or control-only text fails required check after cleanBlock + trim (400 bad-request).
-  const blankPrompt = await f.req("/dsh-go/v1/invoke", {
+  const blankPrompt = await f.req("/kacrai/v1/invoke", {
     method: "POST",
     body: { v: 1, pkg: "helper", id: "ask", surface: "composer.actions", action: "submit", promptId, stream: ws.conn, userGesture: true, scope: { sessionId: "s1" }, value: { submitted: true, values: { tag: "   \t\n  " } } },
   });
   assert.equal(blankPrompt.status, 400);
-  const ctrlPrompt = await f.req("/dsh-go/v1/invoke", {
+  const ctrlPrompt = await f.req("/kacrai/v1/invoke", {
     method: "POST",
     body: { v: 1, pkg: "helper", id: "ask", surface: "composer.actions", action: "submit", promptId, stream: ws.conn, userGesture: true, scope: { sessionId: "s1" }, value: { submitted: true, values: { tag: "\x00\x01\x02" } } },
   });
   assert.equal(ctrlPrompt.status, 400);
-  const p2 = await f.req("/dsh-go/v1/invoke", {
+  const p2 = await f.req("/kacrai/v1/invoke", {
     method: "POST",
     body: { v: 1, pkg: "helper", id: "ask", surface: "composer.actions", action: "submit", promptId, stream: ws.conn, userGesture: true, scope: { sessionId: "s1" }, value: { submitted: true, values: { tag: "v1.5" } } },
   });
   assert.equal(p2.status, 200);
   assert.deepEqual(p2.json.effects, [{ type: "insert", text: "Tag:v1.5" }]);
   // Replay consumed promptId -> 404
-  const replay = await f.req("/dsh-go/v1/invoke", {
+  const replay = await f.req("/kacrai/v1/invoke", {
     method: "POST",
     body: { v: 1, pkg: "helper", id: "ask", surface: "composer.actions", action: "submit", promptId, stream: ws.conn, userGesture: true, scope: { sessionId: "s1" }, value: { submitted: false } },
   });
   assert.equal(replay.status, 404);
 
   // Recursive prompt inside prompt callback is rejected as bad-effect
-  const p3 = await f.req("/dsh-go/v1/invoke", {
+  const p3 = await f.req("/kacrai/v1/invoke", {
     method: "POST",
     body: { v: 1, pkg: "helper", id: "ask", surface: "composer.actions", stream: ws.conn, userGesture: true, scope: { sessionId: "s1" } },
   });
-  const p4 = await f.req("/dsh-go/v1/invoke", {
+  const p4 = await f.req("/kacrai/v1/invoke", {
     method: "POST",
     body: { v: 1, pkg: "helper", id: "ask", surface: "composer.actions", action: "submit", promptId: p3.json.effects[0].promptId, stream: ws.conn, userGesture: true, scope: { sessionId: "s1" }, value: { submitted: true, values: { tag: "x", loop: true } } },
   });
@@ -362,14 +362,14 @@ test("attach single-use download + disconnect revocation, and prompt round-trip 
   assert.equal(p4.json.issues[0].code, "bad-effect");
 
   // 3. Disconnect revokes staged attachment
-  const inv2 = await f.req("/dsh-go/v1/invoke", {
+  const inv2 = await f.req("/kacrai/v1/invoke", {
     method: "POST",
     body: { v: 1, pkg: "helper", id: "go", surface: "composer.actions", stream: ws.conn, userGesture: true, scope: { sessionId: "s1" } },
   });
   const tok2 = inv2.json.effects[0].src.slice("stage:".length);
   ws.socket.destroy();
   await delay(30);
-  assert.equal((await f.req(`/dsh-go/v1/attachments/helper/${tok2}?stream=${ws.conn}`)).status, 404);
+  assert.equal((await f.req(`/kacrai/v1/attachments/helper/${tok2}?stream=${ws.conn}`)).status, 404);
 });
 
 test("canvas static route enforces auth guard, realpath jail, symlink escape, dotfile, extension and budget caps", async (t) => {
@@ -397,11 +397,11 @@ test("canvas static route enforces auth guard, realpath jail, symlink escape, do
 
   // Auth guard runs before canvas route
   f.setRejection(401);
-  assert.equal((await f.req("/dsh-go/v1/canvas/viz/board/_manifest")).status, 401);
+  assert.equal((await f.req("/kacrai/v1/canvas/viz/board/_manifest")).status, 401);
   f.setRejection(undefined);
 
   // Valid _manifest and asset reads with strict headers (.wasm excluded)
-  const man = await f.req("/dsh-go/v1/canvas/viz/board/_manifest");
+  const man = await f.req("/kacrai/v1/canvas/viz/board/_manifest");
   assert.equal(man.status, 200);
   assert.equal(man.json.entry, "index.html");
   assert.deepEqual(man.json.files.map((x) => x.path), ["app.js", "index.html"]);
@@ -409,16 +409,16 @@ test("canvas static route enforces auth guard, realpath jail, symlink escape, do
   assert.equal(man.headers.get("x-content-type-options"), "nosniff");
   assert.equal(man.headers.get("referrer-policy"), "no-referrer");
 
-  const js = await f.req("/dsh-go/v1/canvas/viz/board/app.js");
+  const js = await f.req("/kacrai/v1/canvas/viz/board/app.js");
   assert.equal(js.status, 200);
   assert.equal(js.buf.toString("utf8"), "console.log('ok');");
   assert.equal(js.headers.get("referrer-policy"), "no-referrer");
 
   // Dotfile, disallowed extension (including .wasm), and traversal blocked
-  assert.equal((await f.req("/dsh-go/v1/canvas/viz/board/.env")).status, 404);
-  assert.equal((await f.req("/dsh-go/v1/canvas/viz/board/shell.sh")).status, 404);
-  assert.equal((await f.req("/dsh-go/v1/canvas/viz/board/mod.wasm")).status, 404);
-  assert.equal((await f.req("/dsh-go/v1/canvas/viz/board/..%2Foutside.js")).status, 404);
+  assert.equal((await f.req("/kacrai/v1/canvas/viz/board/.env")).status, 404);
+  assert.equal((await f.req("/kacrai/v1/canvas/viz/board/shell.sh")).status, 404);
+  assert.equal((await f.req("/kacrai/v1/canvas/viz/board/mod.wasm")).status, 404);
+  assert.equal((await f.req("/kacrai/v1/canvas/viz/board/..%2Foutside.js")).status, 404);
 
   // Symlink escaping root and root-internal symlinks to hidden/non-whitelisted targets blocked
   const pkgDir = f.entries[0].dir;
@@ -428,20 +428,20 @@ test("canvas static route enforces auth guard, realpath jail, symlink escape, do
     symlinkCreated = true;
   } catch {}
   if (symlinkCreated) {
-    assert.equal((await f.req("/dsh-go/v1/canvas/viz/board/escape.js")).status, 404);
-    assert.equal((await f.req("/dsh-go/v1/canvas/viz/board/_manifest")).status, 403);
+    assert.equal((await f.req("/kacrai/v1/canvas/viz/board/escape.js")).status, 404);
+    assert.equal((await f.req("/kacrai/v1/canvas/viz/board/_manifest")).status, 403);
     rmSync(join(pkgDir, "ui", "escape.js"));
 
     // Root-internal symlink to dotfile (ui/leak.js -> ui/.env)
     symlinkSync(join(pkgDir, "ui", ".env"), join(pkgDir, "ui", "leak.js"));
-    assert.equal((await f.req("/dsh-go/v1/canvas/viz/board/leak.js")).status, 404);
-    assert.equal((await f.req("/dsh-go/v1/canvas/viz/board/_manifest")).status, 403);
+    assert.equal((await f.req("/kacrai/v1/canvas/viz/board/leak.js")).status, 404);
+    assert.equal((await f.req("/kacrai/v1/canvas/viz/board/_manifest")).status, 403);
     rmSync(join(pkgDir, "ui", "leak.js"));
 
     // Root-internal symlink to non-whitelisted extension (ui/leak.json -> ui/shell.sh)
     symlinkSync(join(pkgDir, "ui", "shell.sh"), join(pkgDir, "ui", "leak.json"));
-    assert.equal((await f.req("/dsh-go/v1/canvas/viz/board/leak.json")).status, 404);
-    assert.equal((await f.req("/dsh-go/v1/canvas/viz/board/_manifest")).status, 403);
+    assert.equal((await f.req("/kacrai/v1/canvas/viz/board/leak.json")).status, 404);
+    assert.equal((await f.req("/kacrai/v1/canvas/viz/board/_manifest")).status, 403);
     rmSync(join(pkgDir, "ui", "leak.json"));
   }
   // Directory symlink inside root (ui/pub -> ui/.hidden) blocked even via Windows junction
@@ -451,8 +451,8 @@ test("canvas static route enforces auth guard, realpath jail, symlink escape, do
     dirLinkCreated = true;
   } catch {}
   if (dirLinkCreated) {
-    assert.equal((await f.req("/dsh-go/v1/canvas/viz/board/pub/secret.js")).status, 404);
-    assert.equal((await f.req("/dsh-go/v1/canvas/viz/board/_manifest")).status, 403);
+    assert.equal((await f.req("/kacrai/v1/canvas/viz/board/pub/secret.js")).status, 404);
+    assert.equal((await f.req("/kacrai/v1/canvas/viz/board/_manifest")).status, 403);
     rmSync(join(pkgDir, "ui", "pub"), { recursive: true, force: true });
   }
 
@@ -460,19 +460,19 @@ test("canvas static route enforces auth guard, realpath jail, symlink escape, do
   const deepDir = join(pkgDir, "ui", "d1", "d2", "d3", "d4", "d5", "d6", "d7", "d8", "d9");
   mkdirSync(deepDir, { recursive: true });
   writeFileSync(join(deepDir, "deep.js"), "1");
-  assert.equal((await f.req("/dsh-go/v1/canvas/viz/board/_manifest")).status, 413);
-  assert.equal((await f.req("/dsh-go/v1/canvas/viz/board/d1/d2/d3/d4/d5/d6/d7/d8/d9/deep.js")).status, 404);
+  assert.equal((await f.req("/kacrai/v1/canvas/viz/board/_manifest")).status, 413);
+  assert.equal((await f.req("/kacrai/v1/canvas/viz/board/d1/d2/d3/d4/d5/d6/d7/d8/d9/deep.js")).status, 404);
   rmSync(join(pkgDir, "ui", "d1"), { recursive: true, force: true });
 
   // Too many non-whitelisted entries (>500) -> 413 even when whitelisted count <= 50
   mkdirSync(join(pkgDir, "ui", "junk"), { recursive: true });
   for (let i = 0; i < 505; i++) writeFileSync(join(pkgDir, "ui", "junk", `n${i}.txt`), "x");
-  assert.equal((await f.req("/dsh-go/v1/canvas/viz/board/_manifest")).status, 413);
+  assert.equal((await f.req("/kacrai/v1/canvas/viz/board/_manifest")).status, 413);
   rmSync(join(pkgDir, "ui", "junk"), { recursive: true, force: true });
 
   // Over-file-count budget (>50 files) -> 413
   for (let i = 0; i < 50; i++) writeFileSync(join(pkgDir, "ui", `f${i}.js`), "1");
-  assert.equal((await f.req("/dsh-go/v1/canvas/viz/board/_manifest")).status, 413);
+  assert.equal((await f.req("/kacrai/v1/canvas/viz/board/_manifest")).status, 413);
 });
 
 test("mentions/query enforces aggregated 16 KiB response byte cap across multiple sources", async (t) => {
@@ -499,7 +499,7 @@ test("mentions/query enforces aggregated 16 KiB response byte cap across multipl
       })));
     }
   }
-  const res = await f.req("/dsh-go/v1/mentions/query", {
+  const res = await f.req("/kacrai/v1/mentions/query", {
     method: "POST",
     body: { v: 1, query: "x", scope: { sessionId: "s1", backend: "dsh" } },
   });
@@ -519,13 +519,13 @@ test("HTTP hooks/before-send, hooks/event and DELETE storage/<pkg> routes work e
   svc.onBeforeSend(({ text }) => ({ allow: true, warning: `checked:${text.length}` }));
   await svc.storage.set("k", "v");
 
-  const evRes = await f.req("/dsh-go/v1/hooks/event", { method: "POST", body: { v: 1, event: "session.opened", scope: { sessionId: "s9", backend: "dsh" } } });
+  const evRes = await f.req("/kacrai/v1/hooks/event", { method: "POST", body: { v: 1, event: "session.opened", scope: { sessionId: "s9", backend: "dsh" } } });
   assert.equal(evRes.status, 204);
   await delay(30);
   assert.equal(events.length, 1);
   assert.equal(events[0].scope.sessionId, "s9");
 
-  const bsRes = await f.req("/dsh-go/v1/hooks/before-send", {
+  const bsRes = await f.req("/kacrai/v1/hooks/before-send", {
     method: "POST",
     body: { v: 1, plugins: ["hooked"], scope: { sessionId: "s9", backend: "dsh" }, text: "hello" },
   });
@@ -535,27 +535,27 @@ test("HTTP hooks/before-send, hooks/event and DELETE storage/<pkg> routes work e
   assert.equal(bsRes.json.byPkg, "hooked");
 
   // Full 32 KiB of JSON-escaped characters stays within envelope; 32 KiB + 1 still rejects with 413.
-  const maxEscaped = await f.req("/dsh-go/v1/hooks/before-send", {
+  const maxEscaped = await f.req("/kacrai/v1/hooks/before-send", {
     method: "POST",
     body: { v: 1, plugins: ["hooked"], scope: { sessionId: "s9", backend: "dsh" }, text: '"'.repeat(32768) },
   });
   assert.equal(maxEscaped.status, 200);
   assert.equal(maxEscaped.json.warning, "checked:32768");
-  const overText = await f.req("/dsh-go/v1/hooks/before-send", {
+  const overText = await f.req("/kacrai/v1/hooks/before-send", {
     method: "POST",
     body: { v: 1, plugins: ["hooked"], scope: { sessionId: "s9", backend: "dsh" }, text: "x".repeat(32769) },
   });
   assert.equal(overText.status, 413);
 
-  const del1 = await f.req("/dsh-go/v1/storage/hooked", { method: "DELETE" });
+  const del1 = await f.req("/kacrai/v1/storage/hooked", { method: "DELETE" });
   assert.equal(del1.status, 200);
   assert.equal(del1.json.deleted, true);
-  const del2 = await f.req("/dsh-go/v1/storage/hooked", { method: "DELETE" });
+  const del2 = await f.req("/kacrai/v1/storage/hooked", { method: "DELETE" });
   assert.equal(del2.status, 200);
   assert.equal(del2.json.deleted, false);
 
   // Unsupported invoke surface reports supported surfaces in its 400 bad-request message.
-  const badSurface = await f.req("/dsh-go/v1/invoke", {
+  const badSurface = await f.req("/kacrai/v1/invoke", {
     method: "POST",
     body: { v: 1, pkg: "hooked", id: "tools", surface: "tool.card" },
   });

@@ -62,8 +62,8 @@ extension _GameplayCastOperations on TavernEngine {
       }
       final data = document['data']! as Map<String, Object?>;
       final extensions = data['extensions'];
-      final dshgo = extensions is Map<String, Object?> ? extensions['dshgo'] : null;
-      text = jsonEncode(_gameplayCastMember(dshgo, localCastId));
+      final kacrai = extensions is Map<String, Object?> ? extensions['kacrai'] : null;
+      text = jsonEncode(_gameplayCastMember(kacrai, localCastId));
       requiredSource = (id: card.target.id, expected: AuthoringExpectation(revision: expected, before: before));
       media = captured.copyMedia ? TavernAuthoringMediaSelection.currentSource : TavernAuthoringMediaSelection.none;
       mediaRefs = captured.copyMedia ? card.mediaRefs : const [];
@@ -82,7 +82,7 @@ extension _GameplayCastOperations on TavernEngine {
       }
       // Tombstones retain immutable originals and remain explicit import sources.
       if (captured.kind == TavernCastSourceKind.packManifest) {
-        text = jsonEncode(_gameplayCastMember(version.manifest['dshgo'], localCastId));
+        text = jsonEncode(_gameplayCastMember(version.manifest['kacrai'], localCastId));
       } else {
         final resource = _store.readGameplayPackResource(ref, localCastId);
         if (resource == null || resource.kind != 'castCard') {
@@ -219,8 +219,8 @@ TavernCastSource _gameplayCastSourceFromJson(Map<String, Object?> source) {
       : TavernCastSource.packResource(packRef: packRef, assetResourceIds: assets);
 }
 
-Map<String, Object?> _gameplayCastMember(Object? dshgo, String localCastId) {
-  final cast = dshgo is Map<String, Object?> ? dshgo['cast'] : null;
+Map<String, Object?> _gameplayCastMember(Object? kacrai, String localCastId) {
+  final cast = kacrai is Map<String, Object?> ? kacrai['cast'] : null;
   if (cast is! List<Object?>) {
     throw const TavernGameplayException(code: 'cast_not_found', message: 'The source does not contain a cast array.');
   }

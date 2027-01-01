@@ -83,7 +83,7 @@ class _TunnelHostPeer {
   }
 
   void _handshake(Uint8List message) {
-    final prologue = utf8.encode('dsh-go-gateway/1');
+    final prologue = utf8.encode('kacrai-gateway/1');
     final opened = NoiseIkSession.openFirstMessage(recipient: keys, prologue: prologue, message: message);
     final noise = NoiseIkSession(
       role: NoiseRole.responder,
@@ -196,12 +196,12 @@ Future<HttpServer> _startAgentHttpHost() async {
     await request.drain<void>();
     final path = request.uri.path;
     final body = switch (path) {
-      '/dsh-go/v1/agent-host' => {'v': 1, 'version': '0.1.0', 'build': 'p2p-test'},
-      '/dsh-go/v1/dsh' => {'v': 1, 'installed': false},
+      '/kacrai/v1/agent-host' => {'v': 1, 'version': '0.1.0', 'build': 'p2p-test'},
+      '/kacrai/v1/dsh' => {'v': 1, 'installed': false},
       _ => {'error': 'not_found'},
     };
     request.response
-      ..statusCode = path.startsWith('/dsh-go/v1/') ? 200 : 404
+      ..statusCode = path.startsWith('/kacrai/v1/') ? 200 : 404
       ..headers.contentType = ContentType.json
       ..write(jsonEncode(body));
     await request.response.close();
@@ -407,7 +407,7 @@ void main() {
       slowDshServer.listen((request) async {
         await request.drain<void>();
         final path = request.uri.path;
-        if (path == '/dsh-go/v1/agent-host') {
+        if (path == '/kacrai/v1/agent-host') {
           request.response
             ..statusCode = 200
             ..headers.contentType = ContentType.json
@@ -415,7 +415,7 @@ void main() {
           await request.response.close();
           return;
         }
-        if (path == '/dsh-go/v1/dsh' && request.method == 'GET') {
+        if (path == '/kacrai/v1/dsh' && request.method == 'GET') {
           request.response
             ..statusCode = 200
             ..headers.contentType = ContentType.json
@@ -423,7 +423,7 @@ void main() {
           await request.response.close();
           return;
         }
-        if (path == '/dsh-go/v1/dsh' && request.method == 'POST') {
+        if (path == '/kacrai/v1/dsh' && request.method == 'POST') {
           // Simulate slow cold-start of DSH while P2P upgrade would otherwise race in immediately.
           await Future<void>.delayed(const Duration(milliseconds: 80));
           if (!dshStarted.isCompleted) dshStarted.complete();

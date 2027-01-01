@@ -14,7 +14,7 @@ class SocialInviteCode {
       SocialInviteCode._(self.fishId, self.publicKey, self.signingKey, randomSocialId());
 
   static SocialInviteCode? parse(Uri uri) {
-    if (!{'https', 'dshgo'}.contains(uri.scheme) ||
+    if (!{'https', 'kacrai'}.contains(uri.scheme) ||
         !hosts.contains(uri.host) ||
         uri.userInfo.isNotEmpty ||
         uri.hasPort ||
@@ -36,7 +36,7 @@ class SocialInviteCode {
 
   // A copied share message may wrap the URL in prose or punctuation.
   static final _candidate = RegExp(
-    r'(?<![A-Za-z0-9_+./@?=%&-])((?:https|dshgo)://(?:go\.chimneys\.ai|go\.dshtui\.com)/f#'
+    r'(?<![A-Za-z0-9_+./@?=%&-])((?:https|kacrai)://(?:go\.chimneys\.ai|go\.dshtui\.com)/f#'
     r'v1\.[a-f0-9]{20}\.[A-Za-z0-9_-]{43}\.[A-Za-z0-9_-]{43}\.[A-Za-z0-9_-]{22})'
     r'''(?=$|[\s)\]】」>），。！？,!?;'"”’]|[^\x00-\x7F]|\.(?:$|\s))''',
     caseSensitive: false,

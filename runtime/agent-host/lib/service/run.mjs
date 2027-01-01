@@ -1,4 +1,4 @@
-// Keeps the agent host running. Installed as ~/.dsh-go/host/run.mjs, the one path a
+// Keeps the agent host running. Installed as ~/.kacrai/host/run.mjs, the one path a
 // login item points at; it stands alone there, as the versions beside it come and go.
 import { spawn } from 'node:child_process';
 import { closeSync, existsSync, openSync, readFileSync, renameSync, rmSync, writeFileSync } from 'node:fs';
@@ -7,7 +7,7 @@ import { delimiter, dirname, join } from 'node:path';
 import { setTimeout as delay } from 'node:timers/promises';
 import { fileURLToPath } from 'node:url';
 
-const STOPPED = 0, ALREADY_RUNNING = 3, RESTART = 75; // the host's exit codes (bin/dsh-go-agents.js)
+const STOPPED = 0, ALREADY_RUNNING = 3, RESTART = 75; // the host's exit codes (bin/kacrai-agents.js)
 const EARLY_MS = 30_000, STEADY_MS = 10 * 60_000, MAX_WAIT_MS = 5 * 60_000;
 const STOP_POLL_MS = 200;
 const home = dirname(fileURLToPath(import.meta.url));
@@ -73,7 +73,7 @@ function run(version) {
     const log = openSync(join(home, 'last-run.log'), 'w', 0o600);
     // The host resolves login-shell/registry PATH lazily inside CliEnvironmentManager so startup never blocks on it.
     const childEnv = withNodeDir({ ...process.env, DSH_GO_HOST_SUPERVISED: '1' });
-    child = spawn(process.execPath, [join(home, 'versions', version.hash, 'bin', 'dsh-go-agents.js'), 'serve', ...process.argv.slice(2)], {
+    child = spawn(process.execPath, [join(home, 'versions', version.hash, 'bin', 'kacrai-agents.js'), 'serve', ...process.argv.slice(2)], {
       env: childEnv, cwd: homedir(), windowsHide: true, stdio: ['ignore', 'ignore', log],
     });
     closeSync(log);

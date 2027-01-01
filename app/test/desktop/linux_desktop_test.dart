@@ -149,7 +149,7 @@ void main() {
       DesktopWindow.instance.debugIsLinux = true;
       DesktopWindow.instance.debugIsMacOS = false;
       DesktopWindow.instance.debugEnvironment = {'XDG_CONFIG_HOME': tempDir.path};
-      DesktopWindow.instance.debugResolvedExecutable = '/opt/dsh-go/dsh_go';
+      DesktopWindow.instance.debugResolvedExecutable = '/opt/kacrai/kacrai';
     });
 
     tearDown(() {
@@ -160,21 +160,21 @@ void main() {
     test('linuxAutoStartPath prefers XDG_CONFIG_HOME, falls back to HOME/.config, and returns null if unset', () {
       expect(
         DesktopWindow.linuxAutoStartPath(environment: {'XDG_CONFIG_HOME': '/tmp/xdg/', 'HOME': '/home/alice'}),
-        '/tmp/xdg/autostart/dsh-go.desktop',
+        '/tmp/xdg/autostart/kacrai.desktop',
       );
       expect(
         DesktopWindow.linuxAutoStartPath(environment: {'XDG_CONFIG_HOME': '   ', 'HOME': '/home/alice/'}),
-        '/home/alice/.config/autostart/dsh-go.desktop',
+        '/home/alice/.config/autostart/kacrai.desktop',
       );
       expect(DesktopWindow.linuxAutoStartPath(environment: const {}), isNull);
     });
 
     test('linuxAutoStartEntry formats Exec with --minimized and escapes reserved characters', () {
-      final simple = DesktopWindow.linuxAutoStartEntry('/opt/dsh-go/dsh_go');
+      final simple = DesktopWindow.linuxAutoStartEntry('/opt/kacrai/kacrai');
       expect(simple, contains('[Desktop Entry]\n'));
       expect(simple, contains('Type=Application\n'));
-      expect(simple, contains('Name=DSH Go\n'));
-      expect(simple, contains('Exec="/opt/dsh-go/dsh_go" --minimized\n'));
+      expect(simple, contains('Name=KacrAi\n'));
+      expect(simple, contains('Exec="/opt/kacrai/kacrai" --minimized\n'));
       expect(simple, contains('Terminal=false\n'));
       expect(simple, contains('X-GNOME-Autostart-enabled=true\n'));
 
@@ -185,14 +185,14 @@ void main() {
       expect(() => DesktopWindow.linuxAutoStartEntry('/opt/dsh\nEvil=1'), throwsArgumentError);
     });
 
-    test('setAutoStart writes, syncs, and deletes dsh-go.desktop on Linux', () async {
-      final desktopFile = File('${tempDir.path}/autostart/dsh-go.desktop');
+    test('setAutoStart writes, syncs, and deletes kacrai.desktop on Linux', () async {
+      final desktopFile = File('${tempDir.path}/autostart/kacrai.desktop');
       expect(desktopFile.existsSync(), isFalse);
 
       expect(await DesktopWindow.instance.setAutoStart(true), isTrue);
       expect(DesktopWindow.instance.autoStart.value, isTrue);
       expect(desktopFile.existsSync(), isTrue);
-      expect(await desktopFile.readAsString(), contains('Exec="/opt/dsh-go/dsh_go" --minimized\n'));
+      expect(await desktopFile.readAsString(), contains('Exec="/opt/kacrai/kacrai" --minimized\n'));
 
       DesktopWindow.instance.autoStart.value = false;
       await DesktopWindow.instance.debugSyncAutoStart();
@@ -210,65 +210,65 @@ void main() {
     test('linuxAutoStartExecutable prefers persistent APPIMAGE path over ephemeral mount executable', () async {
       expect(
         DesktopWindow.linuxAutoStartExecutable(
-          resolvedExecutable: '/tmp/.mount_dsh_goXYZ/usr/bin/dsh_go',
-          environment: const {'APPIMAGE': '/home/alice/Apps/dsh-go-linux-x64-2.2.0.AppImage'},
+          resolvedExecutable: '/tmp/.mount_kacraiXYZ/usr/bin/kacrai',
+          environment: const {'APPIMAGE': '/home/alice/Apps/kacrai-linux-x64-2.2.0.AppImage'},
         ),
-        '/home/alice/Apps/dsh-go-linux-x64-2.2.0.AppImage',
+        '/home/alice/Apps/kacrai-linux-x64-2.2.0.AppImage',
       );
       expect(
         DesktopWindow.linuxAutoStartExecutable(
-          resolvedExecutable: '/opt/dsh-go/dsh_go',
+          resolvedExecutable: '/opt/kacrai/kacrai',
           environment: const {'APPIMAGE': '   '},
         ),
-        '/opt/dsh-go/dsh_go',
+        '/opt/kacrai/kacrai',
       );
       expect(
         DesktopWindow.linuxAutoStartExecutable(
-          resolvedExecutable: '/opt/dsh-go/dsh_go',
+          resolvedExecutable: '/opt/kacrai/kacrai',
           environment: const {'APPIMAGE': '/bad\npath'},
         ),
-        '/opt/dsh-go/dsh_go',
+        '/opt/kacrai/kacrai',
       );
 
       final xdg = '${tempDir.path}/appimage-xdg';
       DesktopWindow.instance.debugEnvironment = {
         'XDG_CONFIG_HOME': xdg,
-        'APPIMAGE': '/home/alice/My Apps/dsh-go-linux-x64-2.2.0.AppImage',
+        'APPIMAGE': '/home/alice/My Apps/kacrai-linux-x64-2.2.0.AppImage',
       };
-      DesktopWindow.instance.debugResolvedExecutable = '/tmp/.mount_dsh_goXYZ/usr/bin/dsh_go';
+      DesktopWindow.instance.debugResolvedExecutable = '/tmp/.mount_kacraiXYZ/usr/bin/kacrai';
       expect(await DesktopWindow.instance.setAutoStart(true), isTrue);
-      final written = File('$xdg/autostart/dsh-go.desktop').readAsStringSync();
-      expect(written, contains('Exec="/home/alice/My Apps/dsh-go-linux-x64-2.2.0.AppImage" --minimized'));
+      final written = File('$xdg/autostart/kacrai.desktop').readAsStringSync();
+      expect(written, contains('Exec="/home/alice/My Apps/kacrai-linux-x64-2.2.0.AppImage" --minimized'));
     });
 
     test('an updated AppImage takes the autostart entry over from the old file', () async {
-      final entry = File('${tempDir.path}/autostart/dsh-go.desktop');
+      final entry = File('${tempDir.path}/autostart/kacrai.desktop');
       Future<void> startAs(String appImage) async {
         DesktopWindow.instance.debugEnvironment = {'XDG_CONFIG_HOME': tempDir.path, 'APPIMAGE': appImage};
         await DesktopWindow.instance.debugSyncAutoStart();
       }
 
-      await startAs('/home/alice/dsh-go-linux-x64-2.2.0.AppImage');
+      await startAs('/home/alice/kacrai-linux-x64-2.2.0.AppImage');
       expect(entry.existsSync(), isFalse);
       expect(await DesktopWindow.instance.setAutoStart(true), isTrue);
-      await startAs('/home/alice/dsh-go-linux-x64-2.3.0.AppImage');
+      await startAs('/home/alice/kacrai-linux-x64-2.3.0.AppImage');
       expect(DesktopWindow.instance.autoStart.value, isTrue);
-      expect(entry.readAsStringSync(), contains('Exec="/home/alice/dsh-go-linux-x64-2.3.0.AppImage" --minimized'));
+      expect(entry.readAsStringSync(), contains('Exec="/home/alice/kacrai-linux-x64-2.3.0.AppImage" --minimized'));
 
       // Switched off in the desktop's own settings: it stays off, and is shown so.
       entry.writeAsStringSync(entry.readAsStringSync().replaceFirst('enabled=true', 'enabled=false'));
-      await startAs(r'/home/alice/$new/dsh-go-linux-x64-2.4.0.AppImage');
+      await startAs(r'/home/alice/$new/kacrai-linux-x64-2.4.0.AppImage');
       expect(DesktopWindow.instance.autoStart.value, isFalse);
       expect(entry.readAsStringSync(), contains('X-GNOME-Autostart-enabled=false'));
       expect(entry.readAsStringSync(), contains('2.4.0.AppImage" --minimized'));
     });
 
     test('LocalHostPlace.resolveBundledNode prefers existing DSH_BUNDLED_NODE and falls back to bundle Node', () {
-      const staged = '/home/alice/.dsh-go/runtime/node-22.24.0/node';
-      const inMount = '/tmp/.mount_dsh_goXYZ/usr/bin/data/node/node';
+      const staged = '/home/alice/.kacrai/runtime/node-22.24.0/node';
+      const inMount = '/tmp/.mount_kacraiXYZ/usr/bin/data/node/node';
       expect(
         LocalHostPlace.resolveBundledNode(
-          executablePath: '/tmp/.mount_dsh_goXYZ/usr/bin/dsh_go',
+          executablePath: '/tmp/.mount_kacraiXYZ/usr/bin/kacrai',
           environment: const {'DSH_BUNDLED_NODE': staged},
           isWindows: false,
           isMacOS: false,
@@ -278,7 +278,7 @@ void main() {
       );
       expect(
         LocalHostPlace.resolveBundledNode(
-          executablePath: '/tmp/.mount_dsh_goXYZ/usr/bin/dsh_go',
+          executablePath: '/tmp/.mount_kacraiXYZ/usr/bin/kacrai',
           environment: const {'DSH_BUNDLED_NODE': '/missing/node'},
           isWindows: false,
           isMacOS: false,
@@ -288,7 +288,7 @@ void main() {
       );
       expect(
         LocalHostPlace.resolveBundledNode(
-          executablePath: '/opt/dsh-go/dsh_go',
+          executablePath: '/opt/kacrai/kacrai',
           environment: const {},
           isWindows: false,
           isMacOS: false,
@@ -311,7 +311,7 @@ void main() {
       expect(DesktopWindow.instance.autoStart.value, isFalse);
 
       // Delete failure: target path is a non-empty directory so File.delete() fails.
-      final dirTarget = Directory('${tempDir.path}/bad/autostart/dsh-go.desktop')..createSync(recursive: true);
+      final dirTarget = Directory('${tempDir.path}/bad/autostart/kacrai.desktop')..createSync(recursive: true);
       File('${dirTarget.path}/keep').writeAsStringSync('x');
       DesktopWindow.instance.debugEnvironment = {'XDG_CONFIG_HOME': '${tempDir.path}/bad'};
       DesktopWindow.instance.autoStart.value = true;
@@ -526,7 +526,7 @@ void main() {
   group('Linux graceful degradation for Windows-only desktop capabilities', () {
     test('firewall and clipboard attachment readers degrade cleanly off Windows', () async {
       const firewall = WindowsFirewallChannel(isWindows: false);
-      expect((await firewall.allowHost(program: '/opt/dsh-go/data/node/node')).outcome, WindowsFirewallOutcome.unavailable);
+      expect((await firewall.allowHost(program: '/opt/kacrai/data/node/node')).outcome, WindowsFirewallOutcome.unavailable);
 
       const clipboard = RunnerClipboardReader(supported: false);
       expect(await clipboard.hasAttachment(), isFalse);

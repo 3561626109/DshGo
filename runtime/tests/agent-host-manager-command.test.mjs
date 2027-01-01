@@ -10,7 +10,7 @@ import { test } from 'node:test';
 const run = promisify(execFile);
 const installers = [
   ['host', new URL('../agent-host/lib/agents/package-install.js', import.meta.url).href],
-  ['bridge', new URL('../bridge/dsh-go-bridge/lib/agents/package-install.js', import.meta.url).href],
+  ['bridge', new URL('../bridge/kacrai-bridge/lib/agents/package-install.js', import.meta.url).href],
 ];
 const posix = { skip: process.platform === 'win32' && 'POSIX executable-directory fixture; Windows is not simulated' };
 
@@ -57,8 +57,8 @@ for (const [name, installer] of installers) {
   test(`${name}: the Mac app's own npm stands in only for a missing one, and installs outside the bundle`, posix, async t => {
     const root = mkdtempSync(join(tmpdir(), 'agent-manager-app-'));
     t.after(() => rmSync(root, { recursive: true, force: true }));
-    const node = join(root, 'DSH Go.app', 'Contents', 'Resources', 'node', 'bin', 'node');
-    const bundled = join(root, 'DSH Go.app', 'Contents', 'Resources', 'node', 'lib', 'node_modules', 'npm', 'bin', 'npm-cli.js');
+    const node = join(root, 'KacrAi.app', 'Contents', 'Resources', 'node', 'bin', 'node');
+    const bundled = join(root, 'KacrAi.app', 'Contents', 'Resources', 'node', 'lib', 'node_modules', 'npm', 'bin', 'npm-cli.js');
     const theirs = join(root, 'theirs'), empty = join(root, 'empty');
     for (const directory of [join(node, '..'), join(bundled, '..'), theirs, empty]) mkdirSync(directory, { recursive: true });
     symlinkSync(process.execPath, node);

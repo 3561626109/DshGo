@@ -142,7 +142,7 @@ void main() {
       );
       expect(configured.relay?.status, GatewayRelayStatus.connected);
       expect(requests.last.method, 'POST');
-      expect(requests.last.path, '/dsh-go/v1/gateway');
+      expect(requests.last.path, '/kacrai/v1/gateway');
       expect(requests.last.body, {
         'action': 'relay',
         'enabled': true,
@@ -166,17 +166,17 @@ void main() {
 
       await connection.gatewayDo(
         'join',
-        link: 'dshgo://pair?v=1&k=x&s=y&r=https%3A%2F%2Frelay.example.com',
+        link: 'kacrai://pair?v=1&k=x&s=y&r=https%3A%2F%2Frelay.example.com',
         relayToken: 'tok-9',
       );
       expect(requests.last.body, {
         'action': 'join',
-        'link': 'dshgo://pair?v=1&k=x&s=y&r=https%3A%2F%2Frelay.example.com',
+        'link': 'kacrai://pair?v=1&k=x&s=y&r=https%3A%2F%2Frelay.example.com',
         'relayToken': 'tok-9',
       });
 
-      await connection.gatewayDo('join', link: 'dshgo://pair?v=1&k=x&s=y&a=10.0.0.1:47116');
-      expect(requests.last.body, {'action': 'join', 'link': 'dshgo://pair?v=1&k=x&s=y&a=10.0.0.1:47116'});
+      await connection.gatewayDo('join', link: 'kacrai://pair?v=1&k=x&s=y&a=10.0.0.1:47116');
+      expect(requests.last.body, {'action': 'join', 'link': 'kacrai://pair?v=1&k=x&s=y&a=10.0.0.1:47116'});
       expect(requests.last.body!.containsKey('relayToken'), isFalse);
     });
   });

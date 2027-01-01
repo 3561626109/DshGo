@@ -4,7 +4,7 @@
 
 import 'dart:async';
 
-import 'package:dsh_client/dsh_client.dart' show DshGoPanel, PluginBundle;
+import 'package:dsh_client/dsh_client.dart' show KacrAiPanel, PluginBundle;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -551,7 +551,7 @@ final featureSectionsProvider = Provider.autoDispose<List<FeatureSection>>((ref)
   final items = plan.visible;
   final canvases = [
     for (final c in ref.watch(nativeCanvasesProvider('dsh')))
-      if (c.placement.contains(DshGoPanel.features)) c,
+      if (c.placement.contains(KacrAiPanel.features)) c,
   ];
   if (items.isEmpty && canvases.isEmpty) return sections;
   final bundles = ref.watch(installedPluginsProvider.select((s) => s.value));

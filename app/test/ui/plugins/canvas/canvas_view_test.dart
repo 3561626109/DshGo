@@ -112,7 +112,7 @@ FakeBridge _canvasBridge({
 }) {
   final html = Uint8List.fromList(utf8.encode('<!doctype html><html><head></head><body>Canvas</body></html>'));
   final bridge = FakeBridge(
-    DshGoContributions.fromJson({
+    KacrAiContributions.fromJson({
       'v': 1,
       'bridge': '0.5.0',
       'rev': 'rc1',
@@ -151,16 +151,16 @@ FakeBridge _canvasBridge({
       ],
     }),
   );
-  bridge.canvasManifests['$pkg/$canvasId'] = DshGoCanvasManifest(
+  bridge.canvasManifests['$pkg/$canvasId'] = KacrAiCanvasManifest(
     pkg: pkg,
     id: canvasId,
     entry: 'index.html',
-    files: [DshGoCanvasFile(path: 'index.html', bytes: html.length, mediaType: 'text/html; charset=utf-8')],
+    files: [KacrAiCanvasFile(path: 'index.html', bytes: html.length, mediaType: 'text/html; charset=utf-8')],
     totalBytes: html.length,
   );
-  bridge.canvasAssets['$pkg/$canvasId/index.html'] = DshGoBinary(html, 'text/html; charset=utf-8');
+  bridge.canvasAssets['$pkg/$canvasId/index.html'] = KacrAiBinary(html, 'text/html; charset=utf-8');
   if (fallbackPanel != null) {
-    bridge.views['$pkg/$fallbackPanel'] = DshGoView(
+    bridge.views['$pkg/$fallbackPanel'] = KacrAiView(
       pkg: pkg,
       id: fallbackPanel,
       title: 'Fallback Panel',
@@ -331,7 +331,7 @@ void main() {
       final secondaryHtm = entryUrl.replace(pathSegments: [entryUrl.pathSegments.first, 'sub', 'page2.htm']);
       expect(await ctrl.navigate(secondaryHtml.toString()), NavigationDecision.prevent);
       expect(await ctrl.navigate(secondaryHtm.toString()), NavigationDecision.prevent);
-      expect(await ctrl.navigate('http://127.0.0.1:4000/dsh-go/v1/contributions'), NavigationDecision.prevent);
+      expect(await ctrl.navigate('http://127.0.0.1:4000/kacrai/v1/contributions'), NavigationDecision.prevent);
       expect(await ctrl.navigate('https://example.com/phish'), NavigationDecision.prevent);
 
       // Main-frame origin escape via onPageStarted trips 5-minute circuit breaker.
@@ -492,7 +492,7 @@ void main() {
       // 3. placement: "session.tab" lights up sessionPluginPlanProvider.
       final sessionPlan = container.read(sessionPluginPlanProvider('s1'));
       expect(sessionPlan.isEmpty, isFalse);
-      expect(sessionPlan.visible.any((i) => i.occupant.cell == 'dsh-go-canvas:board'), isTrue);
+      expect(sessionPlan.visible.any((i) => i.occupant.cell == 'kacrai-canvas:board'), isTrue);
 
       // 4. placement: "features" appears in featureSectionsProvider.
       final features = container.read(featureSectionsProvider);

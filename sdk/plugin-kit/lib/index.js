@@ -1,5 +1,5 @@
-// @dsh-go/plugin-kit — author kit for dsh-go native plugins. Zero runtime
-// dependencies. Docs: docs/plugins/ in the dsh-go repository.
+// @kacrai/plugin-kit — author kit for kacrai native plugins. Zero runtime
+// dependencies. Docs: docs/plugins/ in the kacrai repository.
 export {
   stack, row, text, metric, chart, compare, steps, callout, options, confirm,
   list, keyValue, progress, table, actions, image,

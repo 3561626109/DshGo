@@ -534,7 +534,7 @@ void main() {
       card: const {
         'name': '林晚',
         'extensions': {
-          'dshgo': {
+          'kacrai': {
             'mvu': {'enabled': true},
           },
         },

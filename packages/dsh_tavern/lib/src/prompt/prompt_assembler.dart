@@ -338,8 +338,8 @@ final class _AssemblyRun {
     type = input.generationType.trim().toLowerCase();
     if (type.isEmpty) type = 'normal';
     final extensions = settings['extensions'];
-    final dshgo = extensions is Map<String, Object?> ? extensions['dshgo'] : null;
-    final prefill = dshgo is Map<String, Object?> ? dshgo['prefill'] : null;
+    final kacrai = extensions is Map<String, Object?> ? extensions['kacrai'] : null;
+    final prefill = kacrai is Map<String, Object?> ? kacrai['prefill'] : null;
     enhancedPrefillEnabled = prefill is Map<String, Object?> && prefill['enabled'] == true;
     prefillTarget = prefill is Map<String, Object?> && prefill['target'] == 'reasoning' ? 'reasoning' : 'content';
     final prefillMode =

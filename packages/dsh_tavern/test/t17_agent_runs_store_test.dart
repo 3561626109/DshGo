@@ -162,11 +162,11 @@ void main() {
             state: {
               'variables': {'old': 1},
               'messageVariables': {
-                'dshgo': {'score': 5},
+                'kacrai': {'score': 5},
               },
             },
             extra: {
-              'dshgo': {
+              'kacrai': {
                 'stateChanges': [
                   {'path': '/score', 'new': 5},
                 ],
@@ -196,7 +196,7 @@ void main() {
           state: {
             'messageVariables': {
               'stat_data': {'keep': 8},
-              'dshgo': {'score': 1},
+              'kacrai': {'score': 1},
             },
           },
         );
@@ -205,7 +205,7 @@ void main() {
       expect(h.store.nodeState(chat, 'node'), {
         'messageVariables': {
           'stat_data': {'keep': 8},
-          'dshgo': {'score': 1},
+          'kacrai': {'score': 1},
         },
       });
       expect(h.store.agentRuns(chat, nodeId: 'node').single.result['accepted'], isTrue);
@@ -220,7 +220,7 @@ void main() {
         'root',
         state: {
           'messageVariables': {
-            'dshgo': {'n': 1},
+            'kacrai': {'n': 1},
           },
         },
       );

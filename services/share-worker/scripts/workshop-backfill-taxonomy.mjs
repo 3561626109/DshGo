@@ -12,11 +12,11 @@
 //   node scripts/workshop-backfill-taxonomy.mjs --dry-run --origin https://go.chimneys.ai
 //
 //   # 3. Online dry-run with admin submissionId resolution (no writes)
-//   WORKSHOP_ADMIN_KEY="$(cat ~/.config/keys/dshgo-share-admin.txt)" \
+//   WORKSHOP_ADMIN_KEY="$(cat ~/.config/keys/kacrai-share-admin.txt)" \
 //     node scripts/workshop-backfill-taxonomy.mjs --dry-run --origin https://go.chimneys.ai
 //
 //   # 4. Apply atomic batch patch-meta commits (<=200 items per request)
-//   WORKSHOP_ADMIN_KEY="$(cat ~/.config/keys/dshgo-share-admin.txt)" \
+//   WORKSHOP_ADMIN_KEY="$(cat ~/.config/keys/kacrai-share-admin.txt)" \
 //     node scripts/workshop-backfill-taxonomy.mjs --apply --origin https://go.chimneys.ai
 
 import { readFileSync } from 'node:fs';

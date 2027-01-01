@@ -812,15 +812,15 @@ void main() {
     }
   });
 
-  testWidgets('文件: a DSH Go file, a web page, Markdown; 预览 opens the replay', (tester) async {
+  testWidgets('文件: a KacrAi file, a web page, Markdown; 预览 opens the replay', (tester) async {
     final panel = await _open(tester, state: _fixture(), reply: 'a6', scope: ShareScope.whole);
     await _key(tester, 'share-to-file');
-    expect(find.text('修复登录重复提交.dshgo'), findsOneWidget);
-    expect(find.text('在 DSH Go 里回放、接着聊'), findsOneWidget);
+    expect(find.text('修复登录重复提交.kacrai'), findsOneWidget);
+    expect(find.text('在 KacrAi 里回放、接着聊'), findsOneWidget);
     await _key(tester, 'share-file-save');
     final (saved, format) = panel.out.saved.single;
     expect(format, ConversationFormat.file);
-    expect(saved.uri.pathSegments.last, '修复登录重复提交.dshgo');
+    expect(saved.uri.pathSegments.last, '修复登录重复提交.kacrai');
     expect(_decode(saved.readAsStringSync()).range, isNull, reason: 'the whole conversation');
     expect(find.text('已保存'), findsOneWidget);
 
@@ -831,7 +831,7 @@ void main() {
     expect(pageFormat, ConversationFormat.page);
     expect(page.uri.pathSegments.last, '修复登录重复提交.html');
     final html = page.readAsStringSync();
-    expect(html, contains('<title>修复登录重复提交 · DSH Go</title>'));
+    expect(html, contains('<title>修复登录重复提交 · KacrAi</title>'));
     expect(html, contains("connect-src 'none'"));
 
     await _tap(tester, find.text('Markdown'));
@@ -978,7 +978,7 @@ void main() {
     await tester.tap(find.byKey(const ValueKey('share-send')));
     await _settle(tester);
     final file = File(panel.exporter.shared.single.files!.single.path);
-    expect(file.path, endsWith('dsh-go-20261024-153012.png'));
+    expect(file.path, endsWith('kacrai-20261024-153012.png'));
     final bytes = (await tester.runAsync(file.readAsBytes))!;
     final image = (await tester.runAsync(() async {
       final codec = await ui.instantiateImageCodec(bytes);
@@ -1039,7 +1039,7 @@ void main() {
 
       await _key(tester, 'share-to-file');
       expect(tester.takeException(), isNull);
-      for (final label in ['对话文件', '网页', 'Markdown', '保存', '分享', '在 DSH Go 里回放、接着聊']) {
+      for (final label in ['对话文件', '网页', 'Markdown', '保存', '分享', '在 KacrAi 里回放、接着聊']) {
         _expectWhole(tester, label);
       }
       await _back(tester);

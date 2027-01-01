@@ -1375,10 +1375,10 @@ void main() {
           peer = host;
           final otherwise = host.respond;
           host.respond = (request, body) async {
-            if (request.method == 'GET' && request.uri.path == '/dsh-go/v1/speech') {
+            if (request.method == 'GET' && request.uri.path == '/kacrai/v1/speech') {
               return NotesPeer.json(request, {'v': 1, 'credential': 'api-key'});
             }
-            if (request.method == 'POST' && request.uri.path == '/dsh-go/v1/speech/tts') {
+            if (request.method == 'POST' && request.uri.path == '/kacrai/v1/speech/tts') {
               // The target is dispatch of her visible line, not audio playback.
               return NotesPeer.json(request, {
                 'error': {'code': 'speech/upstream-unreachable'},
@@ -1463,7 +1463,7 @@ void main() {
           await tester.pump();
           final line = tester.widget<CompanionSpeech>(find.byType(CompanionSpeech)).text!;
           final synthesized = host.calls
-              .where((call) => call.method == 'POST' && call.uri.path == '/dsh-go/v1/speech/tts')
+              .where((call) => call.method == 'POST' && call.uri.path == '/kacrai/v1/speech/tts')
               .map((call) => call.body?['text']);
           for (var i = 0; i < 400 && !synthesized.contains(line); i++) {
             await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
@@ -1503,7 +1503,7 @@ void main() {
       final releaseFirst = Completer<void>();
       final otherwise = peer.respond;
       peer.respond = (request, body) async {
-        if (request.method == 'GET' && request.uri.path == '/dsh-go/v1/speech') {
+        if (request.method == 'GET' && request.uri.path == '/kacrai/v1/speech') {
           // The check started with the room is held until she is bound.
           if (!firstCheck.isCompleted) {
             firstCheck.complete();
@@ -1511,7 +1511,7 @@ void main() {
           }
           return NotesPeer.json(request, {'v': 1, 'credential': 'api-key'});
         }
-        if (request.method == 'POST' && request.uri.path == '/dsh-go/v1/speech/tts') {
+        if (request.method == 'POST' && request.uri.path == '/kacrai/v1/speech/tts') {
           return NotesPeer.json(request, {
             'error': {'code': 'speech/upstream-unreachable'},
           }, status: 503);
@@ -1575,7 +1575,7 @@ void main() {
         await tester.pump();
         final line = tester.widget<CompanionSpeech>(find.byType(CompanionSpeech)).text!;
         final synthesized = peer.calls
-            .where((call) => call.method == 'POST' && call.uri.path == '/dsh-go/v1/speech/tts')
+            .where((call) => call.method == 'POST' && call.uri.path == '/kacrai/v1/speech/tts')
             .map((call) => call.body?['text']);
         for (var i = 0; i < 400 && !synthesized.contains(line); i++) {
           await tester.runAsync(() => Future<void>.delayed(const Duration(milliseconds: 5)));
@@ -1612,7 +1612,7 @@ void main() {
       final resolverSettled = Completer<void>();
       final otherwise = peer.respond;
       peer.respond = (request, body) async {
-        if (request.uri.path != '/dsh-go/v1/speech') return otherwise(request, body);
+        if (request.uri.path != '/kacrai/v1/speech') return otherwise(request, body);
         if (!probeEntered.isCompleted) probeEntered.complete();
         await releaseProbe.future;
         await NotesPeer.json(request, {'v': 1, 'credential': null});
@@ -2570,7 +2570,7 @@ void main() {
             await tester.runAsync(peer.close);
           });
           peer.respond = (request, body) async {
-            if (request.uri.path == '/dsh-go/v1/companion/phone-memory/bind') {
+            if (request.uri.path == '/kacrai/v1/companion/phone-memory/bind') {
               expect(body, {
                 'sessionId': 'screen-room-2',
                 'archiveId': memory.store.archive['id'],
@@ -2731,7 +2731,7 @@ void main() {
         });
         var phoneBindings = 0;
         peer.respond = (request, body) async {
-          if (request.uri.path == '/dsh-go/v1/companion/phone-memory/bind') {
+          if (request.uri.path == '/kacrai/v1/companion/phone-memory/bind') {
             phoneBindings++;
             expect(body, {
               'sessionId': 'screen-room-2',

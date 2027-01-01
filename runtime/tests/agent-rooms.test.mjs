@@ -8,9 +8,9 @@ import { KINDS } from '../agent-host/lib/agents/room-names.js';
 import { nextTaskId } from '../agent-host/lib/agents/rooms.js';
 import { createAgentCommands, runAgentCommand } from '../agent-host/lib/agents/commands.js';
 import { RoomLog } from '../agent-host/lib/hive/room.js';
-import { mountDshPeer } from '../bridge/dsh-go-bridge/lib/agents/dsh-peer.js';
-import { mountAgentHost } from '../bridge/dsh-go-bridge/lib/agents/remote.js';
-import { createSessionDeletion } from '../bridge/dsh-go-bridge/lib/session-deletion.js';
+import { mountDshPeer } from '../bridge/kacrai-bridge/lib/agents/dsh-peer.js';
+import { mountAgentHost } from '../bridge/kacrai-bridge/lib/agents/remote.js';
+import { createSessionDeletion } from '../bridge/kacrai-bridge/lib/session-deletion.js';
 import { idOf, offered, stage, tick } from './fixtures/room-stage.mjs';
 
 async function until(check, timeout = 3000) {
@@ -1199,7 +1199,7 @@ test('session deletion hook and forgetDshSession clear hive seat handles in memo
       onSessionDeleted: sid => s.rooms.forgetSession(`dsh/${sid}`),
     },
   );
-  await deletion.handle({ method: 'POST', headers: { 'content-type': 'application/json' }, resume() {} }, {}, '/dsh-go/v1/sessions/delete');
+  await deletion.handle({ method: 'POST', headers: { 'content-type': 'application/json' }, resume() {} }, {}, '/kacrai/v1/sessions/delete');
   assert.deepEqual(logs.at(-1), [200, { deleted: true, sessionId: oldSessionId }]);
 
   // Next message opens a fresh session cleanly without hitting the deleted handle.
@@ -1223,7 +1223,7 @@ test('session deletion hook and forgetDshSession clear hive seat handles in memo
   const fakeCtx = { on() {}, get() {}, provide() {}, inject() {}, effect() {}, logger: { warn() {} } };
   const host = mountAgentHost(fakeCtx);
   assert.equal(await host.forgetDshSession('any-session'), 0);
-  assert.equal(existsSync(join(emptyHome, 'dsh-go', 'agents', 'hive', 'rooms.jsonl')), false);
+  assert.equal(existsSync(join(emptyHome, 'kacrai', 'agents', 'hive', 'rooms.jsonl')), false);
 });
 
 test('room-delete halts work, removes attachments, compacts without ghost resurrection, and syncs across hosts (#3905)', async t => {

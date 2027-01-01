@@ -118,7 +118,7 @@ function mockGitHubFetcher(options: {
       }
       return Response.json(options.userBody ?? { id: 1001, login: 'octocat' }, { status });
     }
-    if (url === 'https://api.github.com/user/starred/ccch1mneyyy/dsh-go') {
+    if (url === 'https://api.github.com/user/starred/ccch1mneyyy/kacrai') {
       if (options.starError) throw options.starError;
       const status = options.starStatus ?? 204;
       return new Response(status === 204 ? null : JSON.stringify({ message: 'status ' + status }), { status });
@@ -297,7 +297,7 @@ describe('whale-island-dna schema and deterministic derivation', () => {
 });
 
 describe('verifyGitHubStargazer', () => {
-  it('calls /user then /user/starred/ccch1mneyyy/dsh-go with Bearer token and manual redirects', async () => {
+  it('calls /user then /user/starred/ccch1mneyyy/kacrai with Bearer token and manual redirects', async () => {
     const calls: { url: string; init?: RequestInit }[] = [];
     const fetcher = mockGitHubFetcher({
       userBody: { id: 88801, login: 'whale-keeper' },
@@ -309,7 +309,7 @@ describe('verifyGitHubStargazer', () => {
     expect(result).toEqual({ ok: true, githubId: 88801, handle: 'whale-keeper' });
     expect(calls.map((c) => c.url)).toEqual([
       'https://api.github.com/user',
-      'https://api.github.com/user/starred/ccch1mneyyy/dsh-go',
+      'https://api.github.com/user/starred/ccch1mneyyy/kacrai',
     ]);
     for (const call of calls) {
       expect(call.init?.redirect).toBe('manual');
@@ -317,7 +317,7 @@ describe('verifyGitHubStargazer', () => {
       expect(headers.get('Authorization')).toBe('Bearer gho_test_token_123');
       expect(headers.get('Accept')).toBe('application/vnd.github+json');
       expect(headers.get('X-GitHub-Api-Version')).toBe('2022-11-28');
-      expect(headers.get('User-Agent')).toMatch(/^dshgo-share/);
+      expect(headers.get('User-Agent')).toMatch(/^kacrai-share/);
     }
   });
 
@@ -394,7 +394,7 @@ describe('POST /api/island/claim and GET /api/island/stats', () => {
   it.each(['bearer', 'bEaReR'])('accepts %s authorization scheme without changing the GitHub token', async scheme => {
     const { env, registryNs } = makeRegistryEnv(), registry = vi.spyOn(registryNs, 'get');
     const token = 'gho_Test_token_123', changed = 'gho_test_token_123';
-    const userUrl = 'https://api.github.com/user', starUrl = userUrl + '/starred/ccch1mneyyy/dsh-go';
+    const userUrl = 'https://api.github.com/user', starUrl = userUrl + '/starred/ccch1mneyyy/kacrai';
     const seen: [string, string | null][] = [], upstream = mockGitHubFetcher({});
     vi.stubGlobal('fetch', async (url: string, init?: RequestInit) => {
       const authorization = new Headers(init?.headers).get('Authorization'); seen.push([url, authorization]);

@@ -96,5 +96,16 @@
   "channelPairAdd": "Añadir",
   "channelPairValue": "valor",
   "channelUsers": "Usar en estos agentes",
-  "channelUsersNote": "Los chats nuevos de los agentes activados usan este canal; con la pasarela, también pueden usarlo agentes de otro protocolo."
+  "channelUsersNote": "Los chats nuevos de los agentes activados usan este canal; con la pasarela, también pueden usarlo agentes de otro protocolo.",
+  "kacrRelaySection": "Pasarelas",
+  "kacrRelayTitle": "Pasarela Kacr",
+  "kacrRelayHint": "Kacr (pasarela Deep1214)",
+  "kacrRelaySite": "Sitio",
+  "kacrRelayDocs": "Guía",
+  "kacrRelayApi": "Dirección API",
+  "kacrRelayMethod": "Método",
+  "kacrRelayServer": "Servidor",
+  "kacrRelayCopy": "Copiar",
+  "channelModelSwitch": "Cambiar modelo",
+  "channelModelSwitchEmpty": "Este canal aún no tiene modelos; edítalo para obtenerlos o escribirlos"
 }

@@ -1,5 +1,5 @@
 // Windows firewall status detection (lib/gateway/firewall.js) and on-demand refresh via
-// `/dsh-go/v1/gateway` (`action: "firewall"`). Never binds non-loopback sockets and never mutates
+// `/kacrai/v1/gateway` (`action: "firewall"`). Never binds non-loopback sockets and never mutates
 // host firewall rules.
 import assert from 'node:assert/strict';
 import { mkdtempSync, rmSync } from 'node:fs';
@@ -21,7 +21,7 @@ function cleanup(t) {
 }
 
 test('firewall: normalizeFirewallProgram converts slashes and preserves spaces, brackets and Unicode', () => {
-  assert.equal(normalizeFirewallProgram('C:/Program Files/DSH Go/data/node/node.exe'), 'C:\\Program Files\\DSH Go\\data\\node\\node.exe');
+  assert.equal(normalizeFirewallProgram('C:/Program Files/KacrAi/data/node/node.exe'), 'C:\\Program Files\\KacrAi\\data\\node\\node.exe');
   assert.equal(normalizeFirewallProgram('  D:/Apps/[2026]/中文目录/node.exe  '), 'D:\\Apps\\[2026]\\中文目录\\node.exe');
   assert.equal(normalizeFirewallProgram(''), null);
   assert.equal(normalizeFirewallProgram('   '), null);
@@ -48,7 +48,7 @@ test('firewall: firewallState skips non-Windows and passes normalized program on
   assert.equal(empty, null);
   assert.equal(called, 0);
 
-  const tricky = "C:/Users/张三/DSH Go [1]/'; Remove-NetFirewallRule; '/node.exe";
+  const tricky = "C:/Users/张三/KacrAi [1]/'; Remove-NetFirewallRule; '/node.exe";
   let seen;
   const state = await firewallState(tricky, {
     platform: 'win32',
@@ -93,7 +93,7 @@ test('gateway: action firewall refreshes state and notifies SSE watchers without
   });
   undo(async () => { await loopHost.close(); rmSync(loopRoot, { recursive: true, force: true }); });
   const loopUrl = new URL(loopHost.url), loopToken = loopUrl.searchParams.get('token');
-  const loopRes = await fetch(`${loopUrl.origin}/dsh-go/v1/gateway`, {
+  const loopRes = await fetch(`${loopUrl.origin}/kacrai/v1/gateway`, {
     method: 'POST',
     headers: { authorization: `Bearer ${loopToken}` },
     body: JSON.stringify({ action: 'firewall' }),
@@ -118,14 +118,14 @@ test('gateway: action firewall refreshes state and notifies SSE watchers without
   });
   undo(async () => { await lanHost.close(); rmSync(lanRoot, { recursive: true, force: true }); });
   const lanUrl = new URL(lanHost.url), lanToken = lanUrl.searchParams.get('token');
-  const post = body => fetch(`${lanUrl.origin}/dsh-go/v1/gateway`, {
+  const post = body => fetch(`${lanUrl.origin}/kacrai/v1/gateway`, {
     method: 'POST',
     headers: { authorization: `Bearer ${lanToken}` },
     body: JSON.stringify(body),
   }).then(async r => ({ status: r.status, body: await r.json() }));
 
   // Watch SSE stream while refreshing firewall state.
-  const watch = await fetch(`${lanUrl.origin}/dsh-go/v1/gateway?watch=1`, {
+  const watch = await fetch(`${lanUrl.origin}/kacrai/v1/gateway?watch=1`, {
     headers: { authorization: `Bearer ${lanToken}` },
   });
   const reader = watch.body.getReader(), decoder = new TextDecoder(), seen = [];
@@ -173,7 +173,7 @@ test('gateway: closing immediately after a state change does not write to ended 
   });
   undo(() => rmSync(root, { recursive: true, force: true }));
   const url = new URL(host.url), token = url.searchParams.get('token');
-  const watch = await fetch(`${url.origin}/dsh-go/v1/gateway?watch=1`, {
+  const watch = await fetch(`${url.origin}/kacrai/v1/gateway?watch=1`, {
     headers: { authorization: `Bearer ${token}` },
   });
   const reader = watch.body.getReader();

@@ -96,5 +96,16 @@
   "channelPairAdd": "追加",
   "channelPairValue": "値",
   "channelUsers": "利用するエージェント",
-  "channelUsersNote": "オンにしたエージェントの新しいチャットはこのチャンネルを使用します。ゲートウェイ経由なら別プロトコルのエージェントも利用できます。"
+  "channelUsersNote": "オンにしたエージェントの新しいチャットはこのチャンネルを使用します。ゲートウェイ経由なら別プロトコルのエージェントも利用できます。",
+  "kacrRelaySection": "ゲートウェイ",
+  "kacrRelayTitle": "Kacr リレー",
+  "kacrRelayHint": "Kacr（Deep1214 フルパワー破甲リレー）",
+  "kacrRelaySite": "サイト",
+  "kacrRelayDocs": "説明",
+  "kacrRelayApi": "API アドレス",
+  "kacrRelayMethod": "破甲方式",
+  "kacrRelayServer": "サーバー",
+  "kacrRelayCopy": "コピー",
+  "channelModelSwitch": "モデル切り替え",
+  "channelModelSwitchEmpty": "このチャンネルにはモデルがありません。編集で取得または入力してください"
 }

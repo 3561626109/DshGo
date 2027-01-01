@@ -62,7 +62,7 @@ String tavernSize(int bytes) =>
 /// A backup's file name, by when it was made.
 String tavernBackupName(DateTime at) {
   String two(int n) => n.toString().padLeft(2, '0');
-  return 'dshgo-tavern-${at.year}${two(at.month)}${two(at.day)}-${two(at.hour)}${two(at.minute)}.zip';
+  return 'kacrai-tavern-${at.year}${two(at.month)}${two(at.day)}-${two(at.hour)}${two(at.minute)}.zip';
 }
 
 // A recipient may still read a previous share by path. Reserve both the path

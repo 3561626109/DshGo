@@ -18,7 +18,7 @@ import 'package:flutter_riverpod/misc.dart' show Override;
 
 /// A socket that answers `hello` with `welcome` (conn `c1`) and records
 /// what the app sent.
-class FakeSocket implements DshGoSocket {
+class FakeSocket implements KacrAiSocket {
   FakeSocket({this.conn = 'c1'});
 
   final String? conn;
@@ -50,42 +50,42 @@ class FakeSocket implements DshGoSocket {
   Map<String, Object?>? subOf(String id) => sent.where((m) => m['t'] == 'sub' && m['id'] == id).lastOrNull;
 }
 
-/// The host's dsh-go bridge, scripted.
+/// The host's kacrai bridge, scripted.
 class FakeBridge implements NativeBridge {
   FakeBridge([this.raw]);
 
-  DshGoContributions? raw;
-  final views = <String, DshGoView>{};
-  final invocations = <DshGoInvocation>[];
+  KacrAiContributions? raw;
+  final views = <String, KacrAiView>{};
+  final invocations = <KacrAiInvocation>[];
   final sockets = <FakeSocket>[];
   int contributionReads = 0;
 
   /// What a tap answers; nothing by default.
-  FutureOr<DshGoInvokeResult> Function(DshGoInvocation invocation)? answer;
+  FutureOr<KacrAiInvokeResult> Function(KacrAiInvocation invocation)? answer;
 
   FakeSocket get socket => sockets.last;
 
   @override
-  Future<DshGoContributions?> contributions(DshGoCaps caps, {DshGoContributions? previous}) async {
+  Future<KacrAiContributions?> contributions(KacrAiCaps caps, {KacrAiContributions? previous}) async {
     contributionReads++;
     return raw;
   }
 
   @override
-  Future<DshGoView> view(String pkg, String id, {DshGoScope scope = DshGoScope.none, required DshGoCaps caps}) async {
+  Future<KacrAiView> view(String pkg, String id, {KacrAiScope scope = KacrAiScope.none, required KacrAiCaps caps}) async {
     final view = views['$pkg/$id'];
-    if (view == null) throw const DshRemoteException('dsh-go/not-found', 'unknown panel');
+    if (view == null) throw const DshRemoteException('kacrai/not-found', 'unknown panel');
     return view;
   }
 
   @override
-  Future<DshGoInvokeResult> invoke(DshGoInvocation invocation) async {
+  Future<KacrAiInvokeResult> invoke(KacrAiInvocation invocation) async {
     invocations.add(invocation);
-    return await answer?.call(invocation) ?? const DshGoInvokeResult();
+    return await answer?.call(invocation) ?? const KacrAiInvokeResult();
   }
 
   @override
-  DshGoStream openStream({String? locale}) => DshGoStream(() async {
+  KacrAiStream openStream({String? locale}) => KacrAiStream(() async {
     final s = FakeSocket();
     sockets.add(s);
     return s;
@@ -94,65 +94,65 @@ class FakeBridge implements NativeBridge {
   @override
   ImageProvider? asset(String pkg, String path) => null;
 
-  final lifecycleEvents = <(String, DshGoScope)>[];
-  final attachments = <String, DshGoBinary>{};
-  final canvasManifests = <String, DshGoCanvasManifest>{};
-  final canvasAssets = <String, DshGoBinary>{};
+  final lifecycleEvents = <(String, KacrAiScope)>[];
+  final attachments = <String, KacrAiBinary>{};
+  final canvasManifests = <String, KacrAiCanvasManifest>{};
+  final canvasAssets = <String, KacrAiBinary>{};
   final clearedStorage = <String>[];
-  DshGoMentionResult mentionAnswer = DshGoMentionResult.empty;
-  DshGoBeforeSendResult beforeSendAnswer = DshGoBeforeSendResult.allowed;
+  KacrAiMentionResult mentionAnswer = KacrAiMentionResult.empty;
+  KacrAiBeforeSendResult beforeSendAnswer = KacrAiBeforeSendResult.allowed;
 
   @override
-  Future<DshGoMentionResult> queryMentions({
+  Future<KacrAiMentionResult> queryMentions({
     required String query,
     String? prefix,
-    DshGoScope scope = DshGoScope.none,
+    KacrAiScope scope = KacrAiScope.none,
     String? locale,
   }) async => mentionAnswer;
 
   @override
-  Future<DshGoFenceResult> renderFence({
+  Future<KacrAiFenceResult> renderFence({
     required String pkg,
     required String id,
     required String language,
     required String content,
-    DshGoScope scope = DshGoScope.none,
+    KacrAiScope scope = KacrAiScope.none,
     String? locale,
-  }) async => DshGoFenceResult(pkg: pkg, id: id);
+  }) async => KacrAiFenceResult(pkg: pkg, id: id);
 
   @override
-  Future<DshGoBeforeSendResult> beforeSend({
+  Future<KacrAiBeforeSendResult> beforeSend({
     required List<String> plugins,
     required String text,
-    DshGoScope scope = DshGoScope.none,
-    List<DshGoAttachmentMeta> attachments = const [],
+    KacrAiScope scope = KacrAiScope.none,
+    List<KacrAiAttachmentMeta> attachments = const [],
     String? locale,
   }) async => beforeSendAnswer;
 
   @override
-  Future<bool> lifecycleEvent(String event, {DshGoScope scope = DshGoScope.none}) async {
+  Future<bool> lifecycleEvent(String event, {KacrAiScope scope = KacrAiScope.none}) async {
     lifecycleEvents.add((event, scope));
     return true;
   }
 
   @override
-  Future<DshGoBinary> readAttachment(String pkg, {required String src, String? stream}) async {
+  Future<KacrAiBinary> readAttachment(String pkg, {required String src, String? stream}) async {
     final hit = attachments['$pkg|$src'];
-    if (hit == null) throw const DshRemoteException('dsh-go/not-found', 'missing attachment');
+    if (hit == null) throw const DshRemoteException('kacrai/not-found', 'missing attachment');
     return hit;
   }
 
   @override
-  Future<DshGoCanvasManifest> fetchCanvasManifest(String pkg, String id) async {
+  Future<KacrAiCanvasManifest> fetchCanvasManifest(String pkg, String id) async {
     final hit = canvasManifests['$pkg/$id'];
-    if (hit == null) throw const DshRemoteException('dsh-go/not-found', 'missing canvas');
+    if (hit == null) throw const DshRemoteException('kacrai/not-found', 'missing canvas');
     return hit;
   }
 
   @override
-  Future<DshGoBinary> fetchCanvasAsset(String pkg, String id, String relPath) async {
+  Future<KacrAiBinary> fetchCanvasAsset(String pkg, String id, String relPath) async {
     final hit = canvasAssets['$pkg/$id/$relPath'];
-    if (hit == null) throw const DshRemoteException('dsh-go/not-found', 'missing canvas asset');
+    if (hit == null) throw const DshRemoteException('kacrai/not-found', 'missing canvas asset');
     return hit;
   }
 
@@ -177,8 +177,8 @@ class LocalHost extends ActiveHostController {
 }
 
 /// Contributions from protocol-shaped JSON plugins.
-DshGoContributions contributions(List<Map<String, Object?>> plugins, {String rev = 'r1'}) =>
-    DshGoContributions.fromJson({'v': 1, 'bridge': '0.3.0', 'rev': rev, 'limits': {}, 'plugins': plugins})!;
+KacrAiContributions contributions(List<Map<String, Object?>> plugins, {String rev = 'r1'}) =>
+    KacrAiContributions.fromJson({'v': 1, 'bridge': '0.3.0', 'rev': rev, 'limits': {}, 'plugins': plugins})!;
 
 /// One plugin as the bridge lists it.
 Map<String, Object?> plugin(
@@ -225,7 +225,7 @@ Map<String, Object?> plugin(
 
 /// The quick-actions plugin of the examples: two capsules, two menu items.
 Map<String, Object?> quickPlugin({List<String> wants = const []}) => plugin(
-  'dsh-go-example-quick',
+  'kacrai-example-quick',
   title: '快捷指令',
   icon: 'bolt',
   wants: wants,
@@ -247,7 +247,7 @@ Map<String, Object?> quickPlugin({List<String> wants = const []}) => plugin(
 
 /// The usage plugin of the examples: a status line and a panel.
 Map<String, Object?> usagePlugin({List<String> placement = const ['session.tab', 'features']}) => plugin(
-  'dsh-go-example-usage',
+  'kacrai-example-usage',
   title: '用量',
   icon: 'chart',
   strip: [

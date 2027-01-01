@@ -62,7 +62,7 @@ class _QueueBridge extends FakeBridge {
           },
         ]),
       ) {
-    views['queue/editor'] = DshGoView(
+    views['queue/editor'] = KacrAiView(
       pkg: 'queue',
       id: 'editor',
       view: {
@@ -103,7 +103,7 @@ class _QueueBridge extends FakeBridge {
   }
 
   @override
-  DshGoStream openStream({String? locale}) => DshGoStream(
+  KacrAiStream openStream({String? locale}) => KacrAiStream(
     () async {
       final socket = _FileSocket();
       sockets.add(socket);
@@ -141,9 +141,9 @@ class _FileTransport implements NativeFileTransport {
   }
 
   @override
-  Future<DshGoInvokeResult> complete(String request, String stream, String status) async {
+  Future<KacrAiInvokeResult> complete(String request, String stream, String status) async {
     statuses.add(status);
-    return const DshGoInvokeResult(
+    return const KacrAiInvokeResult(
       effects: [
         {
           'type': 'patch',
@@ -173,7 +173,7 @@ List<String> _clipboard() {
 
 Object? _data(WidgetTester tester) =>
     ProviderScope.containerOf(tester.element(find.byType(NativePanelView)))
-        .read(nativeSurfaceProvider(nativePanelKey(_panel, DshGoScope.none)))
+        .read(nativeSurfaceProvider(nativePanelKey(_panel, KacrAiScope.none)))
         .data;
 
 Future<void> _enqueue(WidgetTester tester, _QueueBridge bridge, String source) async {
@@ -198,10 +198,10 @@ void main() {
     usePhoneView(tester);
     final copied = _clipboard();
     var now = DateTime.utc(2026, 10, 27);
-    final second = Completer<DshGoInvokeResult>();
+    final second = Completer<KacrAiInvokeResult>();
     final bridge = _QueueBridge('button');
     bridge.answer = (call) => call.action == 'slow'
-        ? DshGoInvokeResult.fromJson({
+        ? KacrAiInvokeResult.fromJson({
             'pending': {'id': 'slow-result', 'timeoutMs': 30000},
           })
         : second.future;
@@ -223,7 +223,7 @@ void main() {
     expect(bridge.invocations.last.userGesture, isTrue, reason: 'Dispatch itself was still within the tap window');
     now = now.add(const Duration(seconds: 3));
     second.complete(
-      DshGoInvokeResult.fromJson({
+      KacrAiInvokeResult.fromJson({
         'pending': {'id': 'second-result', 'timeoutMs': 30000},
       }),
     );
@@ -264,14 +264,14 @@ void main() {
             },
           ];
           bridge.answer = (call) => call.action == 'slow'
-              ? DshGoInvokeResult.fromJson({
+              ? KacrAiInvokeResult.fromJson({
                   'pending': {'id': 'slow-result', 'timeoutMs': 30000},
                 })
               : deferred
-              ? DshGoInvokeResult.fromJson({
+              ? KacrAiInvokeResult.fromJson({
                   'pending': {'id': 'second-result', 'timeoutMs': 30000},
                 })
-              : const DshGoInvokeResult(effects: effects);
+              : const KacrAiInvokeResult(effects: effects);
           await tester.pumpWidget(
             testApp(
               const Scaffold(body: NativePanelView(panel: _panel)),
@@ -323,10 +323,10 @@ void main() {
         final platform = _FilePlatform(), transport = _FileTransport();
         final runtime = NativeFileCoordinator(platform: platform, transport: transport, gate: NativeFileGate());
         bridge.answer = (call) => call.action == 'slow'
-            ? DshGoInvokeResult.fromJson({
+            ? KacrAiInvokeResult.fromJson({
                 'pending': {'id': 'slow-result', 'timeoutMs': 30000},
               })
-            : const DshGoInvokeResult(
+            : const KacrAiInvokeResult(
                 effects: [
                   _picker,
                   {

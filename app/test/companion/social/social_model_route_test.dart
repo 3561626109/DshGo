@@ -113,7 +113,7 @@ class _Discovery {
   _Discovery(this.container, this.hostRequests, this.phoneRequests, this.usage);
 
   static const session = 'social-discovery-fixture';
-  static const path = '/dsh-go/v1/companion/auxiliary';
+  static const path = '/kacrai/v1/companion/auxiliary';
 
   final ProviderContainer container;
   final List<({String method, Uri uri})> hostRequests;

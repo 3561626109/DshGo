@@ -15,7 +15,7 @@ import io.github.ccch1mneyyy.dsh_app.MainActivity
  * forward (or starts the app) instead of stacking a second Flutter activity in the sender's
  * task. Read access to the shared `content:` URIs travels on with the intent's ClipData.
  *
- * Shared `.dshgo` files come through here too; the Dart side sends a lone share-code file on
+ * Shared `.kacrai` files come through here too; the Dart side sends a lone share-code file on
  * to the share-code importer and everything else to a new conversation.
  */
 class ShareActivity : Activity() {

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// End-to-end check against a running dshgo-share (local `wrangler dev` or the
+// End-to-end check against a running kacrai-share (local `wrangler dev` or the
 // live domain):
 //
 //   upload a sample ciphertext → fetch it → decrypt with WebCrypto (here and
@@ -26,7 +26,7 @@ const b64url = (bytes) => Buffer.from(bytes).toString('base64').replace(/\+/g, '
 export function sampleFile() {
   const fixture = join(repo, 'app/test/replay/fixtures/timeline.json');
   if (existsSync(fixture)) return JSON.parse(readFileSync(fixture, 'utf8')).file;
-  return JSON.stringify({ dshgo: 2, kind: 'conversation', name: 'e2e', code: 'e2e' });
+  return JSON.stringify({ kacrai: 2, kind: 'conversation', name: 'e2e', code: 'e2e' });
 }
 
 export async function seal(text, rawKey) {
@@ -186,7 +186,7 @@ export async function run(base, { adminKey = null, log = console.log } = {}) {
   assert.match(homeCsp, /default-src 'none'/);
   assert.match(homeCsp, /frame-ancestors 'none'/);
   assert.doesNotMatch(homeCsp, /unsafe-eval/);
-  assert.match(await home.text(), /<title>DSH Go/);
+  assert.match(await home.text(), /<title>KacrAi/);
   const shot = await fetch(`${base}/assets/features/01-local-engine.webp`);
   assert.equal(shot.status, 200);
   assert.equal(shot.headers.get('content-type'), 'image/webp');

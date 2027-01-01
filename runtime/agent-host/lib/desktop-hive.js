@@ -5,7 +5,7 @@ import { copyFile, lstat, mkdir, readFile, rename, rm, writeFile } from 'node:fs
 import { homedir } from 'node:os';
 import { join, resolve } from 'node:path';
 
-const id = 'dsh-go-desktop-hive';
+const id = 'kacrai-desktop-hive';
 
 // Installed host versions are garbage-collected. Give Desktop a stable, self-contained
 // plugin directory, independent of the app's current executable and of npm.

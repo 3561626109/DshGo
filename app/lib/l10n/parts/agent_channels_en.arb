@@ -111,5 +111,16 @@
   "channelPairAdd": "Add",
   "channelPairValue": "value",
   "channelUsers": "Use for these agents",
-  "channelUsersNote": "New chats of the agents switched on run on this channel; through the gateway, agents of another protocol can use it too."
+  "channelUsersNote": "New chats of the agents switched on run on this channel; through the gateway, agents of another protocol can use it too.",
+  "kacrRelaySection": "Gateways",
+  "kacrRelayTitle": "Kacr relay",
+  "kacrRelayHint": "Kacr (Deep1214 full-power jailbreak relay)",
+  "kacrRelaySite": "Site",
+  "kacrRelayDocs": "Guide",
+  "kacrRelayApi": "API address",
+  "kacrRelayMethod": "Method",
+  "kacrRelayServer": "Server",
+  "kacrRelayCopy": "Copy",
+  "channelModelSwitch": "Switch model",
+  "channelModelSwitchEmpty": "This channel has no models yet; edit it to fetch or type them"
 }

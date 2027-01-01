@@ -77,8 +77,8 @@ Map<String, Object?> _v15Plugin(
   'issues': const [],
 };
 
-DshGoContributions _v15Contributions(List<Map<String, Object?>> plugins) =>
-    DshGoContributions.fromJson({'v': 1, 'bridge': '0.5.0', 'rev': 'r15', 'limits': {}, 'plugins': plugins})!;
+KacrAiContributions _v15Contributions(List<Map<String, Object?>> plugins) =>
+    KacrAiContributions.fromJson({'v': 1, 'bridge': '0.5.0', 'rev': 'r15', 'limits': {}, 'plugins': plugins})!;
 
 void main() {
   TestWidgetsFlutterBinding.ensureInitialized();
@@ -345,7 +345,7 @@ void main() {
       bridge.answer = (inv) {
         calls++;
         if (calls == 1) {
-          return const DshGoInvokeResult(
+          return const KacrAiInvokeResult(
             effects: [
               {
                 'type': 'prompt',
@@ -361,7 +361,7 @@ void main() {
           );
         }
         // Nested prompt in callback must be dropped as bad-effect.
-        return const DshGoInvokeResult(
+        return const KacrAiInvokeResult(
           effects: [
             {
               'type': 'prompt',
@@ -392,7 +392,7 @@ void main() {
                         package: 'p',
                         surface: NativeSurface.composerActions,
                         id: 'act',
-                        scope: const DshGoScope(sessionId: 's1'),
+                        scope: const KacrAiScope(sessionId: 's1'),
                       ),
                     ),
                     child: const Text('Go'),
@@ -428,11 +428,11 @@ void main() {
     testWidgets('attach effect sniffs bytes and injects into composer without auto-sending', (tester) async {
       usePhoneView(tester);
       final bridge = FakeBridge(_v15Contributions([_v15Plugin('p', capabilities: ['attach'])]));
-      bridge.attachments['p|asset:chart.png'] = DshGoBinary(
+      bridge.attachments['p|asset:chart.png'] = KacrAiBinary(
         Uint8List.fromList([0x89, 0x50, 0x4E, 0x47, 0x0D, 0x0A, 0x1A, 0x0A]),
         'image/png',
       );
-      bridge.answer = (_) => const DshGoInvokeResult(
+      bridge.answer = (_) => const KacrAiInvokeResult(
         effects: [
           {'type': 'attach', 'src': 'asset:chart.png', 'name': 'chart.png'},
         ],
@@ -455,7 +455,7 @@ void main() {
                         package: 'p',
                         surface: NativeSurface.composerActions,
                         id: 'act',
-                        scope: const DshGoScope(sessionId: 's1'),
+                        scope: const KacrAiScope(sessionId: 's1'),
                       ),
                     ),
                     child: const Text('Attach'),
@@ -491,7 +491,7 @@ void main() {
           ),
         ]),
       );
-      bridge.answer = (_) => const DshGoInvokeResult(
+      bridge.answer = (_) => const KacrAiInvokeResult(
         effects: [
           {'type': 'open', 'page': 'canvas:board', 'params': {'tab': 'main'}},
         ],
@@ -543,7 +543,7 @@ void main() {
       // When WebView is unavailable, openNativeCanvas falls back to `fallbackPanel` seamlessly.
       debugNativeCanvasWebView = false;
       opened = null;
-      bridge.views['p/fallback'] = const DshGoView(
+      bridge.views['p/fallback'] = const KacrAiView(
         pkg: 'p',
         id: 'fallback',
         title: 'Fallback',

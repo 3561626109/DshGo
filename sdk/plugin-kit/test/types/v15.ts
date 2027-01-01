@@ -2,7 +2,7 @@
 import {
   effects,
   type Capability,
-  type DshGoService,
+  type KacrAiService,
   type Feature,
   type Manifest,
   type Surface,
@@ -47,7 +47,7 @@ const e4: InvokeEffect = effects.prompt({
 const badDeferredPrompt: DeferredEffect = e4
 void e1; void e2; void e3; void e4; void badDeferredPrompt
 
-declare const dshGo: DshGoService
+declare const dshGo: KacrAiService
 dshGo.settings((_s, emit) => emit({ auto: { checked: true } }))
 dshGo.sessionBadge('b', (_s, emit) => emit({ s1: { text: 'ok', tone: 'good' } }))
 dshGo.overviewCard('ov', { view: { type: 'text', text: 'hi' } })

@@ -140,10 +140,10 @@ class TavernPresetPage extends ConsumerWidget {
     final numbers = TavernGeneration.of(raw);
     final prompts = tavernPresetPrompts(raw);
     void set(String key, Object value) => unawaited(tavern.updatePreset(presetId, {key: value}));
-    // Prefill: extensions.dshgo.prefill's switch and target, and ST's own
+    // Prefill: extensions.kacrai.prefill's switch and target, and ST's own
     // assistant_prefill text.
     final prefill = switch (raw['extensions']) {
-      {'dshgo': {'prefill': final Map<String, Object?> p}} => p,
+      {'kacrai': {'prefill': final Map<String, Object?> p}} => p,
       _ => const <String, Object?>{},
     };
     final prefillText = switch (raw['assistant_prefill']) {
@@ -153,7 +153,7 @@ class TavernPresetPage extends ConsumerWidget {
     void setPrefill(Map<String, Object?> patch) => unawaited(
       tavern.updatePreset(presetId, {
         'extensions': {
-          'dshgo': {'prefill': patch},
+          'kacrai': {'prefill': patch},
         },
       }),
     );

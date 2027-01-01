@@ -2,7 +2,7 @@
 // Source template for gen-types.mjs. Edit this file, never types/testing.d.ts.
 import type {
   BeforeSendDecision, Caps, MicroData, CapabilityEvent, ContributionsIssue, ContributionsPlugin,
-  DshGoService, Effect, InvokeAttachmentDescriptor, InvokeMentionItem, InvokeRequest,
+  KacrAiService, Effect, InvokeAttachmentDescriptor, InvokeMentionItem, InvokeRequest,
   LifecycleEventName, LifecycleEventPayload, RegisteredMcpServer, Scope, StreamStripData, View,
 } from './index.js'
 
@@ -35,7 +35,7 @@ export interface TestHost {
   /** Pass to your plugin: `plugin.apply(host.ctx)`. Cordis-like: inject, on, effect, get, logger. */
   readonly ctx: any
   readonly caps: Caps
-  readonly dshGo: DshGoService
+  readonly dshGo: KacrAiService
   /** Callbacks waiting for services the host does not provide (e.g. dshGo with `bridge: false`). */
   readonly pending: Array<{ missing: string[]; callback: (ctx: any) => void }>
   readonly logs: unknown[][]
@@ -56,9 +56,9 @@ export interface TestHost {
   }
   /** Active stdio MCP servers registered through ctx.dshGo.mcpServer. */
   mcpServers(): RegisteredMcpServer[]
-  /** The plugin's row in GET /dsh-go/v1/contributions. */
+  /** The plugin's row in GET /kacrai/v1/contributions. */
   contributions(caps?: Partial<Caps>): ContributionsPlugin
-  /** POST /dsh-go/v1/invoke; rejects with HostError where the bridge answers an error. */
+  /** POST /kacrai/v1/invoke; rejects with HostError where the bridge answers an error. */
   invoke(id: string, request?: {
     surface?: InvokeRequest['surface']
     action?: string
@@ -80,11 +80,11 @@ export interface TestHost {
     /** Deferred only: what the app's cancel button does. */
     cancel?: () => void
   }>
-  /** POST /dsh-go/v1/mentions/query against declared composer.mentions. */
+  /** POST /kacrai/v1/mentions/query against declared composer.mentions. */
   queryMentions(query: string, options?: { prefix?: string; scope?: Scope; locale?: string }): Promise<{ items: InvokeMentionItem[] }>
-  /** POST /dsh-go/v1/fence/render against one declared message.fences renderer. */
+  /** POST /kacrai/v1/fence/render against one declared message.fences renderer. */
   renderFence(id: string, input: { language: string; content: string }, scope?: Scope, options?: { locale?: string }): Promise<{ view: View; data: Record<string, unknown> | null; stats: { bytes: number; nodes: number; depth: number } }>
-  /** POST /dsh-go/v1/hooks/before-send with fail-open timeout. */
+  /** POST /kacrai/v1/hooks/before-send with fail-open timeout. */
   beforeSend(input: { text: string; scope?: Scope; attachments?: InvokeAttachmentDescriptor[]; locale?: string; timeoutMs?: number }): Promise<BeforeSendDecision & { timedOut?: string[] }>
   /** Dispatch a read-only lifecycle event to matching ctx.dshGo.onEvent listeners. */
   triggerLifecycleEvent(event: LifecycleEventName, payload?: Partial<Omit<LifecycleEventPayload, 'type'>>): Promise<void>
@@ -94,7 +94,7 @@ export interface TestHost {
   media(id: string, scope?: Scope, options?: { key?: string; locale?: string; signal?: AbortSignal }): Promise<{ body: Uint8Array; contentType: string }>
   subscribeMicro(id: string, scope?: Scope): TestFeed<MicroData>
   capabilityEvent(scope: Scope, event: Omit<CapabilityEvent, 'signal'>): Promise<void>
-  /** GET /dsh-go/v1/views/<pkg>/<id>. */
+  /** GET /kacrai/v1/views/<pkg>/<id>. */
   view(id: string, scope?: Scope, caps?: Partial<Caps>): Promise<{ view: View; stats: { bytes: number; nodes: number; depth: number } }>
   /** Start the data function of a panel, strip or turn note. Removing or replacing its registration stops the feed. */
   subscribe<D = any>(id: string, scope?: Scope): TestFeed<D>
@@ -111,7 +111,7 @@ export function createTestHost(options?: {
   /** Other cordis services by name, e.g. { sessions }. */
   services?: Record<string, unknown>
   caps?: Partial<Caps>
-  /** false: a host without dsh-go-bridge (the dshGo service never appears). */
+  /** false: a host without kacrai-bridge (the dshGo service never appears). */
   bridge?: boolean
 }): TestHost
 

@@ -1,11 +1,11 @@
-// X25519 key derivation, keyHash, and HMAC proof primitives for dsh-go-relay/1.
+// X25519 key derivation, keyHash, and HMAC proof primitives for kacrai-relay/1.
 // Uses the same raw-key PKCS8/SPKI DER wrappers as runtime/agent-host/lib/gateway/noise.js.
 import {
   createHash, createHmac, createPrivateKey, createPublicKey,
   diffieHellman, generateKeyPairSync, randomBytes, timingSafeEqual,
 } from 'node:crypto';
 
-export const PROTOCOL = 'dsh-go-relay/1';
+export const PROTOCOL = 'kacrai-relay/1';
 export const KEY_HASH_RE = /^[A-Za-z0-9_-]{43}$/;
 
 const PKCS8_X25519 = Buffer.from('302e020100300506032b656e04220420', 'hex');

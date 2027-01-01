@@ -96,5 +96,16 @@
   "channelPairAdd": "추가",
   "channelPairValue": "값",
   "channelUsers": "적용할 에이전트",
-  "channelUsersNote": "켜 둔 에이전트의 새 채팅이 이 채널을 사용해요. 게이트웨이를 거치면 프로토콜이 다른 에이전트도 사용할 수 있어요."
+  "channelUsersNote": "켜 둔 에이전트의 새 채팅이 이 채널을 사용해요. 게이트웨이를 거치면 프로토콜이 다른 에이전트도 사용할 수 있어요.",
+  "kacrRelaySection": "게이트웨이",
+  "kacrRelayTitle": "Kacr 중계",
+  "kacrRelayHint": "Kacr (Deep1214 중계)",
+  "kacrRelaySite": "사이트",
+  "kacrRelayDocs": "안내",
+  "kacrRelayApi": "API 주소",
+  "kacrRelayMethod": "방식",
+  "kacrRelayServer": "서버",
+  "kacrRelayCopy": "복사",
+  "channelModelSwitch": "모델 전환",
+  "channelModelSwitchEmpty": "이 채널에는 아직 모델이 없어요. 편집에서 가져오거나 직접 입력하세요"
 }

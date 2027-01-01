@@ -14,7 +14,7 @@ import '../../theme/theme.dart';
 import '../islands/island_theme.dart' show cssColor;
 
 /// JavaScriptChannel name registered on the canvas WebView.
-const canvasJsChannel = 'DshGoCanvas';
+const canvasJsChannel = 'KacrAiCanvas';
 
 /// Hard runtime budgets enforced by the App regardless of bridge or plugin input.
 abstract final class CanvasLimits {

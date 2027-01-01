@@ -1,7 +1,7 @@
-// Pure Web Crypto primitives for dsh-go-relay/1 (zero Node builtins; runs on Cloudflare Workers & Node 22).
+// Pure Web Crypto primitives for kacrai-relay/1 (zero Node builtins; runs on Cloudflare Workers & Node 22).
 // Uses the same raw-key PKCS8/SPKI DER wrappers as services/gateway-relay/src/crypto.js.
 
-export const PROTOCOL = 'dsh-go-relay/1';
+export const PROTOCOL = 'kacrai-relay/1';
 export const KEY_HASH_RE = /^[A-Za-z0-9_-]{43}$/;
 
 export const DEFAULT_TURN_TTL_SEC = 3600;

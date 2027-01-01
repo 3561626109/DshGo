@@ -114,7 +114,7 @@ void main() {
         'swipe_info': [
           {
             'extra': {
-              'dshgo': {
+              'kacrai': {
                 'chatJsonl': {
                   'version': 1,
                   'message': {
@@ -136,8 +136,8 @@ void main() {
     Map<String, Object?> object(Object? value) => value as Map<String, Object?>;
     List<Object?> nested(Object? value) => object(object(value)['vendor'])['nested'] as List<Object?>;
     Map<String, Object?> fields(Object? extra) {
-      final dshgo = object(object(extra)['dshgo']);
-      final envelope = object(dshgo['chatJsonl']);
+      final kacrai = object(object(extra)['kacrai']);
+      final envelope = object(kacrai['chatJsonl']);
       return object(envelope['message']);
     }
 
@@ -180,7 +180,7 @@ void main() {
     // T11 assigns identity to every imported variant, including one whose
     // ordinary swipe_info was absent. No hash has been computed for this file.
     expect(roots[1].extra, {
-      'dshgo': {
+      'kacrai': {
         'tavernState': {'stChatId': 'missing', 'stChatIdHash': null, 'chatJsonlSourceFile': 'missing'},
       },
     });
@@ -229,7 +229,7 @@ void main() {
           {
             ..._row('A'),
             'extra': {
-              'dshgo': {
+              'kacrai': {
                 'tavernState': {
                   'variables': {'n': 4},
                   'messageVariables': {'flag': true},
@@ -250,8 +250,8 @@ void main() {
       chat,
       leaf,
       extra: {
-        'dshgo': {
-          ..._map(node.extra['dshgo']),
+        'kacrai': {
+          ..._map(node.extra['kacrai']),
           'tavernState': {
             'variables': {'n': 5},
             'messageVariables': {'flag': false},
@@ -268,7 +268,7 @@ void main() {
     addTearDown(other.close);
     final imported = codec.importBatch(other, characterId: 'card', documents: [output]).chatIds.single;
     expect(other.chat(imported).variables, {'n': 5});
-    expect(_map(other.node(imported, other.chat(imported).currentLeafId!).extra['dshgo'])['vendor'], [1, null]);
+    expect(_map(other.node(imported, other.chat(imported).currentLeafId!).extra['kacrai'])['vendor'], [1, null]);
   });
 
   test('is_system is independent hidden state for both users and characters', () {
@@ -593,11 +593,11 @@ void main() {
         'chat_metadata': {'variables': []},
       },
       {
-        'chat_metadata': {'dshgo': []},
+        'chat_metadata': {'kacrai': []},
       },
       {
         'chat_metadata': {
-          'dshgo': {
+          'kacrai': {
             'chatJsonl': {'version': 2},
           },
         },
@@ -695,7 +695,7 @@ void main() {
       {
         ..._row('x'),
         'extra': {
-          'dshgo': {
+          'kacrai': {
             'tavernState': {'variables': []},
           },
         },
@@ -703,7 +703,7 @@ void main() {
       {
         ..._row('x'),
         'extra': {
-          'dshgo': {
+          'kacrai': {
             'chatJsonl': {'version': 2, 'unknown': 'preserved by caller'},
           },
         },
@@ -711,7 +711,7 @@ void main() {
       {
         ..._row('x'),
         'extra': {
-          'dshgo': {
+          'kacrai': {
             'chatJsonl': {'version': 1, 'message': []},
           },
         },
@@ -733,7 +733,7 @@ void main() {
           'future',
           [],
           metadata: {
-            'dshgo': {
+            'kacrai': {
               'chatJsonl': {'version': 99},
             },
           },
@@ -826,7 +826,7 @@ void main() {
               null,
               {
                 'extra': {
-                  'dshgo': {
+                  'kacrai': {
                     'chatJsonl': {
                       'version': 1,
                       'sourceHeader': {
@@ -908,7 +908,7 @@ void main() {
           {
             ..._row('A'),
             'extra': {
-              'dshgo': {
+              'kacrai': {
                 'inspection': oldInspection,
                 'vendor': {'unchanged': 8},
               },
@@ -916,7 +916,7 @@ void main() {
           },
         ],
         metadata: {
-          'dshgo': {'latestInspection': oldLatest},
+          'kacrai': {'latestInspection': oldLatest},
           'unknown': [true, null],
         },
       ),
@@ -925,11 +925,11 @@ void main() {
     int? encodedLength;
     for (var round = 0; round < 3; round++) {
       final node = current.node(chat, current.chat(chat).currentLeafId!);
-      final dshgo = _map(node.extra['dshgo']);
-      expect(dshgo.containsKey('inspection'), isFalse);
-      expect(_map(dshgo['chatJsonl'])['opaqueInspection'], oldInspection);
-      expect(dshgo['vendor'], {'unchanged': 8});
-      final chatDshgo = _map(current.chat(chat).metadata['dshgo']);
+      final kacrai = _map(node.extra['kacrai']);
+      expect(kacrai.containsKey('inspection'), isFalse);
+      expect(_map(kacrai['chatJsonl'])['opaqueInspection'], oldInspection);
+      expect(kacrai['vendor'], {'unchanged': 8});
+      final chatDshgo = _map(current.chat(chat).metadata['kacrai']);
       expect(chatDshgo.containsKey('latestInspection'), isFalse);
       expect(_map(chatDshgo['chatJsonl'])['opaqueLatestInspection'], oldLatest);
       final files = codec.exportChat(current, chat);
@@ -1076,7 +1076,7 @@ void main() {
       },
       extra: {
         'unknown': [1, null],
-        'dshgo': {
+        'kacrai': {
           'chatJsonl': {
             'version': 1,
             'future': {'keep': 3},
@@ -1231,7 +1231,7 @@ void main() {
       title: '@source-1',
       metadata: {
         'scenario': 'M',
-        'dshgo': {
+        'kacrai': {
           'chatJsonl': {
             'version': 1,
             'sources': {
@@ -1330,7 +1330,7 @@ void main() {
   test('speaker identities omit null carriers and cannot revive cleared selected swipes', () {
     Map<String, Object?> extra(String id, int marker) => {
       'vendor': [marker, null],
-      'dshgo': {
+      'kacrai': {
         'outerUnknown': false,
         'chatJsonl': {
           'version': 1,
@@ -1339,7 +1339,7 @@ void main() {
         },
       },
     };
-    Map<String, Object?> identity(Object? value) => _map(_map(_map(value)['dshgo'])['chatJsonl']);
+    Map<String, Object?> identity(Object? value) => _map(_map(_map(value)['kacrai'])['chatJsonl']);
     final chat = load([
       _document('speaker-identities.jsonl', [
         {..._row('User', user: true), 'extra': extra('ignored-user-id', 1)},
@@ -1368,7 +1368,7 @@ void main() {
       'selected-id',
     ]);
     expect(_map(first.messages.first['extra'])['vendor'], [1, null]);
-    expect(_map(_map(first.messages.first['extra'])['dshgo'])['outerUnknown'], isFalse);
+    expect(_map(_map(first.messages.first['extra'])['kacrai'])['outerUnknown'], isFalse);
     expect(identity(first.messages.first['extra'])['future'], {'keep': 1});
 
     store.updateMessage(chat, path.last.nodeId, clearSpeakerCharacterId: true);
@@ -1483,7 +1483,7 @@ Map<String, Object?> _map(Object? value) =>
     value is Map<String, Object?> ? jsonDecode(jsonEncode(value)) as Map<String, Object?> : {};
 
 Map<String, Object?> _state(ChatStore store, String chat, StoredNode node) {
-  final direct = _map(node.extra['dshgo'])['tavernState'];
+  final direct = _map(node.extra['kacrai'])['tavernState'];
   return (direct is Map<String, Object?> ? _map(direct) : store.nodeState(chat, node.message.nodeId))
     ..remove('chatJsonlSourceFile')
     ..remove('stChatId')
@@ -1519,8 +1519,8 @@ Map<String, Object?> _tree(ChatStore store, String chat) {
       ..remove('branches')
       ..remove('bookmark_link')
       ..remove('reasoning');
-    final dshgo = _map(extra['dshgo'])..remove('tavernState');
-    final own = _map(dshgo['chatJsonl']);
+    final kacrai = _map(extra['kacrai'])..remove('tavernState');
+    final own = _map(kacrai['chatJsonl']);
     for (final key in [
       'version',
       'nodeId',
@@ -1537,14 +1537,14 @@ Map<String, Object?> _tree(ChatStore store, String chat) {
       own.remove(key);
     }
     if (own.isEmpty) {
-      dshgo.remove('chatJsonl');
+      kacrai.remove('chatJsonl');
     } else {
-      dshgo['chatJsonl'] = own;
+      kacrai['chatJsonl'] = own;
     }
-    if (dshgo.isEmpty) {
-      extra.remove('dshgo');
+    if (kacrai.isEmpty) {
+      extra.remove('kacrai');
     } else {
-      extra['dshgo'] = dshgo;
+      extra['kacrai'] = kacrai;
     }
     records.add({
       'path': codes[message.nodeId],

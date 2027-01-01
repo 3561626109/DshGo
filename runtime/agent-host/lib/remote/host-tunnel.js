@@ -996,7 +996,7 @@ export class HostTunnel extends EventEmitter {
           'harness.remote.v3',
           'agent.backends.v1',
           'dsh.go.agents.v1',
-          ...(hasDsh ? [] : ['dshgo.agents-only.v1']),
+          ...(hasDsh ? [] : ['kacrai.agents-only.v1']),
         ],
         harnessVersion: dshVersion,
         gatewayId: this.#gateway?.id ?? null,

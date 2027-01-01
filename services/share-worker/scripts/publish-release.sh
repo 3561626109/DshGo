@@ -3,17 +3,17 @@
 # every file SHA256SUMS lists (the APKs, the delta patches) and SHA256SUMS itself
 # go to every route:
 #
-#   R2       beta/<version>/ in the dshgo-share bucket (the app's channel)
-#   dl       download/<version>/ in the public dshgo-dl bucket at DL_BASE_URL
+#   R2       beta/<version>/ in the kacrai-share bucket (the app's channel)
+#   dl       download/<version>/ in the public kacrai-dl bucket at DL_BASE_URL
 #            (wrangler.jsonc; https://dl.chimneys.ai/): the page's Global route, and
 #            update.json at its root for the app (releases only, not prereleases).
 #            --no-dl to leave it out
 #   run      with --run: publishes a standalone DSH Run preview build ONLY to
-#            dshgo-dl's run/<version>/ and run/update.json (never touches beta/,
+#            kacrai-dl's run/<version>/ and run/update.json (never touches beta/,
 #            download/, root update.json, or GitHub Releases)
 #   China    <version>/ in the Hong Kong bucket, with ossutil or coscli; on when
 #            CN_BASE_URL (wrangler.jsonc) is set, --no-cn to leave it out
-#   GitHub   a release v<version> on ccch1mneyyy/dsh-go, with update.json, notes from
+#   GitHub   a release v<version> on ccch1mneyyy/kacrai, with update.json, notes from
 #            docs/changelog.md; only with --github. Made as a draft, published at the end
 #
 # Then every file is downloaded back from every route (the channel token for R2,
@@ -38,9 +38,9 @@
 # Settings (environment):
 #   CF_TOKEN_FILE              Cloudflare API token (R2 writes, both buckets)
 #   CF_ACCOUNT_ID              the account R2 lives in; else CF_ACCOUNT_ID_FILE (default
-#                              ~/keys/dshgo-cloudflare-account-id), else wrangler.jsonc's, which the
+#                              ~/keys/kacrai-cloudflare-account-id), else wrangler.jsonc's, which the
 #                              public tree only has as a placeholder (tooling/oss-redact.txt)
-#   BETA_TOKEN_FILE            channel token, default ~/keys/dshgo-beta-channel.token (reads R2 back)
+#   BETA_TOKEN_FILE            channel token, default ~/keys/kacrai-beta-channel.token (reads R2 back)
 #   BETA_KEY_FILE              a live access key; checks /beta afterwards while DOWNLOAD_ACCESS=key
 #   CN_PROVIDER                oss (Aliyun OSS, ossutil 2.x) or cos (Tencent COS, coscli)
 #   CN_BUCKET                  bucket name (COS: name-appid)
@@ -48,7 +48,7 @@
 #   CN_ACCESS_KEY_ID_FILE      the AccessKey that may only write this bucket: id …
 #   CN_ACCESS_KEY_SECRET_FILE  … and secret, each in its own file
 #   CN_BASE_URL                default: wrangler.jsonc's; the bucket's public URL
-#   DL_BUCKET                  default dshgo-dl: the public download bucket, on the same account
+#   DL_BUCKET                  default kacrai-dl: the public download bucket, on the same account
 #   DL_BASE_URL                default: wrangler.jsonc's; its public URL. Either empty: dl is off
 #   GH_TOKEN_FILE              optional; otherwise gh's own login
 #   CHANGELOG                  default ../../docs/changelog.md
@@ -60,7 +60,7 @@
 # Secrets are only read from files, into a config file under a private temp
 # dir (shredded on exit) or one command's environment; never printed, never on
 # a command line. Writes only under beta/ in our bucket, download/<version>/ and
-# update.json in dshgo-dl, <version>/ in the Hong Kong bucket and the release
+# update.json in kacrai-dl, <version>/ in the Hong Kong bucket and the release
 # v<version>. A version already up with a different file is refused: they are
 # cached at the edge and in browsers, so a fix needs a new version name. Needs
 # jq, curl, python3; rclone for resumable R2 uploads (else wrangler); ossutil /
@@ -123,16 +123,16 @@ source scripts/cloudflare.sh
 wrangler_var() { wrangler_json | jq -r --arg k "$1" '.vars[$k] // ""'; }
 
 ORIGIN=${BETA_ORIGIN:-https://go.chimneys.ai}
-BUCKET=dshgo-share
-REPO=ccch1mneyyy/dsh-go
+BUCKET=kacrai-share
+REPO=ccch1mneyyy/kacrai
 GITHUB_DOWNLOAD_BASE=${GITHUB_DOWNLOAD_BASE:-https://github.com/$REPO/releases/download}
-TOKEN_FILE=${BETA_TOKEN_FILE:-$HOME/keys/dshgo-beta-channel.token}
+TOKEN_FILE=${BETA_TOKEN_FILE:-$HOME/keys/kacrai-beta-channel.token}
 CHANGELOG=${CHANGELOG:-../../docs/changelog.md}
 IMMUTABLE='public, max-age=31536000, immutable'
 CN_BASE_URL=${CN_BASE_URL-$(wrangler_var CN_BASE_URL)}
 [[ -z "$CN_BASE_URL" ]] || CN_BASE_URL="${CN_BASE_URL%/}/"
 [[ -n "$CN_BASE_URL" ]] || CN_ON=0
-DL_BUCKET=${DL_BUCKET-dshgo-dl}
+DL_BUCKET=${DL_BUCKET-kacrai-dl}
 DL_BASE_URL=${DL_BASE_URL-$(wrangler_var DL_BASE_URL)}
 [[ -z "$DL_BASE_URL" ]] || DL_BASE_URL="${DL_BASE_URL%/}/"
 [[ -n "$DL_BUCKET" && -n "$DL_BASE_URL" ]] || DL_ON=0
@@ -197,7 +197,7 @@ if [[ $RUN_MODE == 1 ]]; then
     die "--run needs a DSH Run dist built with release_assets.py --channel run (got channel='${MANIFEST_CHANNEL:-release}', arm64='$ARM64')"
 else
   [[ "$MANIFEST_CHANNEL" != "run" && "$ARM64" != dsh-run-* ]] ||
-    die "$DIST is a DSH Run build; pass --run so it cannot overwrite the DSH Go release channel"
+    die "$DIST is a DSH Run build; pass --run so it cannot overwrite the KacrAi release channel"
 fi
 
 # Every file SHA256SUMS lists (the APKs, the patches): there, with that SHA-256 …
@@ -239,14 +239,14 @@ for name in "${FILES[@]}"; do [[ "$name" == "$X64" ]] || GH_FILES+=("$name"); do
 
 retain_android() {
   [[ -z "${R2_LOCAL_PERSIST:-}" && -z "${DL_LOCAL_ROOT:-}" &&
-     "$ORIGIN" == https://go.chimneys.ai && "$DL_BUCKET" == dshgo-dl &&
+     "$ORIGIN" == https://go.chimneys.ai && "$DL_BUCKET" == kacrai-dl &&
      "$DL_BASE_URL" == https://dl.chimneys.ai/ ]] || return 0
   # The release is already live. A failed archive check must not undo it.
   CF_ACCOUNT_ID="$ACCOUNT" python3 scripts/retain_android.py "$1" "$FULL" --apply <"$CF_TOKEN_FILE" ||
     echo "warning: R2 retention incomplete for $1" >&2
 }
 
-# ── Standalone DSH Run channel (dshgo-dl/run/ only; never touches beta/download/GitHub) ──
+# ── Standalone DSH Run channel (kacrai-dl/run/ only; never touches beta/download/GitHub) ──
 if [[ $RUN_MODE == 1 ]]; then
   echo "DSH Run $VERSION ($FULL): ${FILES[*]}"
   echo "routes: run (dl: $DL_BUCKET, ${DL_BASE_URL}run/)"
@@ -418,7 +418,7 @@ ROUTES=(global)
 [[ $DL_ON == 1 ]] && ROUTES+=(dl)
 [[ $CN_ON == 1 ]] && ROUTES+=(cn)
 [[ $GITHUB == 1 ]] && ROUTES+=(github)
-echo "DSH Go $VERSION ($FULL): ${FILES[*]}"
+echo "KacrAi $VERSION ($FULL): ${FILES[*]}"
 echo "routes: ${ROUTES[*]}$([[ $DL_ON == 1 ]] && echo " (dl: $DL_BUCKET, $DL_BASE_URL)")$([[ $CN_ON == 1 ]] && echo " (China: $CN_PROVIDER $CN_BUCKET, $CN_BASE_URL)")"
 [[ $DRY == 1 ]] && echo "dry run: nothing is uploaded, downloaded or changed"
 
@@ -466,7 +466,7 @@ $HELPERS_ZH 供自动更新与校验使用，无需手动下载。GitHub 自动�
 
 $HELPERS_EN support automatic updates and verification. You do not need to download them manually. GitHub's Source code archives are not installers.
 
-⭐ 喜欢 DSH Go 的话，[给仓库点个 Star](https://github.com/$REPO) 支持一下 · Like DSH Go? [Star the repository](https://github.com/$REPO) — it really helps.
+⭐ 喜欢 KacrAi 的话，[给仓库点个 Star](https://github.com/$REPO) 支持一下 · Like KacrAi? [Star the repository](https://github.com/$REPO) — it really helps.
 
 NOTES
 cat "$TMP/notes.md" >>"$TMP/gh-notes.md"
@@ -520,7 +520,7 @@ if [[ $DRY == 0 && $VERIFY == 1 && $LATEST == 1 ]]; then
   [[ $MODE != key || -s "${BETA_KEY_FILE:-}" ]] || die "the page wants a key: set BETA_KEY_FILE to a file holding a live access key"
 fi
 
-# ── 1. R2: dshgo-share, dshgo-dl ─────────────────────────────────────────
+# ── 1. R2: kacrai-share, kacrai-dl ─────────────────────────────────────────
 step "1/5 R2 $BUCKET/beta/$VERSION/$([[ $DL_ON == 1 ]] && echo ", $DL_BUCKET/download/$VERSION/")"
 # Already up? Same size: skip it (step 4 still checks the bytes). Another size: refuse.
 # Only a completed HEAD 404 permits an upload; a failed check is not absence.
@@ -661,7 +661,7 @@ if [[ $GITHUB == 1 ]]; then
   if [[ -z "$info" ]]; then
     pre=()
     [[ "$VERSION" == *-* ]] && pre=(--prerelease)
-    run_gh release create "$TAG" "${GH_PATHS[@]}" --repo "$REPO" --title "DSH Go $VERSION" --notes-file "$TMP/gh-notes.md" --draft "${pre[@]}" \
+    run_gh release create "$TAG" "${GH_PATHS[@]}" --repo "$REPO" --title "KacrAi $VERSION" --notes-file "$TMP/gh-notes.md" --draft "${pre[@]}" \
       || die "gh release create failed"
   else
     GH_DRAFT=$(jq -r 'if .isDraft then 1 else 0 end' <<<"$info")

@@ -1,5 +1,5 @@
 // Type-level test: compiled with tsc --noEmit by test/sync.test.js.
-import { stack, row, metric, chart, list, keyValue, progress, table, actions, image, text, callout, confirm, options, bind, action, toolCard, localize, adaptView, effects, type View, type DshGoService, type InvokeHandler, type Manifest } from '../../types/index.js'
+import { stack, row, metric, chart, list, keyValue, progress, table, actions, image, text, callout, confirm, options, bind, action, toolCard, localize, adaptView, effects, type View, type KacrAiService, type InvokeHandler, type Manifest } from '../../types/index.js'
 import { createTestHost } from '../../types/testing.js'
 
 const view: View = stack([
@@ -37,7 +37,7 @@ const manifest: Manifest = {
 
 const handler: InvokeHandler = (scope, event) => (scope.clipboard ? { insert: scope.clipboard } : [effects.toast(event.locale)])
 
-declare const dshGo: DshGoService
+declare const dshGo: KacrAiService
 dshGo.on('translate', handler)
 dshGo.panel('usage', { view: (scope, caps) => adaptView(view as any, caps)!, data: (_scope, emit) => { emit({ a: 1 }); return () => {} } })
 dshGo.strip('today', (_scope, emit) => emit({ text: '今日 12k', tone: 'muted' }))
@@ -107,7 +107,7 @@ void checkManifest(turnNotePackage, {
 })
 
 // v1.2 additions remain opt-in; static/deferred effects do not gain audio.
-import type { DshGoService as VoiceService, Effect as VoiceEffect, DeferredEffect as VoiceDeferred } from '../../types/index.js'
+import type { KacrAiService as VoiceService, Effect as VoiceEffect, DeferredEffect as VoiceDeferred } from '../../types/index.js'
 declare const voiceService: VoiceService
 voiceService.media('clip', (scope, event) => { event.signal.throwIfAborted(); return { body: new Uint8Array([1]), contentType: 'audio/wav' } })
 voiceService.micro('caption', { data(scope, emit) { emit({ text: 'hello', progress: 0.5 }); return () => {} } })

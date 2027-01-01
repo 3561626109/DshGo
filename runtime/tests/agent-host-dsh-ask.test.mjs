@@ -8,7 +8,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { test } from 'node:test';
-import { askDsh, createDshAsk } from '../bridge/dsh-go-bridge/lib/agents/dsh-ask.js';
+import { askDsh, createDshAsk } from '../bridge/kacrai-bridge/lib/agents/dsh-ask.js';
 import { AgentHub } from '../agent-host/lib/agents/hub.js';
 import { dshMcpServers as mcpServers } from '../agent-host/lib/agents/dsh-ask.js';
 
@@ -109,7 +109,7 @@ function dshHome(t) {
     else process.env.DSH_HOME = previous;
     rmSync(home, { recursive: true, force: true });
   });
-  return { home, file: join(home, 'dsh-go', 'ask.json'), async start(dsh, options) {
+  return { home, file: join(home, 'kacrai', 'ask.json'), async start(dsh, options) {
     const service = createDshAsk(() => dsh, options);
     services.push(service);
     await service.publish();
@@ -121,7 +121,7 @@ const mcpEntry = async (cwd, key) => (await mcpServers(cwd, key))[0];
 
 test('ask discovery is private, and closing an older service retains its replacement', async t => {
   const f = dshHome(t);
-  mkdirSync(join(f.home, 'dsh-go'));
+  mkdirSync(join(f.home, 'kacrai'));
   writeFileSync(f.file, '{}', { mode: 0o644 });
   const first = await f.start(controller([]));
   const original = JSON.parse(readFileSync(f.file, 'utf8'));

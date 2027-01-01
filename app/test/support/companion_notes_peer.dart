@@ -9,8 +9,8 @@ import 'package:http/http.dart' as http;
 
 import '../../../tooling/companion/offline_http.dart';
 
-const notesPath = '/dsh-go/v1/companion/tasks';
-const hostAgentPath = '/dsh-go/v1/companion/auxiliary';
+const notesPath = '/kacrai/v1/companion/tasks';
+const hostAgentPath = '/kacrai/v1/companion/auxiliary';
 const notesCapability = <String, Object?>{
   'v': 1,
   'hostStoreId': 'original-store',

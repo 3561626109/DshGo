@@ -261,7 +261,7 @@ const window = {
   localStorage,
   sessionStorage,
   Storage: FakeStorage,
-  DshGoIsland: { postMessage: (raw) => messages.push(JSON.parse(raw)) },
+  KacrAiIsland: { postMessage: (raw) => messages.push(JSON.parse(raw)) },
   __dshGoBridge: {
     filter: () => true,
     occupants: () => [{ package: 'pkg', cell: 'ov', active: true, masked: false }],

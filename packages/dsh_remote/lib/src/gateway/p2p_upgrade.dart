@@ -1,4 +1,4 @@
-// Encrypted in-band WebRTC P2P upgrade (`relay → p2p`) for `dsh-go-gateway/1`:
+// Encrypted in-band WebRTC P2P upgrade (`relay → p2p`) for `kacrai-gateway/1`:
 // negotiates offer/answer/trickle-ICE over a `p2p` stream inside an active relay
 // [GatewaySession], wraps the resulting ordered `dsh-gw` DataChannel with `RTCH`
 // 8 KiB chunking, and runs a full Noise IK [GatewaySession.connect] over it.
@@ -15,7 +15,7 @@ import '../util/bytes.dart';
 import 'channel.dart';
 import 'session.dart';
 
-/// Ordered binary DataChannel label used by `dsh-go-gateway/1` over WebRTC.
+/// Ordered binary DataChannel label used by `kacrai-gateway/1` over WebRTC.
 const String gatewayDataChannelLabel = 'dsh-gw';
 
 /// Fallback STUN servers used when neither the relay nor the host advertises ICE servers.

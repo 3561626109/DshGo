@@ -24,9 +24,9 @@ function cfId(value, file, fallback) {
 }
 
 config.account_id = cfId(process.env.CF_ACCOUNT_ID,
-  process.env.CF_ACCOUNT_ID_FILE || join(homedir(), 'keys/dshgo-cloudflare-account-id'), config.account_id);
+  process.env.CF_ACCOUNT_ID_FILE || join(homedir(), 'keys/kacrai-cloudflare-account-id'), config.account_id);
 const quota = cfId(process.env.CF_KV_QUOTA_ID,
-  process.env.CF_KV_QUOTA_ID_FILE || join(homedir(), 'keys/dshgo-cloudflare-kv-quota-id'),
+  process.env.CF_KV_QUOTA_ID_FILE || join(homedir(), 'keys/kacrai-cloudflare-kv-quota-id'),
   config.kv_namespaces.find(entry => entry.binding === 'QUOTA')?.id);
 for (const entry of config.kv_namespaces) if (entry.binding === 'QUOTA') entry.id = quota;
 if (values.host && config.routes?.[0]?.pattern !== values.host) {

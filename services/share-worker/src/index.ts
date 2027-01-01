@@ -1,4 +1,4 @@
-// Cloudflare Worker entry for dshgo-share: hosted conversation links, market,
+// Cloudflare Worker entry for kacrai-share: hosted conversation links, market,
 // workshop, downloads, telemetry, and companion social/island APIs.
 // Route table is defined directly in route() below; static site assets are
 // served via wrangler.jsonc before hitting this Worker.

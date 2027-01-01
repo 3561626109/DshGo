@@ -1,4 +1,4 @@
-import { LIMITS, main } from '@dsh-go/plugin-kit/check'
+import { LIMITS, main } from '@kacrai/plugin-kit/check'
 
 const defaults: number[] = [
   LIMITS.viewBytes,

@@ -1,11 +1,11 @@
-/// 伙伴小屋's state on the Host, through the dsh-go bridge
-/// (runtime/bridge/dsh-go-bridge/lib/companion/, contract in
+/// 伙伴小屋's state on the Host, through the kacrai bridge
+/// (runtime/bridge/kacrai-bridge/lib/companion/, contract in
 /// docs/design/companion.md):
 ///
-/// * `GET  /dsh-go/v1/companion`: identity, versions and her state now;
-/// * `POST /dsh-go/v1/companion/events`: `visit` / `pet` / `snack` / `play` /
+/// * `GET  /kacrai/v1/companion`: identity, versions and her state now;
+/// * `POST /kacrai/v1/companion/events`: `visit` / `pet` / `snack` / `play` /
 ///   `rest`, with the store id and revision as read;
-/// * `GET  /dsh-go/v1/companion/memories`, `POST .../memories` (add or replace
+/// * `GET  /kacrai/v1/companion/memories`, `POST .../memories` (add or replace
 ///   one, by a client-made id), `POST .../memories/delete`, `.../clear`.
 ///
 /// Writes carry `storeId` + `expectedRevision`; a 409 means someone else wrote
@@ -18,14 +18,14 @@ library;
 import 'carrier.dart';
 import 'companion_signals.dart' show companionScalarText;
 import 'connection.dart';
-import 'dsh_go_api.dart';
+import 'kacrai_api.dart';
 import 'errors.dart';
 import 'json.dart';
 import 'models.dart';
 import 'mux.dart';
 import 'session_api.dart';
 
-const dshGoCompanionPath = '/dsh-go/v1/companion';
+const dshGoCompanionPath = '/kacrai/v1/companion';
 
 /// Her state as the Host projects it at [asOf].
 class CompanionVitals {
@@ -568,7 +568,7 @@ extension CompanionApi on DshClient {
   /// Null only for a carrier/old bridge without this route. Authentication,
   /// invalid sessions, malformed success and network failures are not fallback.
   Future<CompanionPromptCapability?> companionPromptCapability(String sessionId) async {
-    if (!canReachDshGo) return null;
+    if (!canReachKacrAi) return null;
     const path = '$dshGoCompanionPath/prompt-context';
     final response = await _bridge.get(path, query: {'sessionId': sessionId}, timeout: const Duration(seconds: 8));
     if (response.statusCode == 404 && (_codeOf(response) == null || _codeOf(response) == 'companion/not-found')) {
@@ -613,7 +613,7 @@ extension CompanionApi on DshClient {
       line.remove('saw');
       return true;
     }
-    if (!canReachDshGo) {
+    if (!canReachKacrAi) {
       // No ordinary prompt fields: an older codec must reject this branch
       // before it could admit a user message or start a model turn.
       Future<Object?> append() => rpc.call('session/prompt', {
@@ -694,7 +694,7 @@ extension CompanionApi on DshClient {
     bool ifUnowned = false,
     bool ifOwned = false,
   }) async {
-    if (!canReachDshGo) return false;
+    if (!canReachKacrAi) return false;
     final expected = <String, Object?>{
       'sessionId': sessionId,
       'archiveId': archiveId,
@@ -725,7 +725,7 @@ extension CompanionApi on DshClient {
         selected?.provider == model.provider &&
         selected?.model == model.model &&
         selected?.reasoningEffort == model.reasoningEffort;
-    if (canReachDshGo) {
+    if (canReachKacrAi) {
       const path = '$dshGoCompanionPath/restore-model';
       final response = await _bridge.postJson(path, {'sessionId': sessionId, 'model': model.toJson()});
       if (response.statusCode == 200) {
@@ -748,7 +748,7 @@ extension CompanionApi on DshClient {
   /// The acknowledgement prepares context; it is not a human user/message
   /// commit and must not consume the App's local event snapshot.
   Future<CompanionPromptCapability> prepareCompanionPromptContext(Map<String, Object?> update) async {
-    if (!canReachDshGo) throw const DshProtocolException('Companion context needs an HTTP bridge');
+    if (!canReachKacrAi) throw const DshProtocolException('Companion context needs an HTTP bridge');
     const path = '$dshGoCompanionPath/prompt-context';
     final response = await _bridge.postJson(path, update, timeout: const Duration(seconds: 8));
     final value = _promptCapability(path, response, update['sessionId'] as String);
@@ -767,16 +767,16 @@ extension CompanionApi on DshClient {
     return value;
   }
 
-  /// `GET /dsh-go/v1/companion`. Null when this Host can't keep her state:
+  /// `GET /kacrai/v1/companion`. Null when this Host can't keep her state:
   /// the relay, or a bridge without these routes.
   Future<CompanionSnapshot?> companionSnapshot({Duration timeout = const Duration(seconds: 8)}) async {
-    if (!canReachDshGo) return null;
+    if (!canReachKacrAi) return null;
     final response = await _bridge.get(dshGoCompanionPath, timeout: timeout);
     if (response.statusCode == 404 && _codeOf(response) == null) return null;
     return _snapshot(dshGoCompanionPath, response);
   }
 
-  /// `POST /dsh-go/v1/companion/events`.
+  /// `POST /kacrai/v1/companion/events`.
   Future<CompanionSnapshot> companionEvent(
     CompanionSnapshot read,
     String type, {

@@ -16,7 +16,7 @@ Uint8List _pack() {
     'formatVersion': 1,
     'packId': 'guards',
     'packVersion': '1',
-    'dshgo': {
+    'kacrai': {
       'cast': [
         {
           'id': 'guard',

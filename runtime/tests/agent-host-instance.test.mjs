@@ -12,7 +12,7 @@ import { callHost, findHost } from '../agent-host/lib/instance.js';
 import { startAgentHost } from '../agent-host/lib/server.js';
 
 const source = fileURLToPath(new URL('../agent-host/', import.meta.url));
-const SERVICE = '/dsh-go/v1/agent-host';
+const SERVICE = '/kacrai/v1/agent-host';
 
 async function directory(t) {
   const root = await mkdtemp(join(tmpdir(), 'agent-host-instance-'));
@@ -20,7 +20,7 @@ async function directory(t) {
   await mkdir(dataRoot);
   const hosts = [], env = { ...process.env, DSH_HOME: join(root, 'missing-dsh'), DSH_GO_HOST_HOME: home };
   const runFrom = (from, command, ...args) => new Promise(resolve => {
-    execFile(process.execPath, [join(from, 'bin', 'dsh-go-agents.js'), command, '--data', dataRoot, ...args], { timeout: 60_000, env },
+    execFile(process.execPath, [join(from, 'bin', 'kacrai-agents.js'), command, '--data', dataRoot, ...args], { timeout: 60_000, env },
       (failure, stdout, stderr) => resolve({ code: failure ? failure.code : 0, stdout: stdout.trim(), stderr }));
   });
   const run = (...args) => runFrom(source, ...args);
@@ -189,7 +189,7 @@ test('starting with the computer is the system\'s own entry', { skip: process.pl
   await script('systemctl', `case "$2" in is-enabled) test -e "${root}/on";; enable) touch "${root}/on";; disable) rm "${root}/on";; esac`);
   await script('loginctl', 'test "$1" = show-user && echo Linger=no');
   assert.deepEqual(await call(true), { supported: true, on: true, needsLogin: true });
-  const unit = await readFile(join(root, '.config', 'systemd', 'user', 'dsh-go-agents.service'), 'utf8');
+  const unit = await readFile(join(root, '.config', 'systemd', 'user', 'kacrai-agents.service'), 'utf8');
   assert.ok(unit.includes("it's 100%%/run.mjs\""), unit);
   assert.deepEqual(await call(false), { supported: true, on: false });
 });

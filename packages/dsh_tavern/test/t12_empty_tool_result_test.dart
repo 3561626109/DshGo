@@ -121,7 +121,7 @@ PromptAssembly _assemble(
       'show_thoughts': true,
       'assistant_prefill': 'P',
       'extensions': {
-        'dshgo': {
+        'kacrai': {
           'prefill': {'enabled': true, 'target': 'reasoning'},
         },
       },

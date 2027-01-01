@@ -1,4 +1,4 @@
-// A stand-in for DSH + the dsh-go bridge, for unit tests of a plugin's host
+// A stand-in for DSH + the kacrai bridge, for unit tests of a plugin's host
 // half and for `check --load`. It runs your `apply(ctx)` against a fake
 // cordis context, records what you register through `ctx.dshGo`, and answers
 // like the bridge: the same manifest parse, the same `ready` / `no-handler` /
@@ -54,7 +54,7 @@ const SURFACE_OF = {
 }
 const VIEW_REG_BY_SURFACE = { panel: 'panels', 'overview.cards': 'overviewCards', 'composer.docks': 'docks', canvas: 'canvases' }
 const MCP_ID = /^[a-zA-Z0-9][a-zA-Z0-9_-]{0,39}$/
-const RESERVED_MCP_NAMES = new Set(['phone', 'peers', 'dsh', 'ask_dsh', 'dsh-go'])
+const RESERVED_MCP_NAMES = new Set(['phone', 'peers', 'dsh', 'ask_dsh', 'kacrai'])
 const KV_KEY = /^[A-Za-z0-9][A-Za-z0-9._:/-]{0,127}$/
 const SESSION_ID = /^[^\u0000-\u001f\u007f]{1,256}$/
 const FORBIDDEN_KEYS = new Set(['__proto__', 'prototype', 'constructor'])
@@ -211,7 +211,7 @@ function createMemoryStorage() {
  * @param {{ dir?: string, pkg?: object, services?: Record<string, unknown>, caps?: object, bridge?: boolean, config?: unknown }} [options]
  *   dir: plugin directory (package.json is read from it); pkg: package.json object instead;
  *   services: other cordis services by name (e.g. { sessions }); bridge: false simulates a host
- *   without dsh-go-bridge (the dshGo service never appears).
+ *   without kacrai-bridge (the dshGo service never appears).
  */
 export function createTestHost(options = {}) {
   const dir = resolve(options.dir ?? '.')
@@ -679,13 +679,13 @@ export function createTestHost(options = {}) {
       }
       return out
     },
-    /** The plugin's row in GET /dsh-go/v1/contributions for `caps`. */
+    /** The plugin's row in GET /kacrai/v1/contributions for `caps`. */
     contributions(capsOverride = {}) {
       const c = { ...caps, ...capsOverride }
       return renderPlugin(parsed, { versions: [c.protocol ?? PROTOCOL], app: c.app, locale: c.locale, surfaces: c.surfaces, features: c.features }, live())
     },
     /**
-     * POST /dsh-go/v1/invoke. Resolves { effects, issues } like the bridge; rejects with
+     * POST /kacrai/v1/invoke. Resolves { effects, issues } like the bridge; rejects with
      * { status, code } where the bridge would answer an error.
      */
     async invoke(id, request = {}) {
@@ -732,7 +732,7 @@ export function createTestHost(options = {}) {
       if (norm.violation) violations.push({ id, issues: norm.issues })
       return { effects: norm.effects, issues: norm.issues }
     },
-    /** POST /dsh-go/v1/mentions/query against this plugin's declared composer.mentions. */
+    /** POST /kacrai/v1/mentions/query against this plugin's declared composer.mentions. */
     async queryMentions(query, { prefix, scope = {}, locale } = {}) {
       const items = []
       for (const it of parsed.items['composer.mentions'] ?? []) {
@@ -764,7 +764,7 @@ export function createTestHost(options = {}) {
       }
       return { items }
     },
-    /** POST /dsh-go/v1/fence/render against one declared message.fences renderer. */
+    /** POST /kacrai/v1/fence/render against one declared message.fences renderer. */
     async renderFence(id, { language, content }, scope = {}, { locale } = {}) {
       const item = parsed.items['message.fences']?.find((f) => f.id === id)
       if (!item || !item.languages.includes(language)) throw new HostError(404, 'not-found', `${parsed.pkg} declares no fence ${id} for ${language}`)
@@ -778,7 +778,7 @@ export function createTestHost(options = {}) {
       const data = isPlainObject(result) && result.view !== undefined && isPlainObject(result.data) ? withoutNulls(toJson(result.data).value) : null
       return { view: viewJson.value, data, stats: { bytes: viewJson.bytes, ...viewStats(viewJson.value) } }
     },
-    /** POST /dsh-go/v1/hooks/before-send with 300ms fail-open timeout and slash-rewrite guard. */
+    /** POST /kacrai/v1/hooks/before-send with 300ms fail-open timeout and slash-rewrite guard. */
     async beforeSend({ text, scope = {}, attachments = [], locale, timeoutMs = LIMITS.beforeSendTimeoutMs }) {
       if (!parsed.capabilities?.includes('before-send') || typeof regs.beforeSend !== 'function') return { allow: true }
       const originalStartsWithSlash = text.trimStart().startsWith('/')
@@ -853,7 +853,7 @@ export function createTestHost(options = {}) {
     },
     /** Deferred results still running (each settles once: done, timeout, cancelled or error). */
     pendings,
-    /** GET /dsh-go/v1/views/<pkg>/<id>: the view your panel / overviewCard / dock returns for `scope`, with stats. */
+    /** GET /kacrai/v1/views/<pkg>/<id>: the view your panel / overviewCard / dock returns for `scope`, with stats. */
     async view(id, scope = {}, capsOverride = {}) {
       let item = parsed.items.panels.find((p) => p.id === id)
       let reg = regs.panels.get(id)

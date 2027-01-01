@@ -7,10 +7,10 @@ import { join } from "node:path";
 import { setTimeout as delay } from "node:timers/promises";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
-import { NativeCore } from "../bridge/dsh-go-bridge/lib/native/core.js";
-import { pluginSupportsBackend } from "../bridge/dsh-go-bridge/lib/native/hooks-runtime.js";
-import { LIMITS } from "../bridge/dsh-go-bridge/lib/native/limits.js";
-import { PluginStorage, decodePkgDirName, safePkgDirName } from "../bridge/dsh-go-bridge/lib/native/storage.js";
+import { NativeCore } from "../bridge/kacrai-bridge/lib/native/core.js";
+import { pluginSupportsBackend } from "../bridge/kacrai-bridge/lib/native/hooks-runtime.js";
+import { LIMITS } from "../bridge/kacrai-bridge/lib/native/limits.js";
+import { PluginStorage, decodePkgDirName, safePkgDirName } from "../bridge/kacrai-bridge/lib/native/storage.js";
 
 function makeFakeHost(t, specs) {
   const root = mkdtempSync(join(tmpdir(), "dsh-v15-hooks-"));

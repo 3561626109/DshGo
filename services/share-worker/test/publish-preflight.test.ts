@@ -22,7 +22,7 @@ set -eu
 shift 5
 [[ "$2" == --file && -f "$3" && "$4" == --content-type && "$6" == --local && "$7" == --persist-to && "$8" == "$R2_LOCAL_PERSIST" ]] || exit 97
 case "$1" in
-  dshgo-share/beta/0.0.0/"$TEST_APK"|dshgo-share/beta/0.0.0/SHA256SUMS|dshgo-share/beta/0.0.0/update.json) ;;
+  kacrai-share/beta/0.0.0/"$TEST_APK"|kacrai-share/beta/0.0.0/SHA256SUMS|kacrai-share/beta/0.0.0/update.json) ;;
   *) exit 97 ;;
 esac
 printf '%s\n' "$1" >>"$FAKE_NPX_LOG"
@@ -53,7 +53,7 @@ exit 7
 describe.each(['ordinary', 'run'])('publish-release.sh %s preflight', (mode) => {
   const cases = [401, 404, 200, 'curl-failure', ...(mode === 'ordinary' ? ['missing-token', 'dry-missing-token'] : [])];
   it.each(cases)('checks %s before replacing a file', async (status) => {
-    const dir = mkdtempSync(join(tmpdir(), 'dshgo-publish-preflight-'));
+    const dir = mkdtempSync(join(tmpdir(), 'kacrai-publish-preflight-'));
     const dist = join(dir, 'dist'), dl = join(dir, 'dl'), bin = join(dir, 'bin');
     const prefix = `${mode === 'run' ? 'run' : 'download'}/0.0.0`;
     const name = `dsh-${mode === 'run' ? 'run' : 'go'}-0.0.0-arm64.apk`;
@@ -106,7 +106,7 @@ describe.each(['ordinary', 'run'])('publish-release.sh %s preflight', (mode) => 
             CF_ACCOUNT_ID_FILE: join(dir, 'absent-account'), CF_KV_QUOTA_ID_FILE: join(dir, 'absent-kv'),
             CF_TOKEN_FILE: join(dir, 'absent-cf-token'), BETA_TOKEN_FILE: tokenFile,
             BETA_ORIGIN: origin, DL_BASE_URL: `${origin}/`, GITHUB_DOWNLOAD_BASE: `${origin}/github`, CN_BASE_URL: '',
-            DL_BUCKET: 'dshgo-dl', DL_LOCAL_ROOT: dl, R2_LOCAL_PERSIST: join(dir, 'persist'), CHANGELOG: join(dir, 'changelog.md'),
+            DL_BUCKET: 'kacrai-dl', DL_LOCAL_ROOT: dl, R2_LOCAL_PERSIST: join(dir, 'persist'), CHANGELOG: join(dir, 'changelog.md'),
             TEST_APK: name, TEST_PREFIX: prefix, TEST_CURL_PATH: process.env.PATH,
             FAKE_NPX_LOG: join(dir, 'npx.log'), FAKE_CURL_LOG: join(dir, 'curl.log'), FAKE_LOG: join(dir, 'forbidden.log'),
           },
@@ -130,7 +130,7 @@ describe.each(['ordinary', 'run'])('publish-release.sh %s preflight', (mode) => 
         code: blocked ? 1 : 0, signal: null, bytes: tokenCase ? null : (blocked ? previous : payload).toString('hex'), reused: existing,
         requests: [...betaHeads, ...dlHeads].map((path) => `HEAD ${path}`), authorization: [...betaHeads.map(() => `Bearer ${TOKEN}`), ...dlHeads.map(() => null)],
         curlCalls: status === 'curl-failure' ? [`/${prefix}/${name}`] : [],
-        betaWrites: mode === 'run' || tokenCase ? [] : [name, 'SHA256SUMS', ...(!blocked ? ['update.json'] : [])].map((file) => `dshgo-share/beta/0.0.0/${file}`),
+        betaWrites: mode === 'run' || tokenCase ? [] : [name, 'SHA256SUMS', ...(!blocked ? ['update.json'] : [])].map((file) => `kacrai-share/beta/0.0.0/${file}`),
         forbidden: [], manifest: !tokenCase && !blocked, latest: false,
         missingTokenError: status === 'missing-token', dryPlan: dry,
       });
@@ -163,9 +163,9 @@ fi
 `;
 
   it.each(['changed draft', 'unchanged draft', 'draft without digests', 'changed published release'])('%s', async scenario => {
-    const dir = mkdtempSync(join(tmpdir(), 'dshgo-publish-draft-'));
+    const dir = mkdtempSync(join(tmpdir(), 'kacrai-publish-draft-'));
     const bin = join(dir, 'bin'), dist = join(dir, 'dist'), ghRoot = join(dir, 'gh');
-    const name = 'dsh-go-0.0.0-arm64.apk', tag = 'v0.0.0';
+    const name = 'kacrai-0.0.0-arm64.apk', tag = 'v0.0.0';
     const logs = ['cli.log', 'npx.log', 'curl.log', 'unknown.log'];
     try {
       for (const path of [bin, dist, ghRoot, join(dir, 'tmp'), join(dir, 'persist')]) mkdirSync(path);

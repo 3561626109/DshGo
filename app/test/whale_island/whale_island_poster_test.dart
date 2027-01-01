@@ -40,7 +40,7 @@ class _FakeMediaChannel extends MediaChannel {
   Future<String> saveImage(Uint8List bytes, {required String name, required String mime}) async {
     if (throwError != null) throw throwError!;
     saved.add((bytes: bytes, name: name, mime: mime));
-    return 'Pictures/DSH Go/$name';
+    return 'Pictures/KacrAi/$name';
   }
 }
 
@@ -115,7 +115,7 @@ void main() {
       expect(stamp, findsOneWidget);
       expect(
         tester.widget<QrCodeView>(find.descendant(of: stamp, matching: find.byType(QrCodeView))).data,
-        'https://github.com/ccch1mneyyy/dsh-go',
+        'https://github.com/ccch1mneyyy/kacrai',
       );
       expect(tester.takeException(), isNull);
     }
@@ -195,7 +195,7 @@ void main() {
                 },
                 onSavePng: (bytes, fileName) async {
                   savedFiles.add((bytes, fileName));
-                  return 'Pictures/DSH Go/$fileName';
+                  return 'Pictures/KacrAi/$fileName';
                 },
                 onSharePng: (bytes, fileName, text) async {
                   sharedCalls.add((bytes, fileName, text));
@@ -233,7 +233,7 @@ void main() {
     expect(sharedCalls.single.$1, _samplePngBytes);
     expect(sharedCalls.single.$2, 'dsh_whale_island_no_00042.png');
     expect(sharedCalls.single.$3, contains('第 42 号鲸屿'));
-    expect(sharedCalls.single.$3, contains('github.com/ccch1mneyyy/dsh-go'));
+    expect(sharedCalls.single.$3, contains('github.com/ccch1mneyyy/kacrai'));
 
     // Let saved-check reset timer settle cleanly.
     await tester.pump(const Duration(seconds: 2));

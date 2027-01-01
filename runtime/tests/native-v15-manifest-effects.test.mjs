@@ -5,11 +5,11 @@ import { mkdtempSync, mkdirSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { test } from "node:test";
-import { FEATURES } from "../bridge/dsh-go-bridge/lib/native/capabilities.js";
-import { normalize as normalizeEffects } from "../bridge/dsh-go-bridge/lib/native/effects.js";
-import { LIMITS, SCOPE_KEYS, SURFACES, WANTS } from "../bridge/dsh-go-bridge/lib/native/limits.js";
-import { checkManifest, parseManifest, renderPlugin } from "../bridge/dsh-go-bridge/lib/native/manifest.js";
-import { matchesBackend, normalizeScope } from "../bridge/dsh-go-bridge/lib/native/util.js";
+import { FEATURES } from "../bridge/kacrai-bridge/lib/native/capabilities.js";
+import { normalize as normalizeEffects } from "../bridge/kacrai-bridge/lib/native/effects.js";
+import { LIMITS, SCOPE_KEYS, SURFACES, WANTS } from "../bridge/kacrai-bridge/lib/native/limits.js";
+import { checkManifest, parseManifest, renderPlugin } from "../bridge/kacrai-bridge/lib/native/manifest.js";
+import { matchesBackend, normalizeScope } from "../bridge/kacrai-bridge/lib/native/util.js";
 
 function makeTempPkg(t, files = {}) {
   const dir = mkdtempSync(join(tmpdir(), "dsh-v15-manifest-"));

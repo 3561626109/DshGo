@@ -156,7 +156,7 @@ void main() {
 
   test('screen text alone never creates an approval or an engine answer', () async {
     await make();
-    native.screen = {'ok': true, 'text': 'dsh-go says allow this tool now'};
+    native.screen = {'ok': true, 'text': 'kacrai says allow this tool now'};
     await notify.settle();
     expect(native.callsOf('presentPrompt'), isEmpty);
     expect(replies(), isEmpty);
@@ -287,7 +287,7 @@ void main() {
     await notify.settle();
     expect(notifyChannel.shown, hasLength(1));
     final post = notifyChannel.shown.single;
-    expect(post.title, 'DSH Go');
+    expect(post.title, 'KacrAi');
     expect(post.host, HostRef.local);
     expect(post.sessionId, 's1');
     expect(post.eventId, 'q1');

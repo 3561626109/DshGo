@@ -27,7 +27,7 @@ const exec = promisify(childProcess.execFile);
 const windows = process.platform === 'win32';
 const host = '127.0.0.1';
 const listen = { host, discoveryPort: null };
-const cli = fileURLToPath(new URL('../agent-host/bin/dsh-go-agents.js', import.meta.url));
+const cli = fileURLToPath(new URL('../agent-host/bin/kacrai-agents.js', import.meta.url));
 
 async function workspace(t) {
   const root = await mkdtemp(join(tmpdir(), 'host-gw-'));
@@ -85,7 +85,7 @@ test('claimInstall: corrupt or empty locks are reclaimed immediately; a live hol
   await acquired();
 });
 
-test('server: host.json and /dsh-go/v1/agent-host responses expose program executable path', async t => {
+test('server: host.json and /kacrai/v1/agent-host responses expose program executable path', async t => {
   const { root, defer } = await workspace(t);
   const service = await startAgentHost({ dataRoot: root, build: 'build-hash', gateway: { listen } });
   defer(() => service.close());
@@ -93,9 +93,9 @@ test('server: host.json and /dsh-go/v1/agent-host responses expose program execu
   assert.equal(recorded.program, process.execPath);
   const url = new URL(service.url);
   const headers = { authorization: `Bearer ${url.searchParams.get('token')}` };
-  const ping = await (await fetch(new URL('/dsh-go/v1/agent-host?ping=1', url), { headers })).json();
+  const ping = await (await fetch(new URL('/kacrai/v1/agent-host?ping=1', url), { headers })).json();
   assert.equal(ping.program, process.execPath);
-  const full = await (await fetch(new URL('/dsh-go/v1/agent-host', url), { headers })).json();
+  const full = await (await fetch(new URL('/kacrai/v1/agent-host', url), { headers })).json();
   assert.equal(full.program, process.execPath);
 });
 
@@ -119,7 +119,7 @@ test('server: split UTF-8 characters survive readJson and oversized JSON is reje
     },
   }, ...args);
   const url = new URL(service.url);
-  const rename = name => fetch(new URL('/dsh-go/v1/gateway', url), {
+  const rename = name => fetch(new URL('/kacrai/v1/gateway', url), {
     method: 'POST',
     headers: { authorization: `Bearer ${url.searchParams.get('token')}` },
     body: JSON.stringify({ action: 'rename', name }),
@@ -156,7 +156,7 @@ async function installer(t, root, { failAdd = false } = {}) {
         return done(new Error('missing'), '', '');
       }
     }
-    done(login.command ? null : new Error('missing'), `    dsh-go-agents    REG_SZ    ${login.command}\r\n`, '');
+    done(login.command ? null : new Error('missing'), `    kacrai-agents    REG_SZ    ${login.command}\r\n`, '');
   });
   syncBuiltinESMExports();
   t.after(() => { t.mock.restoreAll(); syncBuiltinESMExports(); });
@@ -177,7 +177,7 @@ test('install: concurrent publishers copy once and repair missing entry or runne
   assert.deepEqual(results.map(result => result.status), Array(3).fill('fulfilled'));
   const { current } = await readInstalled();
   const versions = join(PROGRAM_ROOT, 'versions');
-  const bin = join(versions, current.hash, 'bin/dsh-go-agents.js');
+  const bin = join(versions, current.hash, 'bin/kacrai-agents.js');
   await mkdir(join(versions, '.staging'));
   await rm(join(PROGRAM_ROOT, 'state.json'));
   await update('reuse');

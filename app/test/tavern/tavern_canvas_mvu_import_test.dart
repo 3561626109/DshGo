@@ -20,7 +20,7 @@ String _canvas({required bool mvu}) => tavernCanvasDocument(
   card: mvu
       ? const {
           'extensions': {
-            'dshgo': {
+            'kacrai': {
               'mvu': {'enabled': true},
             },
           },

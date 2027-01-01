@@ -41,7 +41,7 @@ Future<void> showProfileSharePreview(BuildContext context, ProfileShare share) =
 
 /// 「分享我的桌搭」: share installed Workshop creations (pet / companion / theme)
 /// optionally combined with installed plugins, reusing the standard profile
-/// share code (QR / link / `.dshgo` file / Gist).
+/// share code (QR / link / `.kacrai` file / Gist).
 Future<void> showWorkshopSetupShareSheet(
   BuildContext context, {
   List<SharedWorkshopItem> preselected = const [],

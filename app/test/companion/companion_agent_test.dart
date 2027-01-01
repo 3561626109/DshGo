@@ -146,7 +146,7 @@ void main() {
     // phone key. The Host supplies calls; the same phone loop executes them.
     const provider = 'selected-other-provider';
     const model = 'selected-other-model';
-    const path = '/dsh-go/v1/companion/auxiliary';
+    const path = '/kacrai/v1/companion/auxiliary';
     final server = await HttpServer.bind(InternetAddress.loopbackIPv4, 0);
     addTearDown(() => server.close(force: true));
     final hostClient = DshClient(DshConnection(Uri.parse('http://127.0.0.1:${server.port}')));

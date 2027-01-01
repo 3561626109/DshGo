@@ -5,7 +5,7 @@
 
 import 'dart:async';
 
-import 'package:dsh_client/dsh_client.dart' show DshGoScope, hostTerminalOwner;
+import 'package:dsh_client/dsh_client.dart' show KacrAiScope, hostTerminalOwner;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -127,7 +127,7 @@ class _NativeTerminalToolbarState extends ConsumerState<NativeTerminalToolbar> {
   Future<void> _tap(NativeAction action, String backend) async {
     if (!widget.canType) return;
     final owner = widget.tabOwner;
-    final scope = DshGoScope(
+    final scope = KacrAiScope(
       sessionId: _scopeSessionId,
       cwd: widget.cwd.isEmpty ? null : widget.cwd,
       backend: backend,

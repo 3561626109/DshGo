@@ -13,10 +13,10 @@ void main() {
 
   group('sameWorkspacePath', () {
     test('normalizes Windows drive paths, slashes, trailing separators, and case', () {
-      expect(sameWorkspacePath(r'D:\Code\dsh-go\', 'd:/code/dsh-go'), isTrue);
+      expect(sameWorkspacePath(r'D:\Code\kacrai\', 'd:/code/kacrai'), isTrue);
       expect(sameWorkspacePath(r'C:\', 'c:/'), isTrue);
       expect(sameWorkspacePath(r'\\server\share\repo\', '//SERVER/Share/repo'), isTrue);
-      expect(sameWorkspacePath(r'D:\Code\dsh-go', r'D:\Code\other'), isFalse);
+      expect(sameWorkspacePath(r'D:\Code\kacrai', r'D:\Code\other'), isFalse);
     });
 
     test('normalizes POSIX trailing slashes while keeping case sensitivity', () {
@@ -117,7 +117,7 @@ void main() {
       final beforeOpen = c.read(drawerScopeProvider)!;
       expect(beforeOpen.sessions.map((s) => s.sessionId), ['ext-desktop-1', 'known-1']);
 
-      // Opening ext-desktop-1 in DSH Go activates it in `dsh web` (agentAvailable=true, sequenced projections)
+      // Opening ext-desktop-1 in KacrAi activates it in `dsh web` (agentAvailable=true, sequenced projections)
       // while the stale workspace/follow snapshot still lacks ext-desktop-1. It must remain visible.
       host.carrier.handlers['session/list'] = (_) => {
         'items': [

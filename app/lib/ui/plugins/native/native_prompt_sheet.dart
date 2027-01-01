@@ -2,7 +2,7 @@
 // text, number, toggle, select; password fields are rejected at parse time).
 // Always shows plugin provenance so a plugin cannot impersonate app dialogs.
 
-import 'package:dsh_client/dsh_client.dart' show DshGoPromptEffect, DshGoPromptField;
+import 'package:dsh_client/dsh_client.dart' show KacrAiPromptEffect, KacrAiPromptField;
 import 'package:flutter/material.dart';
 
 import '../../../feel/feel.dart';
@@ -20,7 +20,7 @@ Future<Map<String, Object?>?> showNativePromptSheet(
   BuildContext context, {
   required String pluginTitle,
   String? pluginIcon,
-  required DshGoPromptEffect prompt,
+  required KacrAiPromptEffect prompt,
 }) => showAppSheet<Map<String, Object?>>(
   context,
   isScrollControlled: true,
@@ -32,7 +32,7 @@ class _NativePromptSheet extends StatefulWidget {
 
   final String pluginTitle;
   final String? pluginIcon;
-  final DshGoPromptEffect prompt;
+  final KacrAiPromptEffect prompt;
 
   @override
   State<_NativePromptSheet> createState() => _NativePromptSheetState();
@@ -205,7 +205,7 @@ class _NativePromptSheetState extends State<_NativePromptSheet> {
     );
   }
 
-  Widget _buildField(BuildContext context, DshGoPromptField field) {
+  Widget _buildField(BuildContext context, KacrAiPromptField field) {
     final theme = Theme.of(context);
     final colors = DshColors.of(context);
     final error = _errors[field.name];

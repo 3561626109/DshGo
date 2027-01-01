@@ -400,13 +400,13 @@ _GameplayRuntime _compileGameplayRuntime(
   TavernEngine engine,
   Map<String, Object?> saved,
 ) {
-  if (!saved.containsKey('dshgoPackDefinitionConfigId')) {
+  if (!saved.containsKey('kacraiPackDefinitionConfigId')) {
     return (referenced: false, config: null, issues: []);
   }
-  final id = saved['dshgoPackDefinitionConfigId'];
+  final id = saved['kacraiPackDefinitionConfigId'];
   Map<String, Object?> issue(String code, String message) => {
     'code': code,
-    'path': '/dshgoPackDefinitionConfigId',
+    'path': '/kacraiPackDefinitionConfigId',
     'message': message,
   };
   if (id is! String || id.isEmpty) {
@@ -493,7 +493,7 @@ void _ensureGameplayConfig(TavernEngine engine, _GameplayRuntime? config) {
 
 void _stampGameplayConfig(_GameplayRuntime? config, Map<String, Object?> saved) {
   if (config != null) {
-    saved['dshgoPackDefinitionConfigId'] = config.effectiveConfigId;
+    saved['kacraiPackDefinitionConfigId'] = config.effectiveConfigId;
   }
 }
 
@@ -509,7 +509,7 @@ List<Map<String, Object?>> _gameplayValueIssues(
   final input = _StateInput(saved);
   if (!config.state.hasSchema &&
       !input.valueExists &&
-      (!saved.containsKey('dshgoPackDefinitionConfigId') ||
+      (!saved.containsKey('kacraiPackDefinitionConfigId') ||
           previousConfig != null && !previousConfig.state.hasSchema)) {
     return input.issues;
   }
@@ -517,14 +517,14 @@ List<Map<String, Object?>> _gameplayValueIssues(
     return [
       {
         'code': 'gameplay_value_definition',
-        'path': '/messageVariables/dshgo',
+        'path': '/messageVariables/kacrai',
         'message':
             'The prospective definition is not executable; the prior value and definition reference are retained.',
         'effectiveConfigId': config.effectiveConfigId,
       },
     ];
   }
-  if (initializing && !input.valueExists && !saved.containsKey('dshgoPackDefinitionConfigId')) {
+  if (initializing && !input.valueExists && !saved.containsKey('kacraiPackDefinitionConfigId')) {
     return input.issues;
   }
   return [
@@ -532,7 +532,7 @@ List<Map<String, Object?>> _gameplayValueIssues(
     for (final issue in config.state.validate(input.value, valueExists: input.valueExists))
       {
         ...issue,
-        'path': '/messageVariables/dshgo${issue['path']! as String}',
+        'path': '/messageVariables/kacrai${issue['path']! as String}',
         'transition': 'gameplay_value',
         'effectiveConfigId': config.effectiveConfigId,
       },
@@ -559,7 +559,7 @@ void _ensureAdoptedGameplay(
     turn.cancellation.check();
   }
   if (config != null &&
-      state['dshgoPackDefinitionConfigId'] == config.effectiveConfigId &&
+      state['kacraiPackDefinitionConfigId'] == config.effectiveConfigId &&
       (stateSettlement?.trace['stateCommitted'] == true ||
           stateSettlement?.events?.result['committed'] == true ||
           storySettlement?.result['committed'] == true)) {

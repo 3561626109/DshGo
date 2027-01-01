@@ -1,4 +1,4 @@
-// Optional STUN / coturn REST ephemeral TURN credential builder for dsh-go-relay/1.
+// Optional STUN / coturn REST ephemeral TURN credential builder for kacrai-relay/1.
 // TURN_SECRET is never sent to clients; only time-bounded HMAC-SHA1 credentials are emitted.
 import { createHmac } from 'node:crypto';
 

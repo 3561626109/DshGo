@@ -1,5 +1,5 @@
 // The host's program files on this computer (docs/design/agent-host.md): versions side
-// by side under ~/.dsh-go/host, named by what is in them, and which one to run.
+// by side under ~/.kacrai/host, named by what is in them, and which one to run.
 import { spawn } from 'node:child_process';
 import { createHash, randomUUID } from 'node:crypto';
 import { cp, mkdir, readdir, readFile, rename, rm, stat, writeFile } from 'node:fs/promises';
@@ -12,7 +12,7 @@ import { readAutostart, refreshAutostart, setAutostart } from './autostart.js';
 
 const PACKAGE = fileURLToPath(new URL('../../', import.meta.url));
 const PARTS = ['bin', 'lib', 'package.json'];
-export const PROGRAM_ROOT = process.env.DSH_GO_HOST_HOME?.trim() || join(homedir(), '.dsh-go', 'host');
+export const PROGRAM_ROOT = process.env.DSH_GO_HOST_HOME?.trim() || join(homedir(), '.kacrai', 'host');
 const stateFile = join(PROGRAM_ROOT, 'state.json');
 const versions = join(PROGRAM_ROOT, 'versions');
 export const RUNNER = join(PROGRAM_ROOT, 'run.mjs');
@@ -42,7 +42,7 @@ export async function contentHash(root = PACKAGE) {
   return hash.digest('hex').slice(0, 16);
 }
 
-const ask = (running, action) => callHost(running, '/dsh-go/v1/agent-host', { method: 'POST', body: JSON.stringify({ action }) });
+const ask = (running, action) => callHost(running, '/kacrai/v1/agent-host', { method: 'POST', body: JSON.stringify({ action }) });
 
 /** Puts [text] at [file] in one step, for whoever reads it meanwhile. */
 async function replace(file, text) {
@@ -79,7 +79,7 @@ async function refreshAutostartBounded(script) {
 async function publish(id, dataRoot) {
   const hash = await contentHash(), state = await readInstalled(), target = join(versions, hash);
   const present = name => stat(join(target, name)).then(info => info.isFile(), absent);
-  if (!await present('bin/dsh-go-agents.js') || !await present('lib/server.js') || !await present('package.json')) {
+  if (!await present('bin/kacrai-agents.js') || !await present('lib/server.js') || !await present('package.json')) {
     const copy = join(versions, `.${randomUUID()}`);
     try {
       for (const part of PARTS) await cp(join(PACKAGE, part), join(copy, part), { recursive: true });

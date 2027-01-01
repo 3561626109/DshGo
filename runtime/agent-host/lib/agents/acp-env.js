@@ -129,7 +129,7 @@ function opencodeDirectTarget(channel) {
 function ensureOpenCodeConfig(dataRoot, channel, gatewayEndpoint) {
   const dir = channelHomeDir(dataRoot, 'acp:opencode');
   mkdirSync(dir, { recursive: true, mode: 0o700 });
-  const providerId = `dsh-go-${channel.id}`;
+  const providerId = `kacrai-${channel.id}`;
   const isGateway = Boolean(gatewayEndpoint);
   const target = isGateway
     ? { npm: '@ai-sdk/openai-compatible', baseURL: gatewayEndpoint.v1Url }

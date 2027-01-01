@@ -28,10 +28,10 @@ void main() {
   Future<RemoteHost> findHost(String deviceId) async =>
       (await account.listHosts()).singleWhere((host) => host.id == deviceId);
 
-  test('agents-only host with harness.remote.v3 + dshgo.agents-only.v1 connects and exchanges Hive frames', () async {
+  test('agents-only host with harness.remote.v3 + kacrai.agents-only.v1 connects and exchanges Hive frames', () async {
     final host = await FakeRemoteHost.start(server, name: 'Agents Only Host', harnessVersion: null);
     addTearDown(host.close);
-    host.capabilities = ['harness.remote.v3', 'agent.backends.v1', 'dsh.go.agents.v1', 'dshgo.agents-only.v1'];
+    host.capabilities = ['harness.remote.v3', 'agent.backends.v1', 'dsh.go.agents.v1', 'kacrai.agents-only.v1'];
     host.describeHasDsh = false;
     host.describeGatewayId = 'gw-agents-only-1';
     host.readyFrame = (seq) => {

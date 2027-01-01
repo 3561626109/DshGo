@@ -153,7 +153,7 @@ extension _GameplayPackOperations on TavernEngine {
       });
     }
     return {
-      'dshgo': inspectDshgoExtension(manifest['dshgo'], present: manifest.containsKey('dshgo')).toJson(),
+      'kacrai': inspectDshgoExtension(manifest['kacrai'], present: manifest.containsKey('kacrai')).toJson(),
       'resources': resources,
     };
   }

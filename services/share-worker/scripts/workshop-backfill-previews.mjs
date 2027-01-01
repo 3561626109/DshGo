@@ -24,7 +24,7 @@
 //     --item companion-e0deac=./da-feiyu-small.png
 //
 //   # Apply via admin rework (requires WORKSHOP_ADMIN_KEY):
-//   WORKSHOP_ADMIN_KEY="$(cat ~/.config/keys/dshgo-share-admin.txt)" \
+//   WORKSHOP_ADMIN_KEY="$(cat ~/.config/keys/kacrai-share-admin.txt)" \
 //     node scripts/workshop-backfill-previews.mjs --apply \
 //     --origin https://go.chimneys.ai \
 //     --item companion-6b03fd=./xiao-feiyu.png \

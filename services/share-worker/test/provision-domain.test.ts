@@ -19,7 +19,7 @@ deny() { printf '%s\\n' 'unexpected curl invocation' >>"$FAKE_CURL_UNKNOWN"; exi
 path=\${4#"$CF_API"}
 printf '%s %s\\n' "$3" "$path" >>"$FAKE_CURL_LOG"
 # Stop at the first intended write, without deploying or mutating any state.
-if [[ "$3" == PUT && "$path" == "/accounts/$CF_ACCOUNT_ID/r2/buckets/dshgo-share/lifecycle" && $# == 10 && "$9" == --data ]]; then
+if [[ "$3" == PUT && "$path" == "/accounts/$CF_ACCOUNT_ID/r2/buckets/kacrai-share/lifecycle" && $# == 10 && "$9" == --data ]]; then
   printf '%s\\n' '{"success":false,"errors":[{"message":"mock lifecycle boundary"}]}'
   exit 0
 fi
@@ -31,7 +31,7 @@ case "$path" in
   "/zones/$CF_ACCOUNT_ID/workers/routes") file=routes.json ;;
   "/zones/$CF_ACCOUNT_ID/dns_records?name=go.chimneys.ai"|"/zones/$CF_ACCOUNT_ID/dns_records?name=s.chimneys.ai") file=empty.json ;;
   "/zones/$CF_ACCOUNT_ID/dns_records?name=*.chimneys.ai") file=wildcard.json ;;
-  "/accounts/$CF_ACCOUNT_ID/r2/buckets/dshgo-share") file=bucket.json ;;
+  "/accounts/$CF_ACCOUNT_ID/r2/buckets/kacrai-share") file=bucket.json ;;
   "/accounts/$CF_ACCOUNT_ID/storage/kv/namespaces?per_page=100"|"/accounts/$CF_ACCOUNT_ID/storage/kv/namespaces?per_page=100&page=1") file=kv.json ;;
   *) deny ;;
 esac
@@ -59,7 +59,7 @@ it.each(cases)('preserves domain ownership with $name', async scenario => {
     || paths.some(path => !isAbsolute(path) || !existsSync(path))) {
     throw new Error('bash, jq, cat, dirname and basename are required');
   }
-  const dir = mkdtempSync(join(tmpdir(), 'dshgo-provision-domain-'));
+  const dir = mkdtempSync(join(tmpdir(), 'kacrai-provision-domain-'));
   try {
     const bin = join(dir, 'bin'), responses = join(dir, 'responses');
     mkdirSync(bin); mkdirSync(responses);
@@ -73,13 +73,13 @@ it.each(cases)('preserves domain ownership with $name', async scenario => {
     const response = (name: string, result: unknown) =>
       writeFileSync(join(responses, name + '.json'), JSON.stringify({ success: true, result }));
     response('zone', [{ id: account, account: { id: account } }]);
-    response('scripts', scenario.workerExists ? [{ id: 'dshgo-share' }] : []);
-    response('domains', scenario.domains.map(hostname => ({ hostname, service: 'dshgo-share' })));
+    response('scripts', scenario.workerExists ? [{ id: 'kacrai-share' }] : []);
+    response('domains', scenario.domains.map(hostname => ({ hostname, service: 'kacrai-share' })));
     response('routes', []);
     response('empty', []);
     response('wildcard', []);
-    response('bucket', { name: 'dshgo-share' });
-    response('kv', [{ id: account, title: 'dshgo-share-quota' }]);
+    response('bucket', { name: 'kacrai-share' });
+    response('kv', [{ id: account, title: 'kacrai-share-quota' }]);
     const result = await new Promise<{ code: number | null; signal: string | null; stdout: string; stderr: string }>(done => {
       execFile(paths[0], ['--noprofile', '--norc', join(worker, 'scripts/provision.sh'), scenario.mode], {
         cwd: worker, timeout: 10_000, killSignal: 'SIGKILL', env: {
@@ -104,12 +104,12 @@ it.each(cases)('preserves domain ownership with $name', async scenario => {
       .toEqual(scenario.chosen ? [`domain: ${scenario.chosen}`] : []);
     const requests = readFileSync(join(dir, 'curl.log'), 'utf8').trim().split('\n');
     expect(requests.filter(request => !request.startsWith('GET ')), detail).toEqual(
-      scenario.write ? ['PUT /accounts/' + account + '/r2/buckets/dshgo-share/lifecycle'] : [],
+      scenario.write ? ['PUT /accounts/' + account + '/r2/buckets/kacrai-share/lifecycle'] : [],
     );
     if (scenario.mode === 'apply') {
       expect(result.stderr, detail).toContain(scenario.write
         ? 'setting lifecycle failed'
-        : "a Worker named dshgo-share already exists and isn't on go.chimneys.ai; not touching it");
+        : "a Worker named kacrai-share already exists and isn't on go.chimneys.ai; not touching it");
     }
   } finally {
     rmSync(dir, { recursive: true, force: true });

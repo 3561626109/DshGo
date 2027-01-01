@@ -9,7 +9,7 @@ with `tooling/build-apk.sh` first. Explicit multiple inputs must share a build n
 
 It also makes delta patches (tooling/apk_delta.py, docs/design/delta-update.md)
 from the arm64 APKs of the last --delta-from releases on GitHub (fetched with
-`gh`, kept in ~/.cache/dshgo-release/apk/, checked against their SHA256SUMS),
+`gh`, kept in ~/.cache/kacrai-release/apk/, checked against their SHA256SUMS),
 and keeps those under 60 % of the new APK: in dist/, SHA256SUMS and update.json's
 `patches`.
 
@@ -42,14 +42,14 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 FLAVORS = ("arm64", "x64")
 FLAVOR_ABI = {"arm64": "arm64-v8a", "x64": "x86_64"}
 CHANNEL_PACKAGES = {"release": "io.github.ccch1mneyyy.dsh_app", "run": "io.github.ccch1mneyyy.dsh_app.run"}
-CHANNEL_PREFIX = {"release": "dsh-go", "run": "dsh-run"}
-CHANNEL_TITLE = {"release": "DSH Go", "run": "DSH Run"}
-REPO = "ccch1mneyyy/dsh-go"
+CHANNEL_PREFIX = {"release": "kacrai", "run": "dsh-run"}
+CHANNEL_TITLE = {"release": "KacrAi", "run": "DSH Run"}
+REPO = "ccch1mneyyy/kacrai"
 VERSION_RE = re.compile(r"^(\d+\.\d+\.\d+(?:-[0-9A-Za-z.-]+)?)(?:\+(\d+))?$")
 BADGING_RE = re.compile(r"^package: .*?\bversionCode='(\d*)' versionName='([^']*)'", re.MULTILINE)
 PACKAGE_RE = re.compile(r"^package: .*?\bname='([^']*)'", re.MULTILINE)
-CACHE = pathlib.Path.home() / ".cache" / "dshgo-release" / "apk"
-RUN_CACHE = pathlib.Path.home() / ".cache" / "dshgo-release" / "run-apk"
+CACHE = pathlib.Path.home() / ".cache" / "kacrai-release" / "apk"
+RUN_CACHE = pathlib.Path.home() / ".cache" / "kacrai-release" / "run-apk"
 # A patch this big saves too little to be worth a second download path.
 PATCH_LIMIT = 0.6
 
@@ -179,7 +179,7 @@ def listed(sums: pathlib.Path, name: str) -> str | None:
 def published_apk(tag: str, cache: pathlib.Path) -> pathlib.Path:
     """[tag]'s arm64 APK from its GitHub release, kept in [cache], as the
     release's SHA256SUMS says it is."""
-    name = f"dsh-go-{tag.removeprefix('v')}-arm64.apk"
+    name = f"kacrai-{tag.removeprefix('v')}-arm64.apk"
     apk, sums = cache / tag / name, cache / tag / "SHA256SUMS"
     if not (apk.is_file() and listed(sums, name) == sha256(apk)):
         gh("release", "download", tag, "--pattern", name, "--pattern", "SHA256SUMS", "--dir", str(cache / tag), "--clobber")
@@ -211,7 +211,7 @@ def patch_from(
     name: str,
     out: pathlib.Path,
     *,
-    prefix: str = "dsh-go",
+    prefix: str = "kacrai",
     from_label: str | None = None,
 ) -> dict | None:
     """The patch from [old] (version X.Y.Z+N) to the arm64 APK [new] of
@@ -284,9 +284,9 @@ def macos_images(channel, paths):
     for path in paths:
         if channel != "release":
             raise ReleaseError("--desktop-macos is only supported for --channel release")
-        chip = re.match(r"dsh-go-macos-(arm64|x64)-.+\.dmg$", path.name)
+        chip = re.match(r"kacrai-macos-(arm64|x64)-.+\.dmg$", path.name)
         if not chip or not path.is_file():
-            raise ReleaseError(f"--desktop-macos expects an existing dsh-go-macos-<arm64|x64>-*.dmg: {path}")
+            raise ReleaseError(f"--desktop-macos expects an existing kacrai-macos-<arm64|x64>-*.dmg: {path}")
         key = f"macos-{chip.group(1)}"
         if key in images:
             raise ReleaseError(f"--desktop-macos names {key} twice")
@@ -313,7 +313,7 @@ def main() -> None:
         "--channel",
         choices=("release", "run"),
         default="release",
-        help="release (DSH Go, default) or run (standalone DSH Run preview track)",
+        help="release (KacrAi, default) or run (standalone DSH Run preview track)",
     )
     parser.add_argument(
         "--version",
@@ -350,7 +350,7 @@ def main() -> None:
         type=pathlib.Path,
         default=[],
         metavar="PATH",
-        help="dsh-go-macos-<arm64|x64>-*.dmg from build-desktop-macos.sh (once per chip), under assets['macos-<chip>']",
+        help="kacrai-macos-<arm64|x64>-*.dmg from build-desktop-macos.sh (once per chip), under assets['macos-<chip>']",
     )
     parser.add_argument(
         "apks",
@@ -506,7 +506,7 @@ def main() -> None:
         print(f"\nCF_TOKEN_FILE=<file> services/share-worker/scripts/publish-release.sh {args.out} --run")
     else:
         notes = f" --notes-file {args.notes}" if args.notes else ""
-        print(f"\ngh release create {tag} {args.out}/* --repo {REPO} --title 'DSH Go {name}'{notes}")
+        print(f"\ngh release create {tag} {args.out}/* --repo {REPO} --title 'KacrAi {name}'{notes}")
 
 
 if __name__ == "__main__":

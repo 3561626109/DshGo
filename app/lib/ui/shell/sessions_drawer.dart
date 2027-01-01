@@ -691,7 +691,7 @@ class DrawerSessionList extends ConsumerWidget {
         // drawer closes (maintainState) / desktop sidebar folds; never pass
         // an active chat's composer since the tile may be another session.
         unawaited(
-          runNativeAction(context, ref, action, scope: DshGoScope(sessionId: s.sessionId), onReveal: onClose),
+          runNativeAction(context, ref, action, scope: KacrAiScope(sessionId: s.sessionId), onReveal: onClose),
         );
       }
       return;

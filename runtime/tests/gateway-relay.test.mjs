@@ -1,6 +1,6 @@
-// End-to-end tests for `dsh-go-relay/1` client, Gateway relay integration, cross-WAN two-computer
-// Hive over relay, token auth, and `dsh-go-agents` CLI pairing/relay commands. Uses a minimal
-// in-process RFC 6455 relay server implementing the exact `dsh-go-relay/1` protocol.
+// End-to-end tests for `kacrai-relay/1` client, Gateway relay integration, cross-WAN two-computer
+// Hive over relay, token auth, and `kacrai-agents` CLI pairing/relay commands. Uses a minimal
+// in-process RFC 6455 relay server implementing the exact `kacrai-relay/1` protocol.
 import assert from 'node:assert/strict';
 import { execFile } from 'node:child_process';
 import { createHash, createHmac, randomBytes, timingSafeEqual } from 'node:crypto';
@@ -18,7 +18,7 @@ import { computeRelayProof, dialRelay, normalizeRelayUrl, relayKeyHash } from '.
 import { startAgentHost } from '../agent-host/lib/server.js';
 
 const execFileAsync = promisify(execFile);
-const CLI = fileURLToPath(new URL('../agent-host/bin/dsh-go-agents.js', import.meta.url));
+const CLI = fileURLToPath(new URL('../agent-host/bin/kacrai-agents.js', import.meta.url));
 const TIMEOUT = { timeout: 45_000 };
 
 const home = mkdtempSync(join(tmpdir(), 'gw-relay-home-'));
@@ -57,7 +57,7 @@ async function until(check, ms = 10_000) {
   }
 }
 
-// ── minimal RFC 6455 + dsh-go-relay/1 test server ────────────────────────────
+// ── minimal RFC 6455 + kacrai-relay/1 test server ────────────────────────────
 
 function wsFrame(opcode, payload) {
   const body = Buffer.isBuffer(payload) ? payload : Buffer.from(payload);
@@ -191,7 +191,7 @@ async function startTestRelay(undo, { token = null, basePath = '', heartbeatMs =
     const url = new URL(req.url, 'http://127.0.0.1');
     if (url.pathname === `${basePath}/healthz`) {
       res.writeHead(200, { 'content-type': 'application/json', 'cache-control': 'no-store' });
-      res.end(JSON.stringify({ ok: true, protocol: 'dsh-go-relay/1' }));
+      res.end(JSON.stringify({ ok: true, protocol: 'kacrai-relay/1' }));
       return;
     }
     res.writeHead(404);
@@ -240,7 +240,7 @@ async function startTestRelay(undo, { token = null, basePath = '', heartbeatMs =
           const eph = generateKey();
           const shared = dh(eph.privateKey, pubBuf);
           expectedProof = createHmac('sha256', shared)
-            .update(`dsh-go-relay/1:register:${nonce}:${msg.publicKey}`)
+            .update(`kacrai-relay/1:register:${nonce}:${msg.publicKey}`)
             .digest('base64url');
           step = 'prove';
           ws.sendText({ type: 'challenge', nonce, serverPublicKey: eph.publicKey.toString('base64url') });
@@ -394,8 +394,8 @@ async function startHost(undo, { dataRoot, name = 'host', gateway, dsh } = {}) {
     token,
     url,
     api,
-    state: () => api('/dsh-go/v1/gateway'),
-    post: body => api('/dsh-go/v1/gateway', body),
+    state: () => api('/kacrai/v1/gateway'),
+    post: body => api('/kacrai/v1/gateway', body),
   };
 }
 
@@ -470,7 +470,7 @@ test('relay: relayKeyHash, computeRelayProof and parseLink handle valid and inva
     publicKey: pubStr,
   });
   const expected = createHmac('sha256', dh(server.privateKey, host.publicKey))
-    .update(`dsh-go-relay/1:register:${nonce}:${pubStr}`)
+    .update(`kacrai-relay/1:register:${nonce}:${pubStr}`)
     .digest('base64url');
   assert.equal(proof, expected);
   // All-zero low-order X25519 public key must be rejected.
@@ -481,18 +481,18 @@ test('relay: relayKeyHash, computeRelayProof and parseLink handle valid and inva
     publicKey: pubStr,
   }));
 
-  const lanOnly = parseLink(`dshgo://pair?v=1&k=${pubStr}&s=sec&n=Desk&a=127.0.0.1:47200`);
+  const lanOnly = parseLink(`kacrai://pair?v=1&k=${pubStr}&s=sec&n=Desk&a=127.0.0.1:47200`);
   assert.deepEqual(lanOnly, { publicKey: pubStr, secret: 'sec', name: 'Desk', addresses: ['127.0.0.1:47200'], relay: null });
 
-  const relayOnly = parseLink(`dshgo://pair?v=1&k=${pubStr}&s=sec&n=Desk&a=&r=${encodeURIComponent('wss://relay.example.com/r/')}`);
+  const relayOnly = parseLink(`kacrai://pair?v=1&k=${pubStr}&s=sec&n=Desk&a=&r=${encodeURIComponent('wss://relay.example.com/r/')}`);
   assert.deepEqual(relayOnly, { publicKey: pubStr, secret: 'sec', name: 'Desk', addresses: [], relay: 'https://relay.example.com/r' });
 
-  const noAddrParam = parseLink(`dshgo://pair?v=1&k=${pubStr}&s=sec&r=${encodeURIComponent('https://relay.example.com')}`);
+  const noAddrParam = parseLink(`kacrai://pair?v=1&k=${pubStr}&s=sec&r=${encodeURIComponent('https://relay.example.com')}`);
   assert.deepEqual(noAddrParam.addresses, []);
   assert.equal(noAddrParam.relay, 'https://relay.example.com');
 
-  assert.throws(() => parseLink(`dshgo://pair?v=1&k=${pubStr}&s=sec&a=`), { code: 'bad-link' });
-  assert.throws(() => parseLink(`dshgo://pair?v=1&k=${pubStr}&s=sec&r=${encodeURIComponent('http://public.example.com')}`), { code: 'bad-link' });
+  assert.throws(() => parseLink(`kacrai://pair?v=1&k=${pubStr}&s=sec&a=`), { code: 'bad-link' });
+  assert.throws(() => parseLink(`kacrai://pair?v=1&k=${pubStr}&s=sec&r=${encodeURIComponent('http://public.example.com')}`), { code: 'bad-link' });
 });
 
 // ── host registration, pairing over relay, streams, and path tracking ────────
@@ -543,14 +543,14 @@ test('relay: host registers via X25519 challenge-response, embeds &r= in pair(),
     [{ id: phoneId, name: 'Phone', kind: 'app', online: true, path: 'relay' }],
   );
 
-  // Open `agents` stream and send a real HTTP GET /dsh-go/v1/gateway through the relay!
+  // Open `agents` stream and send a real HTTP GET /kacrai/v1/gateway through the relay!
   const httpStream = dialed.wire.open('agents');
   const httpResponse = await new Promise((resolve, reject) => {
     const chunks = [];
     httpStream.on('data', chunk => chunks.push(chunk));
     httpStream.on('end', () => resolve(Buffer.concat(chunks).toString('utf8')));
     httpStream.on('error', reject);
-    httpStream.end(`GET /dsh-go/v1/gateway HTTP/1.1\r\nHost: 127.0.0.1\r\nAuthorization: Bearer ${dialed.reply.token}\r\nConnection: close\r\n\r\n`);
+    httpStream.end(`GET /kacrai/v1/gateway HTTP/1.1\r\nHost: 127.0.0.1\r\nAuthorization: Bearer ${dialed.reply.token}\r\nConnection: close\r\n\r\n`);
   });
   assert.match(httpResponse, /^HTTP\/1\.1 200 OK/);
   const body = JSON.parse(httpResponse.split('\r\n\r\n')[1]);
@@ -799,7 +799,7 @@ test('relay: CLI pair, join, relay and devices commands talk to running host and
   assert.equal(parseLink(pairState.pairing.link).relay, relay.url);
 
   const pairTextOut = await runCli(['pair', '--data', a.root]);
-  assert.match(pairTextOut.stdout, /^link: dshgo:\/\/pair\?/m);
+  assert.match(pairTextOut.stdout, /^link: kacrai:\/\/pair\?/m);
   assert.match(pairTextOut.stdout, /^expires: /m);
   assert.match(pairTextOut.stdout, /^relay: connected /m);
 

@@ -7,7 +7,7 @@
 import 'dart:convert';
 
 import 'package:dsh_client/dsh_client.dart'
-    show CustomMcpServer, DshGoApi, DshRemoteException, PluginConfigBridgeApi, PluginConfigEntryDetail, SettingsOp;
+    show CustomMcpServer, KacrAiApi, DshRemoteException, PluginConfigBridgeApi, PluginConfigEntryDetail, SettingsOp;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -36,7 +36,7 @@ typedef McpServerRowApi = ({
 /// reach the bridge's routes (a relayed one).
 final mcpServerRowApiProvider = Provider<McpServerRowApi?>((ref) {
   final client = ref.watch(activeConnectionProvider).value?.client;
-  if (client == null || !client.canReachDshGo) return null;
+  if (client == null || !client.canReachKacrAi) return null;
   return (
     read: client.readPluginConfig,
     write: (id, revision, ops) => client.writePluginConfig(id, revision: revision, ops: ops),

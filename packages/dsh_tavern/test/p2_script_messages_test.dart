@@ -275,7 +275,7 @@ void main() {
           'vendor': {'must': 'survive the write'},
           'extra': {
             'foreign': ['selected'],
-            'dshgo': {
+            'kacrai': {
               'inspection': {'foreignEvidence': 'retain'},
             },
           },
@@ -469,14 +469,14 @@ void main() {
     for (final forbidden in <ScriptJson>[
       {
         'extra': {
-          'dshgo': {'tavernState': {}},
+          'kacrai': {'tavernState': {}},
         },
       },
       {
         'swipesInfo': [
           {
             'extra': {
-              'dshgo': {'branchName': 'bypass'},
+              'kacrai': {'branchName': 'bypass'},
             },
           },
         ],
@@ -565,7 +565,7 @@ void main() {
     final expectedIds = <String?>[null, character, null, null];
     expect((await h.engine.path(chat)).map((message) => message.role), expectedRoles);
     expect((await h.engine.path(chat)).map((message) => message.speakerCharacterId), expectedIds);
-    ScriptJson own(Object? extra) => scriptMap(scriptMap(scriptMap(extra)['dshgo'])['chatJsonl']);
+    ScriptJson own(Object? extra) => scriptMap(scriptMap(scriptMap(extra)['kacrai'])['chatJsonl']);
     void checkWire(List<TavernChatFile> files) {
       final document = StChatDocument.decode(files.first.fileName, files.first.bytes);
       final row = document.messages.singleWhere((message) => message['mes'] == 'ACTOR-1');
@@ -1090,7 +1090,7 @@ void main() {
     final beforeFile = (await h.engine.exportChat(chat)).first;
     final beforeDocument = StChatDocument.decode(beforeFile.fileName, beforeFile.bytes);
     final beforeState = scriptMap(
-      scriptMap(scriptMap(beforeDocument.messages.single['extra'])['dshgo'])['tavernState'],
+      scriptMap(scriptMap(beforeDocument.messages.single['extra'])['kacrai'])['tavernState'],
     );
     await h.bridge.setChatMessages(context.id, [
       TavernScriptMessagePatch(
@@ -1111,7 +1111,7 @@ void main() {
     expect(
       page.swipes.map((swipe) => swipe.data),
       everyElement({
-        'dshgo': {'count': 5},
+        'kacrai': {'count': 5},
         'stat_data': {'hp': 7},
       }),
     );
@@ -1120,19 +1120,19 @@ void main() {
     expect(await h.engine.inspectTurn(chat, nodeId: page.ref.nodeId), isNull);
     final afterFile = (await h.engine.exportChat(chat)).first;
     final afterDocument = StChatDocument.decode(afterFile.fileName, afterFile.bytes);
-    final afterState = scriptMap(scriptMap(scriptMap(afterDocument.messages.single['extra'])['dshgo'])['tavernState']);
+    final afterState = scriptMap(scriptMap(scriptMap(afterDocument.messages.single['extra'])['kacrai'])['tavernState']);
     expect(afterState, beforeState);
     final updated = await h.bridge.replaceVariables(context.id, scriptMessage, {
       ...page.data!,
-      'dshgo': {'count': 999},
+      'kacrai': {'count': 999},
     });
-    expect(updated.value['dshgo'], {'count': 10});
+    expect(updated.value['kacrai'], {'count': 10});
     expect(updated.stateEdit!.snapshot.effects, isEmpty);
-    expect((await _data(h, context.id, original))['dshgo'], {'count': 5});
+    expect((await _data(h, context.id, original))['kacrai'], {'count': 5});
     await h.reopen();
     final fresh = await h.context(chat, characterId: character);
-    expect((await h.bridge.getVariables(fresh.id, scriptMessage)).value['dshgo'], {'count': 10});
-    expect((await _data(h, fresh.id, original))['dshgo'], {'count': 5});
+    expect((await h.bridge.getVariables(fresh.id, scriptMessage)).value['kacrai'], {'count': 10});
+    expect((await _data(h, fresh.id, original))['kacrai'], {'count': 5});
     h.expectNoGeneration();
   });
 
@@ -1231,7 +1231,7 @@ void main() {
 
 ScriptJson _privateExtra(ScriptFixture h, TavernScriptMessageRef ref) => h.inspect((db) {
   final row = db.select('SELECT extra FROM nodes WHERE id = ?', [ref.nodeId]).single;
-  return scriptMap(scriptMap(jsonDecode(row['extra'] as String))['dshgo']);
+  return scriptMap(scriptMap(jsonDecode(row['extra'] as String))['kacrai']);
 });
 
 Future<ScriptJson> _data(ScriptFixture h, String contextId, TavernScriptMessageRef ref) async =>

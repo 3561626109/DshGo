@@ -96,5 +96,16 @@
   "channelPairAdd": "Добавить",
   "channelPairValue": "значение",
   "channelUsers": "Включить для агентов",
-  "channelUsersNote": "Новые чаты включённых агентов пойдут через этот канал; через шлюз его смогут использовать и агенты с другим протоколом."
+  "channelUsersNote": "Новые чаты включённых агентов пойдут через этот канал; через шлюз его смогут использовать и агенты с другим протоколом.",
+  "kacrRelaySection": "Шлюзы",
+  "kacrRelayTitle": "Рели Kacr",
+  "kacrRelayHint": "Kacr (рели Deep1214)",
+  "kacrRelaySite": "Сайт",
+  "kacrRelayDocs": "Описание",
+  "kacrRelayApi": "API-адрес",
+  "kacrRelayMethod": "Метод",
+  "kacrRelayServer": "Сервер",
+  "kacrRelayCopy": "Копировать",
+  "channelModelSwitch": "Смена модели",
+  "channelModelSwitchEmpty": "У канала ещё нет моделей — откройте правку и загрузите или впишите их"
 }

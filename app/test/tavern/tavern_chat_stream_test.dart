@@ -120,7 +120,7 @@ class _MvuChat extends _Counted {
 
   @override
   Future<Uint8List> exportCard(String characterId, {TavernCardFormat format = TavernCardFormat.png}) async =>
-      Uint8List.fromList(utf8.encode('{"data":{"extensions":{"dshgo":{"mvu":{"enabled":true}}}}}'));
+      Uint8List.fromList(utf8.encode('{"data":{"extensions":{"kacrai":{"mvu":{"enabled":true}}}}}'));
 
   @override
   Stream<TavernEvent> send(String chatId, String text) {

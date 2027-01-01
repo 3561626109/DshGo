@@ -25,7 +25,7 @@ void main() {
           characterId: 'host-character',
           card: const {
             'extensions': {
-              'dshgo': {
+              'kacrai': {
                 'mvu': {'enabled': true},
               },
             },

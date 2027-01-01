@@ -3,7 +3,7 @@
 // - B2: WslScanner fast mode skips reg.exe; run.mjs does not block spawn on OS env probes
 // - B3: run.mjs honors stop file before RESTART/delay and wakes promptly during retry sleep;
 //       hub.busy() guards installs; hub.dispose() bounds stuck probes; server.close() drops keep-alive sockets
-// - B4: claimHost runs before Gateway creates identity.json; GET /dsh-go/v1/dsh caps cold --version wait;
+// - B4: claimHost runs before Gateway creates identity.json; GET /kacrai/v1/dsh caps cold --version wait;
 //       refreshAutostart stays bounded when OS login-item tooling hangs
 import assert from 'node:assert/strict';
 import childProcess, { execFile } from 'node:child_process';
@@ -213,7 +213,7 @@ test('B3: run.mjs exits immediately when stop file appears before RESTART or dur
   writeFileSync(join(root, 'state.json'), JSON.stringify({ current: { id: '1', hash: 'v1' } }));
 
   // Case 1: child writes `stop` and exits RESTART (75); runner must NOT respawn.
-  writeFileSync(join(versionDir, 'dsh-go-agents.js'), `
+  writeFileSync(join(versionDir, 'kacrai-agents.js'), `
     const fs = require('node:fs');
     const path = require('node:path');
     fs.appendFileSync(${JSON.stringify(countFile)}, 'restart\\n');
@@ -225,7 +225,7 @@ test('B3: run.mjs exits immediately when stop file appears before RESTART or dur
 
   // Case 2: child crashes (exit 1); runner enters retry backoff and stop file wakes it well before 1s+2s backoff finishes.
   writeFileSync(countFile, '');
-  writeFileSync(join(versionDir, 'dsh-go-agents.js'), `
+  writeFileSync(join(versionDir, 'kacrai-agents.js'), `
     const fs = require('node:fs');
     fs.appendFileSync(${JSON.stringify(countFile)}, 'crash\\n');
     process.exit(1);
@@ -283,7 +283,7 @@ test('B3: server.close() finishes promptly even with an idle HTTP keep-alive soc
   const url = new URL(host.url);
   const token = url.searchParams.get('token');
   await new Promise((resolve, reject) => {
-    const req = httpRequest(new URL('/dsh-go/v1/agent-host?ping=1', url), {
+    const req = httpRequest(new URL('/kacrai/v1/agent-host?ping=1', url), {
       headers: { authorization: `Bearer ${token}`, connection: 'keep-alive' },
     }, res => {
       res.resume();
@@ -350,7 +350,7 @@ test('B4: duplicate host failing claimHost does not create gateway identity.json
   assert.equal(existsSync(join(dataRoot, 'gateway', 'identity.json')), false, 'duplicate host must not run Gateway side effects before claimHost');
 });
 
-test('B4: GET /dsh-go/v1/dsh caps slow cold --version probe while keeping it warm for subsequent status', { timeout: 15_000 }, async t => {
+test('B4: GET /kacrai/v1/dsh caps slow cold --version probe while keeping it warm for subsequent status', { timeout: 15_000 }, async t => {
   const root = makeDir(t);
   const bin = join(root, 'bin');
   mkdirSync(bin, { recursive: true });
@@ -375,7 +375,7 @@ test('B4: GET /dsh-go/v1/dsh caps slow cold --version probe while keeping it war
 
   const url = new URL(host.url);
   const started = Date.now();
-  const res = await fetch(`${url.origin}/dsh-go/v1/dsh`, {
+  const res = await fetch(`${url.origin}/kacrai/v1/dsh`, {
     headers: { authorization: `Bearer ${url.searchParams.get('token')}` },
   });
   const body = await res.json();
@@ -383,7 +383,7 @@ test('B4: GET /dsh-go/v1/dsh caps slow cold --version probe while keeping it war
   assert.equal(res.status, 200);
   assert.equal(body.installed, true);
   assert.equal(body.version, null);
-  assert.ok(elapsed < 2_800, `cold GET /dsh-go/v1/dsh should cap version probe, took ${elapsed}ms`);
+  assert.ok(elapsed < 2_800, `cold GET /kacrai/v1/dsh should cap version probe, took ${elapsed}ms`);
 
   // The pending probe continues and populates cache for the next call.
   const full = await host.dsh.status();

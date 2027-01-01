@@ -5,7 +5,7 @@ import 'package:dsh_client/dsh_client.dart';
 import 'package:test/test.dart';
 
 void main() {
-  test('agentHostPing sends ?ping=1 on /dsh-go/v1/agent-host and throws on HTTP error', () async {
+  test('agentHostPing sends ?ping=1 on /kacrai/v1/agent-host and throws on HTTP error', () async {
     final seen = <Uri>[];
     var status = 200;
     String? other;
@@ -32,7 +32,7 @@ void main() {
     addTearDown(connection.close);
 
     await connection.agentHostPing();
-    expect(seen.single.path, '/dsh-go/v1/agent-host');
+    expect(seen.single.path, '/kacrai/v1/agent-host');
     expect(seen.single.queryParameters, {'ping': '1'});
 
     for (other in ['<html>Welcome</html>', '{}', '{"v":"1","version":"1"}', '{"v":1,"version":1}']) {
@@ -56,7 +56,7 @@ void main() {
       port: 47120,
       addresses: const ['192.168.1.8:47120'],
       firewall: firewall,
-      pairing: GatewayPairing(link: 'dshgo://pair?v=1', expires: t2),
+      pairing: GatewayPairing(link: 'kacrai://pair?v=1', expires: t2),
       devices: [
         GatewayDevice(
           id: 'p1',

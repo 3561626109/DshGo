@@ -1,12 +1,12 @@
 #!/usr/bin/env bash
 # Installs or removes the Freedesktop desktop launcher and icon for an unpacked
-# DSH Go Linux bundle.
+# KacrAi Linux bundle.
 #
 #   ./install-linux.sh
 #   ./install-linux.sh --uninstall
 set -euo pipefail
 
-APP_ID="io.github.ccch1mneyyy.dsh_go"
+APP_ID="io.github.ccch1mneyyy.kacrai"
 
 usage() { sed -n '2,6p' "${BASH_SOURCE[0]}" | sed 's/^# \{0,1\}//'; }
 die() { printf 'install-linux: %s\n' "$*" >&2; exit 1; }
@@ -47,9 +47,9 @@ fi
 BUNDLE_DIR=$(CDPATH= cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)
 [[ "$BUNDLE_DIR" != *$'\n'* && "$BUNDLE_DIR" != *$'\r'* ]] || die "bundle path cannot contain newlines"
 
-BIN_PATH="$BUNDLE_DIR/dsh_go"
+BIN_PATH="$BUNDLE_DIR/kacrai"
 ICON_SRC="$BUNDLE_DIR/data/flutter_assets/desktop/app_icon.png"
-DESKTOP_SRC="$BUNDLE_DIR/dsh-go.desktop"
+DESKTOP_SRC="$BUNDLE_DIR/kacrai.desktop"
 
 [[ -x "$BIN_PATH" ]] || die "missing executable: $BIN_PATH"
 [[ -f "$ICON_SRC" ]] || die "missing icon: $ICON_SRC"

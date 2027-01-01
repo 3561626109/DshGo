@@ -10,7 +10,7 @@ const usage = 'usage: node scripts/e2e.mjs <base-url> [--admin-key-file <file>]\
 let root: string;
 
 // Keep platform temp-directory symlinks separate from URL-encoding coverage.
-beforeEach(() => { root = realpathSync(mkdtempSync(join(tmpdir(), 'dshgo-e2e-cli-'))); });
+beforeEach(() => { root = realpathSync(mkdtempSync(join(tmpdir(), 'kacrai-e2e-cli-'))); });
 afterEach(() => { rmSync(root, { recursive: true, force: true }); });
 
 it.each(['plain', 'with space', '鲸屿'])('reports missing arguments when run from %s', directory => {

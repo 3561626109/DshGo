@@ -2,7 +2,7 @@
 // stream, drawn by the plugin view renderer, always under the plugin's name
 // (署名外框). Taps on its controls go back to the plugin and their data effects land here.
 
-import 'package:dsh_client/dsh_client.dart' show DshGoScope;
+import 'package:dsh_client/dsh_client.dart' show KacrAiScope;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -32,7 +32,7 @@ class NativePanelView extends ConsumerWidget {
 
   NativeSurfaceKey get surfaceKey => nativePanelKey(
     panel,
-    backend == 'dsh' ? DshGoScope(sessionId: sessionId) : DshGoScope(sessionId: sessionId, backend: backend),
+    backend == 'dsh' ? KacrAiScope(sessionId: sessionId) : KacrAiScope(sessionId: sessionId, backend: backend),
   );
 
   @override

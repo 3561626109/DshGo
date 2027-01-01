@@ -3,7 +3,7 @@
 // top of the dock deck so built-in `ActivityStrip` / `TodoDock` / `GoalDock`
 // keep front-card priority. Shared by DSH and external-agent chat screens.
 
-import 'package:dsh_client/dsh_client.dart' show DshGoScope;
+import 'package:dsh_client/dsh_client.dart' show KacrAiScope;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -102,7 +102,7 @@ class _NativeDockCardState extends ConsumerState<_NativeDockCard> {
     package: widget.dock.package,
     surface: NativeSurface.composerDocks,
     id: widget.dock.id,
-    scope: DshGoScope(sessionId: widget.sessionId, backend: widget.backend),
+    scope: KacrAiScope(sessionId: widget.sessionId, backend: widget.backend),
     live: widget.dock.live,
   );
 

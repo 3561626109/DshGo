@@ -2,7 +2,7 @@
 // backed by a singleton SQLite Durable Object (WhaleIslandRegistry).
 //
 //   POST /api/island/claim   verify GitHub Bearer token + 204 star on
-//                            ccch1mneyyy/dsh-go, then atomically claim or
+//                            ccch1mneyyy/kacrai, then atomically claim or
 //                            return the user's permanent numbered island,
 //                            attested for the requested fishId
 //   GET  /api/island/stats   public count of claimed islands (no PII)
@@ -24,7 +24,7 @@ export const MAX_DNA_ATTEMPTS = 64;
 
 const GITHUB_API_ORIGIN = 'https://api.github.com';
 const GITHUB_TIMEOUT_MS = 10_000;
-const GITHUB_USER_AGENT = 'dshgo-share (+https://go.chimneys.ai)';
+const GITHUB_USER_AGENT = 'kacrai-share (+https://go.chimneys.ai)';
 const BEARER_RE = /^Bearer\s+([A-Za-z0-9_.-]{1,255})$/i;
 
 export type GitHubFetch = (input: string, init?: RequestInit) => Promise<Response>;
@@ -96,7 +96,7 @@ function cancelBody(response: Response): void {
 }
 
 /** Verifies the GitHub OAuth token and confirms the user has starred
- *  `ccch1mneyyy/dsh-go` (HTTP 204). Never logs or echoes the token. */
+ *  `ccch1mneyyy/kacrai` (HTTP 204). Never logs or echoes the token. */
 export async function verifyGitHubStargazer(
   token: string,
   fetcher: GitHubFetch = (input, init) => fetch(input, init),

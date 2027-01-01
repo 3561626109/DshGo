@@ -20,9 +20,9 @@
     "Magic Context"
   ],
   "screenshots": [
-    "https://raw.githubusercontent.com/elvisw/dsh-plugin-magic-context/v0.18.0/docs/img/dsh-go-context.zh.png",
-    "https://raw.githubusercontent.com/elvisw/dsh-plugin-magic-context/v0.18.0/docs/img/dsh-go-embedding.zh.png",
-    "https://raw.githubusercontent.com/elvisw/dsh-plugin-magic-context/v0.18.0/docs/img/dsh-go-config.zh.png"
+    "https://raw.githubusercontent.com/elvisw/dsh-plugin-magic-context/v0.18.0/docs/img/kacrai-context.zh.png",
+    "https://raw.githubusercontent.com/elvisw/dsh-plugin-magic-context/v0.18.0/docs/img/kacrai-embedding.zh.png",
+    "https://raw.githubusercontent.com/elvisw/dsh-plugin-magic-context/v0.18.0/docs/img/kacrai-config.zh.png"
   ],
   "homepage": "https://github.com/elvisw/dsh-plugin-magic-context"
 }

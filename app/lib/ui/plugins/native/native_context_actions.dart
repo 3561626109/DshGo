@@ -1,12 +1,12 @@
 // Context-bound native plugin seams for NA v1.5:
 // - `overview.cards`: compact, error-isolated declarative cards inside conversation overview;
 // - `files.actions`, `artifacts.actions`, `diff.actions`: context-menu groups with extension
-//   filtering, extended `DshGoScope` (`path`/`artifactId`/`hunk`/`backend`), and bounded diff
+//   filtering, extended `KacrAiScope` (`path`/`artifactId`/`hunk`/`backend`), and bounded diff
 //   context (<= 16 KiB UTF-8) for plugins declaring `wants: ["diff"]`.
 
 import 'dart:async';
 
-import 'package:dsh_client/dsh_client.dart' show DshGoScope;
+import 'package:dsh_client/dsh_client.dart' show KacrAiScope;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -55,7 +55,7 @@ List<NativeAction> filterNativeActionsForPath(
     if (isDirectory ? action.extensions.isEmpty : action.matchesExtension(path)) action,
 ];
 
-/// Compact hunk locator for `DshGoScope.hunk` (`oldStart:oldCount,newStart:newCount`).
+/// Compact hunk locator for `KacrAiScope.hunk` (`oldStart:oldCount,newStart:newCount`).
 String nativeDiffHunkScope(DiffHunk hunk, {int? index}) {
   if (hunk.oldStart != null || hunk.newStart != null) {
     final oldStart = hunk.oldCount == 0 ? 0 : (hunk.oldStart ?? 1);
@@ -98,7 +98,7 @@ String nativeDiffHunkPatch(FileChange file, DiffHunk hunk) {
 }
 
 /// Surface key for one `overview.cards` instance in [scope].
-NativeSurfaceKey nativeOverviewCardKey(NativeOverviewCard card, DshGoScope scope) => NativeSurfaceKey(
+NativeSurfaceKey nativeOverviewCardKey(NativeOverviewCard card, KacrAiScope scope) => NativeSurfaceKey(
   package: card.package,
   surface: NativeSurface.overviewCards,
   id: card.id,
@@ -150,7 +150,7 @@ class _NativeOverviewCardTile extends ConsumerWidget {
   final String backend;
 
   NativeSurfaceKey get surfaceKey =>
-      nativeOverviewCardKey(card, DshGoScope(sessionId: sessionId, backend: backend));
+      nativeOverviewCardKey(card, KacrAiScope(sessionId: sessionId, backend: backend));
 
   @override
   Widget build(BuildContext context, WidgetRef ref) {
@@ -289,7 +289,7 @@ class NativeContextActionGroups extends ConsumerWidget {
   });
 
   final NativeSurface surface;
-  final DshGoScope scope;
+  final KacrAiScope scope;
   final String pathForFilter;
   final BuildContext hostContext;
   final WidgetRef hostRef;
@@ -384,7 +384,7 @@ Future<void> showNativeDiffActionsSheet(
   String? sessionId,
   String backend = 'dsh',
 }) {
-  final scope = DshGoScope(
+  final scope = KacrAiScope(
     sessionId: sessionId,
     path: file.path,
     hunk: hunk == null ? null : nativeDiffHunkScope(hunk, index: hunkIndex),

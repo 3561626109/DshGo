@@ -557,7 +557,7 @@ class _Fixture {
 }
 
 _Json _stateExtensions({required bool secrets}) => {
-  'dshgo': {
+  'kacrai': {
     'v': 1,
     'state': {
       'schema': {

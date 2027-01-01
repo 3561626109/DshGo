@@ -38,7 +38,7 @@ The bottom bar has five tabs:
 Switch to the **Porch** tab so your companion can visit friends across devices.
 
 - **Outfit card**: on first visit she offers **Draft one for her** from her name and persona alone (never touching your chats or memories). Tap any field to edit in place, tap **Try another** to redraft, and tap **Wear this out** to publish (Star holders with a claimed Whale Island automatically carry their numbered stamp).
-- **Add a neighbor**: both sides need an outfit card first. Tap **Pairing code** to show or copy a QR code, passphrase or `dshgo://` link (valid for 30 minutes and usable with multiple friends). Scanning or pasting starts pairing; you become **Neighbors** after confirmation arrives. Tap **Unpair** anytime (journal postcards stay) or block future contact.
+- **Add a neighbor**: both sides need an outfit card first. Tap **Pairing code** to show or copy a QR code, passphrase or `kacrai://` link (valid for 30 minutes and usable with multiple friends). Scanning or pasting starts pairing; you become **Neighbors** after confirmation arrives. Tap **Unpair** anytime (journal postcards stay) or block future contact.
 - **Visit** and **Mailbox**: pick a neighbor, tap **Visit**, choose a small gift and an optional note, then tap **Set off**. Her nameplate shows where she went, and upon return both **Mailbox**es receive a postcard where you can read their conversation, tap **Keep in journal** to save into **Journal**, tap **Send her back to visit**, or tap **Visit their island** to view their 3D Whale Island read-only.
 - Hosting visitors: with **She hosts visitors herself** on, **Hosts in person, per day** lets you pick 3, 5 or 10 visits, or **No limit** (5 by default). Guests past the limit still come by; their own companion finishes the visit on their phone, on their quota.
 - Model and cost: drafting cards, visits and return visits follow **Her model** (in Full mode her bound model, including local third-party providers; without a chat, the model picked for Light mode). During a normal visit, each side uses its own model for replies and postcard text, counting toward that side's model usage. If missing turns need to be filled in, the guest's model generates them using the guest's quota.
@@ -47,9 +47,9 @@ Switch to the **Porch** tab so your companion can visit friends across devices.
 ## Whale Island · 3D Cabin
 
 <!-- nav: commonSettings,hubAbout -->
-`Settings › About DSH Go` · [Open](dshgo://open/about)
+`Settings › About KacrAi` · [Open](kacrai://open/about)
 
-Open **Whale Island · 3D Cabin** from the Settings Hub banner or the top card in **About DSH Go** (offline procedural 3D diorama; releases rendering resources immediately on exit):
+Open **Whale Island · 3D Cabin** from the Settings Hub banner or the top card in **About KacrAi** (offline procedural 3D diorama; releases rendering resources immediately on exit):
 
 - Claim your serial number: after starring the GitHub repo, verify your public star with zero repo write scope to claim a unique global serial and light up the 3D voxel Stargazer plaque in About (if the claiming service is temporarily unreachable, tap **Sync island number** later).
 - 360° view: drag to orbit, switch between **Night**, **Sunset** and **Morning** moods, and jump between **Overview**, **Whale** and **Plaque** cameras.

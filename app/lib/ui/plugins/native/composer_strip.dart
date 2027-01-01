@@ -5,7 +5,7 @@
 
 import 'dart:async';
 
-import 'package:dsh_client/dsh_client.dart' show DshGoScope;
+import 'package:dsh_client/dsh_client.dart' show KacrAiScope;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -239,7 +239,7 @@ class _ComposerStripSlotState extends ConsumerState<ComposerStripSlot> with Widg
           package: strip.package,
           surface: NativeSurface.composerStrip,
           id: strip.id,
-          scope: DshGoScope(sessionId: widget.sessionId),
+          scope: KacrAiScope(sessionId: widget.sessionId),
         ),
       );
     }
@@ -248,7 +248,7 @@ class _ComposerStripSlotState extends ConsumerState<ComposerStripSlot> with Widg
   @override
   Widget build(BuildContext context) {
     final strips = ref.watch(nativeStripsProvider).take(StripMetrics.live).toList();
-    final scope = DshGoScope(sessionId: widget.sessionId);
+    final scope = KacrAiScope(sessionId: widget.sessionId);
     // Every line is live (one subscription each); the ones with something
     // to say take turns.
     final ready = <({NativeStrip strip, String text, String? icon, String? tone})>[];

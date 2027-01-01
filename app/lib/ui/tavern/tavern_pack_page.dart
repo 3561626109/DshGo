@@ -139,11 +139,11 @@ class _TavernPackPageState extends ConsumerState<TavernPackPage> {
     }
     final cast = tavernPackCast(version);
     final resources = tavernPackResources(version);
-    final dshgo = version.inspection['dshgo'];
+    final kacrai = version.inspection['kacrai'];
     final declarationIssues = [
-      if (dshgo is Map<String, Object?>) ...[
-        for (final issue in dshgo['issues'] as List<Object?>? ?? const []) issue! as Map<String, Object?>,
-        for (final block in dshgo['blocks'] as List<Object?>? ?? const [])
+      if (kacrai is Map<String, Object?>) ...[
+        for (final issue in kacrai['issues'] as List<Object?>? ?? const []) issue! as Map<String, Object?>,
+        for (final block in kacrai['blocks'] as List<Object?>? ?? const [])
           if (block case {'status': final status} when status != 'executable' && status != 'absent')
             block as Map<String, Object?>,
       ],

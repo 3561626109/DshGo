@@ -14,7 +14,7 @@ const die = script.split('\n').find(line => line.startsWith('die() '));
 if (!die) throw new Error('publish failure handler not found');
 
 it.each(['complete', 'truncated'])('checks an actual curl %s Range response', async mode => {
-  const dir = mkdtempSync(join(tmpdir(), 'dshgo-publish-probe-'));
+  const dir = mkdtempSync(join(tmpdir(), 'kacrai-publish-probe-'));
   const requests: { method: string | undefined; path: string | undefined; range: string | undefined }[] = [];
   const server = createServer((request, response) => {
     requests.push({ method: request.method, path: request.url, range: request.headers.range });

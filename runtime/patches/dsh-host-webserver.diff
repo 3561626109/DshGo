@@ -7,7 +7,7 @@
  				if (admission.kind === "deny") {
 -					res.writeHead(admission.status, { "Cache-Control": "no-store" });
 -					res.end(admission.status === 401 ? "unauthorized" : admission.status === 503 ? "authentication unavailable" : "forbidden");
-+					const configUnavailable = admission.status === 503 && (target.pathname === "/dsh-go/v1/plugin-config" || target.pathname.startsWith("/dsh-go/v1/plugin-config/"));
++					const configUnavailable = admission.status === 503 && (target.pathname === "/kacrai/v1/plugin-config" || target.pathname.startsWith("/kacrai/v1/plugin-config/"));
 +					res.writeHead(admission.status, {
 +						"Cache-Control": "no-store",
 +						...configUnavailable ? { "Content-Type": "application/json; charset=utf-8", "X-Dsh-Go-Guard": "reject" } : {}

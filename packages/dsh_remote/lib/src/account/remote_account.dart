@@ -1515,7 +1515,7 @@ class RemoteAccount {
         observedAt: DateTime.now(),
       );
       final describe = description!;
-      final hasDsh = v3 && !capabilities.contains('dshgo.agents-only.v1') && describe['hasDsh'] != false;
+      final hasDsh = v3 && !capabilities.contains('kacrai.agents-only.v1') && describe['hasDsh'] != false;
       final gatewayId = asString(describe['gatewayId']);
       return RemoteHostSession(
         rpc: rpc,

@@ -22,7 +22,7 @@ class NativeSurfaceKey {
     required this.package,
     required this.surface,
     required this.id,
-    this.scope = DshGoScope.none,
+    this.scope = KacrAiScope.none,
     this.live = true,
   });
 
@@ -31,7 +31,7 @@ class NativeSurfaceKey {
   /// [NativeSurface.composerStrip], [NativeSurface.panel] or [NativeSurface.turnNote].
   final NativeSurface surface;
   final String id;
-  final DshGoScope scope;
+  final KacrAiScope scope;
 
   /// The plugin pushes data: follow the stream.
   final bool live;
@@ -77,7 +77,7 @@ final nativeTurnNoteForBackendProvider = Provider.autoDispose.family<NativeTurnN
     ];
     if (matching.isEmpty || !ref.watch(nativeSurfaceOnProvider((p.package, NativeSurface.turnNote)))) continue;
     followed++;
-    final scope = backend == 'dsh' ? DshGoScope(sessionId: sessionId) : DshGoScope(sessionId: sessionId, backend: backend);
+    final scope = backend == 'dsh' ? KacrAiScope(sessionId: sessionId) : KacrAiScope(sessionId: sessionId, backend: backend);
     for (final feed in matching) {
       final data = ref.watch(
         nativeSurfaceProvider(
@@ -121,7 +121,7 @@ final nativeSettingsValuesProvider = Provider.autoDispose.family<Map<String, Obj
       NativeSurfaceKey(
         package: package,
         surface: NativeSurface.settingsItems,
-        id: DshGoSurfaces.settingsItems,
+        id: KacrAiSurfaces.settingsItems,
       ),
     ).select((s) => s.data),
   );
@@ -147,7 +147,7 @@ NativeSessionBadgeEntry? _sessionBadgeEntryFrom(Object? raw) {
 }
 
 /// First matching plugin badge for a single drawer session row. Uses one
-/// host-level subscription per badge plugin (`scope: DshGoScope.none`) so
+/// host-level subscription per badge plugin (`scope: KacrAiScope.none`) so
 /// scrolling or updating one session never subscribes per row or rebuilds
 /// unaffected rows.
 final nativeSessionBadgeProvider = Provider.autoDispose.family<NativeSessionBadgeEntry?, String>((ref, sessionId) {
@@ -228,8 +228,8 @@ class NativeSurfaceController extends Notifier<NativeSurfaceState> {
 
   final NativeSurfaceKey key;
 
-  StreamSubscription<DshGoEvent>? _sub;
-  StreamSubscription<DshGoLink>? _links;
+  StreamSubscription<KacrAiEvent>? _sub;
+  StreamSubscription<KacrAiLink>? _links;
   String? _rev;
 
   /// What [_rev] stands for: a new subscription from that revision gets no data back (`sync`).
@@ -273,7 +273,7 @@ class NativeSurfaceController extends Notifier<NativeSurfaceState> {
           NativeSurface.composerDocks => plugin.composerDocks.any((dock) => dock.id == key.id),
           NativeSurface.turnNote => plugin.turnNotes.contains(key.id),
           NativeSurface.settingsItems =>
-            plugin.settingsItems.any((item) => item.live) && key.id == DshGoSurfaces.settingsItems,
+            plugin.settingsItems.any((item) => item.live) && key.id == KacrAiSurfaces.settingsItems,
           NativeSurface.drawerSessionBadge => plugin.drawerSessionBadges.any((b) => b.id == key.id),
           NativeSurface.canvases => plugin.canvases.any((c) => c.id == key.id),
           _ => plugin.strips.any((strip) => strip.id == key.id),
@@ -330,19 +330,19 @@ class NativeSurfaceController extends Notifier<NativeSurfaceState> {
       if ((view.live || key.live) && stream != null && _sub == null) _follow(stream, data: view.data);
     } on DshException catch (e) {
       if (!ref.mounted || read != _reads) return;
-      final code = e is DshRemoteException && e.code.startsWith('dsh-go/') && !e.code.startsWith('dsh-go/http-')
-          ? e.code.substring('dsh-go/'.length)
+      final code = e is DshRemoteException && e.code.startsWith('kacrai/') && !e.code.startsWith('kacrai/http-')
+          ? e.code.substring('kacrai/'.length)
           : null;
       if (code != null) _issue(code);
       _set(state.copyWith(loading: false, offline: code == null, failure: code));
     }
   }
 
-  void _follow(DshGoStream stream, {Object? data}) {
+  void _follow(KacrAiStream stream, {Object? data}) {
     _sub = stream.subscribe(pkg: key.package, id: key.id, scope: key.scope, rev: _rev, data: data).listen(_onEvent);
     _links = stream.links.listen((link) {
       if (!ref.mounted) return;
-      final offline = link == DshGoLink.backoff;
+      final offline = link == KacrAiLink.backoff;
       if (offline != state.offline) _set(state.copyWith(offline: offline));
     });
   }
@@ -355,10 +355,10 @@ class NativeSurfaceController extends Notifier<NativeSurfaceState> {
     _links = null;
   }
 
-  void _onEvent(DshGoEvent event) {
+  void _onEvent(KacrAiEvent event) {
     if (!ref.mounted) return;
     switch (event) {
-      case DshGoData(:final data, :final rev):
+      case KacrAiData(:final data, :final rev):
         _rev = rev;
         _data = data;
         _set(
@@ -366,10 +366,10 @@ class NativeSurfaceController extends Notifier<NativeSurfaceState> {
               ? state.copyWith(clearData: true, loading: false, clearFailure: true)
               : state.copyWith(data: data, loading: false, clearFailure: true),
         );
-      case DshGoStale():
+      case KacrAiStale():
         // Only a view-backed surface has a view to read again; a strip or note just keeps following.
         if (_readsView) unawaited(_read());
-      case DshGoEnded(:final reason):
+      case KacrAiEnded(:final reason):
         _stop();
         _issue(reason);
         _set(state.copyWith(loading: false, failure: reason));

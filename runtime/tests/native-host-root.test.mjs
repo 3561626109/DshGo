@@ -9,13 +9,13 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import { once } from 'node:events';
-import { apply } from '../bridge/dsh-go-bridge/lib/index.js';
-import { encodeFrame } from '../bridge/dsh-go-bridge/lib/native/ws.js';
-import { FEATURES, HOST_ROOT_OPS, hostRootEffect } from '../bridge/dsh-go-bridge/lib/native/capabilities.js';
-import { normalize } from '../bridge/dsh-go-bridge/lib/native/effects.js';
-import { LIMITS } from '../bridge/dsh-go-bridge/lib/native/limits.js';
-import { parseManifest } from '../bridge/dsh-go-bridge/lib/native/manifest.js';
-import { NativeCore } from '../bridge/dsh-go-bridge/lib/native/core.js';
+import { apply } from '../bridge/kacrai-bridge/lib/index.js';
+import { encodeFrame } from '../bridge/kacrai-bridge/lib/native/ws.js';
+import { FEATURES, HOST_ROOT_OPS, hostRootEffect } from '../bridge/kacrai-bridge/lib/native/capabilities.js';
+import { normalize } from '../bridge/kacrai-bridge/lib/native/effects.js';
+import { LIMITS } from '../bridge/kacrai-bridge/lib/native/limits.js';
+import { parseManifest } from '../bridge/kacrai-bridge/lib/native/manifest.js';
+import { NativeCore } from '../bridge/kacrai-bridge/lib/native/core.js';
 import { SchemaSet } from '../../sdk/plugin-kit/lib/json-schema.js';
 
 const schemas = new SchemaSet();
@@ -167,7 +167,7 @@ async function bridgeFixture(t, declaration = rootManifest) {
         if (op === 1) deliver(JSON.parse(data.toString()));
       }
     });
-    socket.write('GET /dsh-go/v1/stream HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer test\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n\r\n');
+    socket.write('GET /kacrai/v1/stream HTTP/1.1\r\nHost: localhost\r\nAuthorization: Bearer test\r\nUpgrade: websocket\r\nConnection: Upgrade\r\nSec-WebSocket-Version: 13\r\nSec-WebSocket-Key: dGhlIHNhbXBsZSBub25jZQ==\r\n\r\n');
     const out = {
       socket,
       messages,
@@ -187,7 +187,7 @@ async function bridgeFixture(t, declaration = rootManifest) {
     return out;
   }
 
-  const request = (path, options = {}) => fetch(`http://127.0.0.1:${port}/dsh-go/v1/${path}`, {
+  const request = (path, options = {}) => fetch(`http://127.0.0.1:${port}/kacrai/v1/${path}`, {
     ...options,
     headers: { authorization: 'Bearer test', ...options.headers },
   });
@@ -401,7 +401,7 @@ test('ctx.dshGo.mcpServer validates spec, enforces env/reserved/path/trusted rul
     ['res2', { name: 'peers', args: ['./lib/server.mjs'] }],
     ['res3', { name: 'dsh', args: ['./lib/server.mjs'] }],
     ['res4', { name: 'ask_dsh', args: ['./lib/server.mjs'] }],
-    ['res5', { name: 'dsh-go', args: ['./lib/server.mjs'] }],
+    ['res5', { name: 'kacrai', args: ['./lib/server.mjs'] }],
     ['resCase', { name: 'Phone', args: ['./lib/server.mjs'] }],
     ['badCmd', { name: 'ok', command: '/bin/sh', args: ['./lib/server.mjs'] }],
     ['emptyArgs', { name: 'ok', args: [] }],

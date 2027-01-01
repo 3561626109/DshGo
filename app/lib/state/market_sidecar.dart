@@ -1,6 +1,6 @@
-// The DSH Go sidecar of the official plugin index, `dsh-go.json`
+// The KacrAi sidecar of the official plugin index, `kacrai.json`
 // (docs/design/plugin-seams.md): what format 1 has no room for — the
-// tier, the zh/en title and summary, screenshots, the DSH Go protocol
+// tier, the zh/en title and summary, screenshots, the KacrAi protocol
 // declaration, the risk the market's checks found, the npm integrity and the
 // withdrawn versions. Read leniently like the index: an entry that breaks a
 // rule is skipped, the rest of the file still counts.
@@ -46,8 +46,8 @@ const marketKnownFeatures = <String>{
 const maxMarketScreenshots = 4;
 
 /// One plugin in the sidecar, for the version the official index pins.
-class DshGoListing {
-  const DshGoListing({
+class KacrAiListing {
+  const KacrAiListing({
     required this.name,
     required this.version,
     required this.tier,
@@ -75,7 +75,7 @@ class DshGoListing {
   /// https only.
   final List<Uri> screenshots;
 
-  /// Uses the DSH Go native protocol (cards, forms, settings pages).
+  /// Uses the KacrAi native protocol (cards, forms, settings pages).
   final bool adapted;
 
   /// Older apps show the plugin but can't install it.
@@ -94,7 +94,7 @@ class DshGoListing {
   /// Withdrawn versions: people who have one installed are warned.
   final Set<String> blockedVersions;
 
-  /// Goes under 「适配 DSH Go」 (a community entry): declares the protocol and
+  /// Goes under 「适配 KacrAi」 (a community entry): declares the protocol and
   /// the checks didn't flag it as not adapted.
   bool get isAdapted => adapted && !flags.contains('not-adapted');
 
@@ -109,7 +109,7 @@ class MarketSidecar {
   static const empty = MarketSidecar();
 
   final DateTime? generatedAt;
-  final Map<String, DshGoListing> plugins;
+  final Map<String, KacrAiListing> plugins;
 
   /// Entries dropped while reading (empty for a valid file).
   final List<MarketIndexIssue> issues;
@@ -117,7 +117,7 @@ class MarketSidecar {
 
 final _integrity = RegExp(r'^sha(?:256|384|512)-[A-Za-z0-9+/]+={0,2}$');
 
-/// Reads a decoded `dsh-go.json`. Throws [MarketIndexException] only when it
+/// Reads a decoded `kacrai.json`. Throws [MarketIndexException] only when it
 /// isn't a schema-1 sidecar at all; a bad entry is skipped and recorded.
 MarketSidecar parseMarketSidecar(Object? json) {
   if (json is! Map) throw const MarketIndexException(r'$', 'must be an object');
@@ -125,7 +125,7 @@ MarketSidecar parseMarketSidecar(Object? json) {
   final raw = json['plugins'];
   if (raw is! Map) throw const MarketIndexException(r'$.plugins', 'must be an object');
   final issues = <MarketIndexIssue>[];
-  final plugins = <String, DshGoListing>{};
+  final plugins = <String, KacrAiListing>{};
   for (final MapEntry(:key, :value) in raw.entries) {
     final path = '\$.plugins.$key';
     final listing = key is String ? _listing(key, value) : null;
@@ -149,7 +149,7 @@ MarketSidecar parseMarketSidecarText(String text) {
   return parseMarketSidecar(json);
 }
 
-DshGoListing? _listing(String name, Object? value) {
+KacrAiListing? _listing(String name, Object? value) {
   if (value is! Map) return null;
   final version = value['version'];
   if (version is! String || !isExactSemver(version)) return null;
@@ -172,7 +172,7 @@ DshGoListing? _listing(String name, Object? value) {
   // An unreadable minimum would let any app install it.
   if (minAppText != null && minApp == null) return null;
   final integrity = value['integrity'];
-  return DshGoListing(
+  return KacrAiListing(
     name: name,
     version: version,
     tier: tier,

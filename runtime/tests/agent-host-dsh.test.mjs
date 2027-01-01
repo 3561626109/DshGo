@@ -24,7 +24,7 @@ function cleanup(t) {
 function makeWorkspace(undo) {
   const root = mkdtempSync(join(tmpdir(), 'dsh-boot-test-'));
   const home = join(root, 'home');
-  const dataRoot = join(home, '.dsh-go', 'agents');
+  const dataRoot = join(home, '.kacrai', 'agents');
   mkdirSync(dataRoot, { recursive: true });
   undo(async () => {
     await delay(100);
@@ -225,7 +225,7 @@ server.listen(0, '127.0.0.1', () => {
 
   const url = new URL(host.url);
   const token = url.searchParams.get('token');
-  const response = await fetch(`${url.origin}/dsh-go/v1/dsh`, {
+  const response = await fetch(`${url.origin}/kacrai/v1/dsh`, {
     method: 'POST',
     headers: { authorization: `Bearer ${token}` },
     body: JSON.stringify({ action: 'start' }),

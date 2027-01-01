@@ -17,11 +17,11 @@ import { dshMcpServers } from './agents/dsh-ask.js';
 import { AGENTS_CHANNEL_PATH, createAgentRoutes } from './agents/routes.js';
 
 export const VERSION = JSON.parse(readFileSync(new URL('../package.json', import.meta.url), 'utf8')).version;
-const SERVICE_PATH = '/dsh-go/v1/agent-host';
-const GATEWAY_PATH = '/dsh-go/v1/gateway';
-const REMOTE_ACCOUNT_PATH = '/dsh-go/v1/remote-account';
-const DSH_PATH = '/dsh-go/v1/dsh';
-const COOKIE = 'dsh-go-agents-auth';
+const SERVICE_PATH = '/kacrai/v1/agent-host';
+const GATEWAY_PATH = '/kacrai/v1/gateway';
+const REMOTE_ACCOUNT_PATH = '/kacrai/v1/remote-account';
+const DSH_PATH = '/kacrai/v1/dsh';
+const COOKIE = 'kacrai-agents-auth';
 
 function send(res, status, body) {
   const bytes = Buffer.from(JSON.stringify(body));
@@ -99,7 +99,7 @@ export async function startAgentHost({ host = '127.0.0.1', port = 0, dataRoot = 
     if (!authenticated(req)) return error(res, 401, 'unauthorized', 'authentication required');
     if (closing) return error(res, 503, 'disposed', 'agent host is closing');
     if (url.pathname === '/' && (req.method === 'GET' || req.method === 'HEAD')) {
-      send(res, 200, { name: 'dsh-go-agent-host', version: VERSION });
+      send(res, 200, { name: 'kacrai-agent-host', version: VERSION });
       return;
     }
     if (url.pathname === SERVICE_PATH) return service(req, res, url);

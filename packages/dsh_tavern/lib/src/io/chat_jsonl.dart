@@ -143,7 +143,7 @@ final class ChatJsonlCodec {
         selectedRootId: ids[tree.selectedRoot],
         selectedChildren: {for (final node in tree.nodes) ids[node.id]!: ids[tree.choices[node.id]]},
       );
-      final own = _map(_map(metadata['dshgo'])[_namespace]);
+      final own = _map(_map(metadata['kacrai'])[_namespace]);
       own.addAll({
         'version': 1,
         'rootFile': tree.root.key,
@@ -163,7 +163,7 @@ final class ChatJsonlCodec {
             },
         ],
       });
-      metadata['dshgo'] = {..._map(metadata['dshgo']), _namespace: own};
+      metadata['kacrai'] = {..._map(metadata['kacrai']), _namespace: own};
       final leaf = tree.currentLeaf;
       final variables = leaf == null ? _map(tree.root.metadata['variables']) : _map(leaf.state['variables']);
       store.updateChat(chatId, metadata: metadata, variables: variables);
@@ -267,7 +267,7 @@ final class ChatJsonlCodec {
       // same-key, same-context mirror follows this edit; a historical context
       // with the same label remains independent. Apply the context delta once,
       // preserving the catalogue's variables, navigation and unknown fields.
-      final own = _view(_view(result['dshgo'])[_namespace]);
+      final own = _view(_view(result['kacrai'])[_namespace]);
       final files = own['files'];
       final beforeContext = _contextMetadata(before);
       final afterContext = _contextMetadata(after);
@@ -365,7 +365,7 @@ final class _ExportTree {
         return _sourceHeader(header);
       }
     }
-    final own = _map(_map(chat.metadata['dshgo'])[_namespace]);
+    final own = _map(_map(chat.metadata['kacrai'])[_namespace]);
     for (final file in sourceFiles) {
       if (file['key'] == own['rootFile']) {
         return {..._sourceHeader(_map(file['header'])), 'chat_metadata': _clone(chat.metadata)};
@@ -550,21 +550,21 @@ final class _ExportTree {
     } else if (!job.keepEmptyVariables) {
       metadata.remove('variables');
     }
-    final dshgo = _map(metadata['dshgo']);
+    final kacrai = _map(metadata['kacrai']);
     if (isMain) {
-      final latest = _map(chat.metadata['dshgo']);
+      final latest = _map(chat.metadata['kacrai']);
       if (latest.containsKey('latestInspection')) {
-        dshgo['latestInspection'] = latest['latestInspection'];
+        kacrai['latestInspection'] = latest['latestInspection'];
       }
     }
-    dshgo[_namespace] = {
-      ..._map(dshgo[_namespace]),
+    kacrai[_namespace] = {
+      ..._map(kacrai[_namespace]),
       'version': 1,
       'path': [for (final node in job.path) node.message.nodeId],
       'sourceFileName': job.sourceFileName,
       'runtimeContext': _canonical(_contextMetadata(metadata)),
     };
-    metadata['dshgo'] = dshgo;
+    metadata['kacrai'] = kacrai;
     final integrity = createIntegrity();
     if (integrity.isEmpty || integrity == metadata['integrity'] || !integrities.add(integrity)) {
       throw StateError('The integrity generator must return a fresh, nonempty value for every file.');
@@ -648,10 +648,10 @@ final class _ExportTree {
       }
       result['branches'] = links;
     }
-    final dshgo = _map(result['dshgo']);
-    final own = _map(dshgo[_namespace]);
+    final kacrai = _map(result['kacrai']);
+    final own = _map(kacrai[_namespace]);
     if (own.isNotEmpty && own['version'] != 1) {
-      throw StateError('Unsupported stored dshgo.chatJsonl version.');
+      throw StateError('Unsupported stored kacrai.chatJsonl version.');
     }
     own.remove('speakerCharacterId');
     final state = _state(node);
@@ -671,11 +671,11 @@ final class _ExportTree {
       'hasMessageVariables': state.containsKey('messageVariables'),
       'sourceHeader': _runtimeSourceHeader(_headerFor(node)),
     });
-    if (own.containsKey('opaqueInspection') && !dshgo.containsKey('inspection')) {
-      dshgo['inspection'] = own['opaqueInspection'];
+    if (own.containsKey('opaqueInspection') && !kacrai.containsKey('inspection')) {
+      kacrai['inspection'] = own['opaqueInspection'];
     }
-    dshgo.addAll({_namespace: own, 'tavernState': _clone(state)});
-    result['dshgo'] = dshgo;
+    kacrai.addAll({_namespace: own, 'tavernState': _clone(state)});
+    result['kacrai'] = kacrai;
     return result;
   }
 
@@ -739,7 +739,7 @@ bool _samePath(List<StoredNode> first, List<StoredNode> second) =>
     ).every((equal) => equal);
 
 String _originalLabel(Map<String, Object?> header, String fallback) {
-  final own = _map(_map(_map(header['chat_metadata'])['dshgo'])[_namespace]);
+  final own = _map(_map(_map(header['chat_metadata'])['kacrai'])[_namespace]);
   return own['sourceFileName'] is String ? own['sourceFileName'] as String : fallback;
 }
 
@@ -793,7 +793,7 @@ final class _SourceFile {
     context = _canonical(_contextMetadata(metadata));
     runtimeHeader = _runtimeSourceHeader(document.header);
     unchangedRuntimeContext = _sameRuntimeContext(
-      _view(_view(metadata['dshgo'])[_namespace])['runtimeContext'],
+      _view(_view(metadata['kacrai'])[_namespace])['runtimeContext'],
       metadata,
     );
     for (var index = 0; index < document.messages.length; index++) {
@@ -899,15 +899,15 @@ final class _Variant {
     final isSelected = swipe == line.selected;
     info = _map(infoValue);
     extra = _checkedMap(isSelected ? raw['extra'] : info['extra'], file.document, number, 'extra');
-    final dshgo = _checkedMap(extra['dshgo'], file.document, number, 'extra.dshgo');
-    final own = _checkedEnvelope(dshgo[_namespace], file.document, number);
+    final kacrai = _checkedMap(extra['kacrai'], file.document, number, 'extra.kacrai');
+    final own = _checkedEnvelope(kacrai[_namespace], file.document, number);
     final ownHeader = own['version'] == 1 ? own['sourceHeader'] : null;
     final rawHeader = ownHeader is Map<String, Object?> && (!isSelected || file.unchangedRuntimeContext)
         ? ownHeader
         : file.runtimeHeader;
     final sourceMetadata = _checkedMap(rawHeader['chat_metadata'], file.document, number, 'source chat_metadata');
     _validateMetadataFields(sourceMetadata, file.document, number);
-    final sourceDshgo = _checkedMap(sourceMetadata['dshgo'], file.document, number, 'source chat_metadata.dshgo');
+    final sourceDshgo = _checkedMap(sourceMetadata['kacrai'], file.document, number, 'source chat_metadata.kacrai');
     _checkedEnvelope(sourceDshgo[_namespace], file.document, number);
     sourceHeader = _runtimeSourceHeader(rawHeader);
     final portable = own['version'] == 1 ? _map(own['message']) : <String, Object?>{};
@@ -984,7 +984,7 @@ final class _Variant {
         '${portableDate == null ? 'import time' : 'the portable timestamp'}.',
       );
     }
-    state = _checkedMap(dshgo['tavernState'], file.document, number, 'extra.dshgo.tavernState');
+    state = _checkedMap(kacrai['tavernState'], file.document, number, 'extra.kacrai.tavernState');
     if (state['variables'] != null && state['variables'] is! Map<String, Object?>) {
       _error(file.document, number, 'State variables must be an object.');
     }
@@ -1201,7 +1201,7 @@ final class _ImportTree {
       }
     }
     for (final file in files) {
-      final own = _map(_map(file.metadata['dshgo'])[_namespace]);
+      final own = _map(_map(file.metadata['kacrai'])[_namespace]);
       final oldPath = own['path'];
       if (oldPath is! List<Object?>) {
         continue;
@@ -1291,8 +1291,8 @@ Map<String, Object?> _checkedMetadata(StChatDocument document) {
   final line = document.headerLineNumber;
   final metadata = _checkedMap(document.header['chat_metadata'], document, line, 'chat_metadata');
   _validateMetadataFields(metadata, document, line);
-  final dshgo = _checkedMap(metadata['dshgo'], document, line, 'chat_metadata.dshgo');
-  _checkedEnvelope(dshgo[_namespace], document, line);
+  final kacrai = _checkedMap(metadata['kacrai'], document, line, 'chat_metadata.kacrai');
+  _checkedEnvelope(kacrai[_namespace], document, line);
   return metadata;
 }
 
@@ -1312,9 +1312,9 @@ void _validateMetadataFields(Map<String, Object?> metadata, StChatDocument docum
 }
 
 Map<String, Object?> _checkedEnvelope(Object? value, StChatDocument document, int line) {
-  final result = _checkedMap(value, document, line, 'dshgo.chatJsonl');
+  final result = _checkedMap(value, document, line, 'kacrai.chatJsonl');
   if (result.isNotEmpty && result['version'] != 1) {
-    _error(document, line, 'Unsupported dshgo.chatJsonl version; no part of this batch was imported.');
+    _error(document, line, 'Unsupported kacrai.chatJsonl version; no part of this batch was imported.');
   }
   for (final key in [
     'nodeId',
@@ -1410,9 +1410,9 @@ Map<String, Object?> _extraIdentity(Map<String, Object?> extra) {
   if (result['branches'] == null || result['branches'] is List<Object?>) {
     result.remove('branches');
   }
-  final dshgo = _map(result['dshgo']);
-  dshgo.remove('tavernState');
-  final own = _map(dshgo[_namespace]);
+  final kacrai = _map(result['kacrai']);
+  kacrai.remove('tavernState');
+  final own = _map(kacrai[_namespace]);
   for (final key in [
     'version',
     'nodeId',
@@ -1429,14 +1429,14 @@ Map<String, Object?> _extraIdentity(Map<String, Object?> extra) {
     own.remove(key);
   }
   if (own.isEmpty) {
-    dshgo.remove(_namespace);
+    kacrai.remove(_namespace);
   } else {
-    dshgo[_namespace] = own;
+    kacrai[_namespace] = own;
   }
-  if (dshgo.isEmpty) {
-    result.remove('dshgo');
+  if (kacrai.isEmpty) {
+    result.remove('kacrai');
   } else {
-    result['dshgo'] = dshgo;
+    result['kacrai'] = kacrai;
   }
   return result;
 }
@@ -1449,19 +1449,19 @@ Map<String, Object?> _contextMetadata(Map<String, Object?> metadata) {
   for (final key in _terminalStateKeys) {
     result.remove(key);
   }
-  final dshgo = _map(result['dshgo'])..remove('latestInspection');
-  final own = _map(dshgo[_namespace])
+  final kacrai = _map(result['kacrai'])..remove('latestInspection');
+  final own = _map(kacrai[_namespace])
     ..remove('sourceFileName')
     ..remove('version');
   if (own.isEmpty) {
-    dshgo.remove(_namespace);
+    kacrai.remove(_namespace);
   } else {
-    dshgo[_namespace] = own;
+    kacrai[_namespace] = own;
   }
-  if (dshgo.isEmpty) {
-    result.remove('dshgo');
+  if (kacrai.isEmpty) {
+    result.remove('kacrai');
   } else {
-    result['dshgo'] = dshgo;
+    result['kacrai'] = kacrai;
   }
   return result;
 }
@@ -1504,10 +1504,10 @@ void _projectRuntimeState(Map<String, Object?> metadata, Map<String, Object?> st
 Map<String, Object?> _sourceHeader(Map<String, Object?> header, {bool keepSourceFileName = false}) {
   final result = _clone(header);
   final metadata = _map(result['chat_metadata']);
-  final dshgo = _map(metadata['dshgo']);
-  final own = _map(dshgo[_namespace]);
-  if (own.containsKey('opaqueLatestInspection') && !dshgo.containsKey('latestInspection')) {
-    dshgo['latestInspection'] = own['opaqueLatestInspection'];
+  final kacrai = _map(metadata['kacrai']);
+  final own = _map(kacrai[_namespace]);
+  if (own.containsKey('opaqueLatestInspection') && !kacrai.containsKey('latestInspection')) {
+    kacrai['latestInspection'] = own['opaqueLatestInspection'];
   }
   for (final key in [
     'version',
@@ -1525,14 +1525,14 @@ Map<String, Object?> _sourceHeader(Map<String, Object?> header, {bool keepSource
     own.remove('sourceFileName');
   }
   if (own.isEmpty) {
-    dshgo.remove(_namespace);
+    kacrai.remove(_namespace);
   } else {
-    dshgo[_namespace] = {'version': 1, ...own};
+    kacrai[_namespace] = {'version': 1, ...own};
   }
-  if (dshgo.isEmpty && !metadata.containsKey('dshgo')) {
-    metadata.remove('dshgo');
+  if (kacrai.isEmpty && !metadata.containsKey('kacrai')) {
+    metadata.remove('kacrai');
   } else {
-    metadata['dshgo'] = dshgo;
+    metadata['kacrai'] = kacrai;
   }
   if (result.containsKey('chat_metadata') || metadata.isNotEmpty) {
     result['chat_metadata'] = metadata;
@@ -1552,11 +1552,11 @@ Map<String, Object?> _runtimeSourceHeader(Map<String, Object?> header) {
   for (final key in _terminalStateKeys) {
     metadata.remove(key);
   }
-  final dshgo = _map(metadata['dshgo'])..remove('latestInspection');
-  if (dshgo.isEmpty) {
-    metadata.remove('dshgo');
+  final kacrai = _map(metadata['kacrai'])..remove('latestInspection');
+  if (kacrai.isEmpty) {
+    metadata.remove('kacrai');
   } else {
-    metadata['dshgo'] = dshgo;
+    metadata['kacrai'] = kacrai;
   }
   if (result.containsKey('chat_metadata') || metadata.isNotEmpty) {
     result['chat_metadata'] = metadata;
@@ -1565,7 +1565,7 @@ Map<String, Object?> _runtimeSourceHeader(Map<String, Object?> header) {
 }
 
 List<Map<String, Object?>> _sourceFiles(Map<String, Object?> metadata) {
-  final own = _view(_view(metadata['dshgo'])[_namespace]);
+  final own = _view(_view(metadata['kacrai'])[_namespace]);
   final files = own['files'];
   return files is List<Object?> ? files.whereType<Map<String, Object?>>().map(_clone).toList() : [];
 }
@@ -1578,7 +1578,7 @@ Map<String, Object?>? _sourceFor(Map<String, Object?> metadata, Object? key) {
 
 ChatJsonlMetadataSource _metadataSource(Map<String, Object?> metadata, Object? key) {
   if (key is! String) return const ChatJsonlMetadataSource._(ChatJsonlMetadataCarrier.root, null, null);
-  final own = _view(_view(metadata['dshgo'])[_namespace]);
+  final own = _view(_view(metadata['kacrai'])[_namespace]);
   final source = _view(own['sources'])[key];
   if (source is Map<String, Object?>) {
     return ChatJsonlMetadataSource._(ChatJsonlMetadataCarrier.sources, key, null);
@@ -1596,7 +1596,7 @@ ChatJsonlMetadataSource _metadataSource(Map<String, Object?> metadata, Object? k
 }
 
 Map<String, Object?>? _metadataSourceHeader(Map<String, Object?> metadata, ChatJsonlMetadataSource source) {
-  final own = _view(_view(metadata['dshgo'])[_namespace]);
+  final own = _view(_view(metadata['kacrai'])[_namespace]);
   if (source.carrier == ChatJsonlMetadataCarrier.sources) {
     final header = _view(own['sources'])[source.sourceFile];
     return header is Map<String, Object?> ? header : null;
@@ -1646,13 +1646,13 @@ Map<String, Object?> _metadataContextDelta(
 }
 
 Map<String, Object?> _effectiveState(ChatStore store, String chatId, StoredNode node) {
-  final override = _view(node.extra['dshgo'])['tavernState'];
+  final override = _view(node.extra['kacrai'])['tavernState'];
   return override is Map<String, Object?> ? _clone(override) : store.nodeState(chatId, node.message.nodeId);
 }
 
 Map<String, Object?> _withState(Map<String, Object?> extra, Map<String, Object?> state) => {
   ..._clone(extra),
-  'dshgo': {..._map(extra['dshgo']), 'tavernState': _clone(state)},
+  'kacrai': {..._map(extra['kacrai']), 'tavernState': _clone(state)},
 };
 
 Map<String, Object?> _quarantineExtra(Map<String, Object?> extra) =>
@@ -1661,12 +1661,12 @@ Map<String, Object?> _quarantineMetadata(Map<String, Object?> metadata) =>
     _quarantine(metadata, 'latestInspection', 'opaqueLatestInspection');
 Map<String, Object?> _quarantine(Map<String, Object?> value, String key, String archive) {
   final result = _clone(value);
-  final dshgo = _map(result['dshgo']);
-  if (dshgo.containsKey(key)) {
-    final own = _map(dshgo[_namespace]);
-    own.addAll({'version': 1, archive: dshgo.remove(key)});
-    dshgo[_namespace] = own;
-    result['dshgo'] = dshgo;
+  final kacrai = _map(result['kacrai']);
+  if (kacrai.containsKey(key)) {
+    final own = _map(kacrai[_namespace]);
+    own.addAll({'version': 1, archive: kacrai.remove(key)});
+    kacrai[_namespace] = own;
+    result['kacrai'] = kacrai;
   }
   return result;
 }

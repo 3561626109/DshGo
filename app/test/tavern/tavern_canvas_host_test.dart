@@ -25,7 +25,7 @@ String _canvas({bool noScripts = false, bool mvu = false, int page = 0}) => tave
   card: mvu
       ? const {
           'extensions': {
-            'dshgo': {
+            'kacrai': {
               'mvu': {'enabled': true},
             },
           },

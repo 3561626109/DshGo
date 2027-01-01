@@ -343,7 +343,7 @@ Future<List<_GameplayLegacyResource>> _captureGameplayLegacyResources({
         continue;
       }
       final raw = _authoringBook(document);
-      final envelope = !document.containsKey('entries') && document['format'] == 'dshgo-lorebook';
+      final envelope = !document.containsKey('entries') && document['format'] == 'kacrai-lorebook';
       final book = WorldInfoBook.fromJson(
         id: link.id,
         source: bucket,

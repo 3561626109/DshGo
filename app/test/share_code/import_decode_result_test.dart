@@ -64,7 +64,7 @@ Future<void> _until(WidgetTester tester, Finder finder) async {
 Future<File> _file(WidgetTester tester, List<int> bytes) async {
   final dir = (await tester.runAsync(() => Directory.systemTemp.createTemp('share-decode-')))!;
   addTearDown(() => dir.deleteSync(recursive: true));
-  return File('${dir.path}/share.dshgo')..writeAsBytesSync(bytes);
+  return File('${dir.path}/share.kacrai')..writeAsBytesSync(bytes);
 }
 
 void main() {

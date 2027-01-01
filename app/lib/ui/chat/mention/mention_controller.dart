@@ -17,10 +17,10 @@ import 'mention_syntax.dart';
 import 'mention_text_controller.dart';
 
 /// Fetches plugin `@` mention candidates for [query] / optional [prefix] in [scope].
-typedef NativeMentionQuery = Future<DshGoMentionResult> Function({
+typedef NativeMentionQuery = Future<KacrAiMentionResult> Function({
   required String query,
   String? prefix,
-  required DshGoScope scope,
+  required KacrAiScope scope,
 });
 
 /// One row of the picker.
@@ -288,8 +288,8 @@ class MentionPickerController extends ChangeNotifier {
     }
     final activeBackend = backend?.call() ?? 'dsh';
     final sid = sessionId();
-    final scope = DshGoScope(sessionId: sid, backend: activeBackend);
-    DshGoMentionResult result;
+    final scope = KacrAiScope(sessionId: sid, backend: activeBackend);
+    KacrAiMentionResult result;
     try {
       result = await queryPluginMentions!(
         query: matched.query,
@@ -297,7 +297,7 @@ class MentionPickerController extends ChangeNotifier {
         scope: scope,
       ).timeout(pluginTimeout);
     } catch (_) {
-      result = DshGoMentionResult.empty;
+      result = KacrAiMentionResult.empty;
     }
     if (generation != _generation) return;
 

@@ -1,4 +1,4 @@
-// Zero-knowledge WebSocket relay transport (`dsh-go-relay/1`) for the desktop gateway:
+// Zero-knowledge WebSocket relay transport (`kacrai-relay/1`) for the desktop gateway:
 // normalizes relay URLs, performs the dial handshake, and exposes the paired binary stream
 // as a [GatewayByteChannel] for Noise IK and stream multiplexing above it.
 
@@ -121,7 +121,7 @@ String _mapRelayErrorCode(String? code) => switch (code) {
   _ => 'relay-error',
 };
 
-/// Paired binary WebSocket stream for `dsh-go-relay/1` after receiving `ready`.
+/// Paired binary WebSocket stream for `kacrai-relay/1` after receiving `ready`.
 class RelayGatewayChannel implements GatewayByteChannel {
   RelayGatewayChannel._(
     this._socket,
@@ -182,7 +182,7 @@ class RelayGatewayChannel implements GatewayByteChannel {
   }
 }
 
-/// Connects to [relayUrl], runs the `dsh-go-relay/1` dial handshake for [hostKey], and returns
+/// Connects to [relayUrl], runs the `kacrai-relay/1` dial handshake for [hostKey], and returns
 /// a [RelayGatewayChannel] ready for binary pass-through.
 Future<RelayGatewayChannel> connectRelayGatewayChannel(
   String relayUrl,

@@ -570,7 +570,7 @@ void main() {
     final owner = await h.card(
       'Host',
       extensions: {
-        'dshgo': {
+        'kacrai': {
           'v': 1,
           'story': {
             'acts': [

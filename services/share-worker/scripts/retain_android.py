@@ -9,9 +9,9 @@ from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 
 CHANNELS = {
-    "download": ("dshgo-dl", "update.json"),
-    "beta": ("dshgo-share", "beta/update.json"),
-    "run": ("dshgo-dl", "run/update.json"),
+    "download": ("kacrai-dl", "update.json"),
+    "beta": ("kacrai-share", "beta/update.json"),
+    "run": ("kacrai-dl", "run/update.json"),
 }
 
 
@@ -43,7 +43,7 @@ def version_order(version):
 
 
 def candidates(channel, live, items):
-    product = "dsh-run" if channel == "run" else "dsh-go"
+    product = "dsh-run" if channel == "run" else "kacrai"
     ver = r"[0-9]+\.[0-9]+\.[0-9]+" + (r"-run\.[0-9]+" if channel == "run" else "")
     current = live["version"].split("+")[0]
     if not re.fullmatch(ver, current):

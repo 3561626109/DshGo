@@ -409,10 +409,10 @@ test('acp:pi preserves OAuth in gateway mode (loopback token only) and backs up/
   assert.deepEqual(f.piAuth(), { anthropic: { type: 'oauth', access: 'oauth-secret-token' } }, 'auth.json OAuth untouched');
   const models = f.piModels();
   assert.ok(models.ollama, 'existing user provider preserved');
-  assert.ok(models['dsh-go-pi-gateway'], 'hub provider added');
-  assert.equal(models['dsh-go-pi-gateway'].apiKey, 'gwloopbacktoken0123456789abcdef', 'only loopback token on disk');
-  assert.notEqual(models['dsh-go-pi-gateway'].apiKey, KEY_A);
-  assert.match(models['dsh-go-pi-gateway'].baseUrl, /^http:\/\/127\.0\.0\.1:43210\/gw\/c-[0-9a-f]{8}\/v1$/);
+  assert.ok(models['kacrai-pi-gateway'], 'hub provider added');
+  assert.equal(models['kacrai-pi-gateway'].apiKey, 'gwloopbacktoken0123456789abcdef', 'only loopback token on disk');
+  assert.notEqual(models['kacrai-pi-gateway'].apiKey, KEY_A);
+  assert.match(models['kacrai-pi-gateway'].baseUrl, /^http:\/\/127\.0\.0\.1:43210\/gw\/c-[0-9a-f]{8}\/v1$/);
   // Gateway route resolves real upstream key by per-channel Pi slug.
   const piSlug = channelHomeSlug('acp:pi:pi-gateway');
   const resolved = f.gw.resolveRoute(piSlug);
@@ -513,8 +513,8 @@ test('acp:gemini, acp:opencode, acp:qwen, and acp:custom-* inject isolated env/c
   const ocRaw = readFileSync(ocCall.env.OPENCODE_CONFIG, 'utf8');
   assert.doesNotMatch(ocRaw, /dsh-test-key/, 'opencode.json must not contain plaintext API key');
   const ocCfg = JSON.parse(ocRaw);
-  assert.equal(ocCfg.provider['dsh-go-multi-relay'].options.apiKey, '{env:DSH_GO_OPENCODE_API_KEY}');
-  assert.equal(ocCfg.model, 'dsh-go-multi-relay/model-primary');
+  assert.equal(ocCfg.provider['kacrai-multi-relay'].options.apiKey, '{env:DSH_GO_OPENCODE_API_KEY}');
+  assert.equal(ocCfg.model, 'kacrai-multi-relay/model-primary');
   await f.hub.close(kOpenCode);
 
   // 3. acp:qwen
@@ -741,8 +741,8 @@ test('P1-1 regression: after hub restart, list({refresh:true}) never leaks real 
   }
   const opencodeFile = join(f.dataRoot, 'channel-homes', 'opencode', 'opencode.json');
   const opencodeBefore = JSON.parse(readFileSync(opencodeFile, 'utf8'));
-  assert.equal(opencodeBefore.provider['dsh-go-anthropic-gw'].npm, '@ai-sdk/openai-compatible');
-  assert.equal(opencodeBefore.provider['dsh-go-anthropic-gw'].options.baseURL, 'http://127.0.0.1:43210/gw/opencode/v1');
+  assert.equal(opencodeBefore.provider['kacrai-anthropic-gw'].npm, '@ai-sdk/openai-compatible');
+  assert.equal(opencodeBefore.provider['kacrai-anthropic-gw'].options.baseURL, 'http://127.0.0.1:43210/gw/opencode/v1');
 
   // Restart with a fresh hub whose gateway has NOT started yet.
   const gw2 = createMockGatewayModule({ port: 55111, token: 'freshgwtoken11223344556677889900' });
@@ -760,7 +760,7 @@ test('P1-1 regression: after hub restart, list({refresh:true}) never leaks real 
   }
   // opencode.json must remain gateway config, never overwritten with @ai-sdk/anthropic.
   const opencodeAfterList = JSON.parse(readFileSync(opencodeFile, 'utf8'));
-  assert.equal(opencodeAfterList.provider['dsh-go-anthropic-gw'].npm, '@ai-sdk/openai-compatible');
+  assert.equal(opencodeAfterList.provider['kacrai-anthropic-gw'].npm, '@ai-sdk/openai-compatible');
   assert.equal(hub2.gatewayStatus().running, false, 'list() alone does not start gateway');
 
   // Calling sessions() on an ACP backend with a gateway channel starts and syncs the gateway before catalog spawn.
@@ -768,7 +768,7 @@ test('P1-1 regression: after hub restart, list({refresh:true}) never leaks real 
   assert.equal(hub2.gatewayStatus().running, true);
   assert.equal(hub2.gatewayStatus().port, 55111);
   const opencodeSynced = JSON.parse(readFileSync(opencodeFile, 'utf8'));
-  assert.equal(opencodeSynced.provider['dsh-go-anthropic-gw'].options.baseURL, 'http://127.0.0.1:55111/gw/opencode/v1');
+  assert.equal(opencodeSynced.provider['kacrai-anthropic-gw'].options.baseURL, 'http://127.0.0.1:55111/gw/opencode/v1');
 });
 
 test('P1-2 regression: acp:pi with both direct and gateway channels still starts gateway and refreshes models.json after restart', async t => {
@@ -790,7 +790,7 @@ test('P1-2 regression: acp:pi with both direct and gateway channels still starts
   });
   assert.equal((await f.run({ op: 'channel-use', channelId: 'aaa-direct', backend: 'acp:pi', on: true })).ok, true);
   assert.equal((await f.run({ op: 'channel-use', channelId: 'zzz-gateway', backend: 'acp:pi', on: true })).ok, true);
-  assert.match(f.piModels()['dsh-go-zzz-gateway'].baseUrl, /:43210\/gw\//);
+  assert.match(f.piModels()['kacrai-zzz-gateway'].baseUrl, /:43210\/gw\//);
 
   // Restart with new gateway port & token -> hub2.start('acp:pi') must start gateway and refresh zzz-gateway while keeping aaa-direct.
   const gw2 = createMockGatewayModule({ port: 56222, token: 'newpitoken00112233445566778899aa' });
@@ -799,9 +799,9 @@ test('P1-2 regression: acp:pi with both direct and gateway channels still starts
   assert.equal(hub2.gatewayStatus().running, true);
   assert.equal(hub2.gatewayStatus().port, 56222);
   const models = f.piModels();
-  assert.equal(models['dsh-go-aaa-direct'].baseUrl, 'https://direct.example.com/v1');
-  assert.match(models['dsh-go-zzz-gateway'].baseUrl, /:56222\/gw\//);
-  assert.equal(models['dsh-go-zzz-gateway'].apiKey, 'newpitoken00112233445566778899aa');
+  assert.equal(models['kacrai-aaa-direct'].baseUrl, 'https://direct.example.com/v1');
+  assert.match(models['kacrai-zzz-gateway'].baseUrl, /:56222\/gw\//);
+  assert.equal(models['kacrai-zzz-gateway'].apiKey, 'newpitoken00112233445566778899aa');
 });
 
 test('P2-6 & P2-7 regressions: missing-key channel refuses activation cleanly, and Gemini root URL auto-appends /v1beta in channel-models', async t => {

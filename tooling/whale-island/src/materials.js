@@ -1405,7 +1405,7 @@ export function createTerminalScreen({ serialNo = 42, githubId = null, handle = 
     { col: '#ffcb6b', txt: `    return { stars: "${starLit ? 'verified' : 'preview'}", mood };` },
     { col: '#c792ea', txt: '  }' },
     { col: '#697896', txt: '' },
-    { col: '#89ddff', txt: `  $ dsh-go status --island ${starLit && serialNo ? String(serialNo).padStart(5, '0') : 'preview'}` },
+    { col: '#89ddff', txt: `  $ kacrai status --island ${starLit && serialNo ? String(serialNo).padStart(5, '0') : 'preview'}` },
     { col: '#c3e88d', txt: '  ● LOCAL ENGINE READY · LATTE 68°C · 100% OFFLINE' },
   ];
 

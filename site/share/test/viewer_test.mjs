@@ -638,7 +638,7 @@ await test('hosted links reject gzip output over the byte limit', async () => {
 await test('newer files ask for an update', async () => {
   const body = { v: 2, kind: 'conversation', schema: 2, title: 'x', start: '2026-10-24T00:00:00Z', entries: [] };
   await assert.rejects(Promise.resolve().then(() => V.readConversation(body)), /newer/);
-  assert.equal(V.errorText(new Error('newer')), '需要更新 dsh-go 才能打开');
+  assert.equal(V.errorText(new Error('newer')), '需要更新 kacrai 才能打开');
 });
 
 
@@ -821,11 +821,11 @@ await test('export filename keeps complete Unicode pairs after existing cleaning
   const context = {};
   runInNewContext(source.replace(anchor, anchor + '\n fileNameForTest: fileName,'), context);
   const fileName = context.DshgoViewer.fileNameForTest;
-  assert.equal(fileName('a'.repeat(39) + '😀x'), 'a'.repeat(39) + '.dshgo');
-  assert.equal(fileName('a'.repeat(38) + '😀x'), 'a'.repeat(38) + '😀.dshgo');
-  assert.equal(fileName('a'.repeat(41)), 'a'.repeat(40) + '.dshgo');
-  assert.equal(fileName(' / ' + 'a'.repeat(39) + '😀x'), 'a'.repeat(39) + '.dshgo');
-  assert.equal(fileName(' /:*?"<>| '), '对话.dshgo');
+  assert.equal(fileName('a'.repeat(39) + '😀x'), 'a'.repeat(39) + '.kacrai');
+  assert.equal(fileName('a'.repeat(38) + '😀x'), 'a'.repeat(38) + '😀.kacrai');
+  assert.equal(fileName('a'.repeat(41)), 'a'.repeat(40) + '.kacrai');
+  assert.equal(fileName(' / ' + 'a'.repeat(39) + '😀x'), 'a'.repeat(39) + '.kacrai');
+  assert.equal(fileName(' /:*?"<>| '), '对话.kacrai');
   assert.ok(fileName('a'.repeat(39) + '😀x').isWellFormed());
 });
 
@@ -896,7 +896,7 @@ await test('only the latest file selection may deliver a result', async () => {
   assert.deepEqual(results, [
     {
       mounts: [{ title: '修复登录重复提交', entries: 14, images: 1, latestText: true }],
-      titles: ['修复登录重复提交 · dsh-go'], detached: ['dragenter', 'dragover', 'dragleave', 'drop'], error: null,
+      titles: ['修复登录重复提交 · kacrai'], detached: ['dragenter', 'dragover', 'dragleave', 'drop'], error: null,
     },
     { mounts: [], titles: [], detached: [], error: '文件太大' },
     { mounts: [], titles: [], detached: [], error: '文件太大' },

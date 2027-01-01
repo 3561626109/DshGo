@@ -245,7 +245,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
     pluginTitleOf: (pkg) => ref.read(nativePluginTitleProvider(pkg)),
     queryPluginMentions: ({required query, prefix, required scope}) {
       final bridge = ref.read(nativeBridgeProvider);
-      if (bridge == null) return Future.value(DshGoMentionResult.empty);
+      if (bridge == null) return Future.value(KacrAiMentionResult.empty);
       return bridge.queryMentions(
         query: query,
         prefix: prefix,
@@ -1278,7 +1278,7 @@ class _ChatScreenState extends ConsumerState<ChatScreen> with WidgetsBindingObse
       }
       if (choice is NativeToolChoice) {
         if (ownsDraft() && mounted) {
-          final scope = DshGoScope(sessionId: ref.read(currentSessionProvider));
+          final scope = KacrAiScope(sessionId: ref.read(currentSessionProvider));
           unawaited(runNativeAction(context, ref, choice.action, scope: scope, composer: _nativeHost));
         }
         return;

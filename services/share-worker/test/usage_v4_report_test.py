@@ -21,12 +21,12 @@ class ReportTest(unittest.TestCase):
         self.db.row_factory = sqlite3.Row
         self.db.create_function("if", 3, lambda test, a, b: a if test else b)
         columns = [f"blob{i} TEXT" for i in range(1, 9)] + [f"double{i} REAL" for i in range(1, 17)]
-        self.db.execute(f"CREATE TABLE dshgo_usage_v4 (_sample_interval INTEGER, {', '.join(columns)})")
+        self.db.execute(f"CREATE TABLE kacrai_usage_v4 (_sample_interval INTEGER, {', '.join(columns)})")
 
     def point(self, day, device, name, values, *, model="test-model", sample=1):
         data = [sample, day, device, name, "1.0.21", "android", "test-maker", model, "android", *values]
         data += [0] * (25 - len(data))
-        self.db.execute(f"INSERT INTO dshgo_usage_v4 VALUES ({','.join('?' for _ in data)})", data)
+        self.db.execute(f"INSERT INTO kacrai_usage_v4 VALUES ({','.join('?' for _ in data)})", data)
 
     def query(self, sql):
         # Strip the Analytics API's ingestion-time window and output directive;
@@ -70,7 +70,7 @@ class ReportTest(unittest.TestCase):
         for source, mask in (("chat_log", 3), ("tavern", 63), ("companion", 63),
                              ("engine", 63 | (1 << 27) | (1 << 28))):
             with self.subTest(source=source):
-                self.db.execute("DELETE FROM dshgo_usage_v4")
+                self.db.execute("DELETE FROM kacrai_usage_v4")
                 for device in ("missing", "counts", "values", "complete"):
                     self.point(str(D0), device, "base", [1, 0, mask])
                 for device in ("counts", "complete", "no-base"):

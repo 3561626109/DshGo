@@ -33,10 +33,10 @@ class _Host {
       await request.drain<void>();
       Object? body;
       var status = 200;
-      if (path == '/dsh-go/v1/agent-host') {
+      if (path == '/kacrai/v1/agent-host') {
         status = host.hostAnswers;
         body = {'v': 1, 'version': '2.1.0', 'build': 'abc'};
-      } else if (path == '/dsh-go/v1/dsh') {
+      } else if (path == '/kacrai/v1/dsh') {
         if (request.method == 'POST') {
           if (!host.dshStartEntered.isCompleted) host.dshStartEntered.complete();
           if (host.dropDshStartSocket) {
@@ -157,7 +157,7 @@ void main() {
     expect(clients, isEmpty, reason: 'no DSH to log in to');
     expect(await client.agentHost!.call(), isNotNull);
     expect(l.agents, isNotNull);
-    expect(host.seen, containsAll(['GET /dsh-go/v1/agent-host', 'GET /dsh-go/v1/dsh']));
+    expect(host.seen, containsAll(['GET /kacrai/v1/agent-host', 'GET /kacrai/v1/dsh']));
     expect(host.seen.where((s) => s.startsWith('POST')), isEmpty, reason: 'nothing is started that is not there');
   });
 
@@ -167,7 +167,7 @@ void main() {
     await l.open();
     expect(l.hasDsh, isTrue);
     expect(clients, ['dsh-token 127.0.0.1:4000']);
-    expect(host.seen, contains('POST /dsh-go/v1/dsh'));
+    expect(host.seen, contains('POST /kacrai/v1/dsh'));
   });
 
   test('a running DSH is used as it is', () async {
@@ -193,7 +193,7 @@ void main() {
     final l = link();
     await l.open();
     await l.useDsh(install: true);
-    expect(host.seen, contains('POST /dsh-go/v1/dsh'));
+    expect(host.seen, contains('POST /kacrai/v1/dsh'));
     expect(l.dshInstalled, isTrue);
     expect(l.hasDsh, isTrue);
   });
@@ -410,14 +410,14 @@ void main() {
     expect(l.hasDsh, isFalse);
     expect(l.dshInstalled, isTrue);
     expect(l.dshStartSkipped, isTrue);
-    expect(host.seen, contains('GET /dsh-go/v1/dsh'));
+    expect(host.seen, contains('GET /kacrai/v1/dsh'));
     expect(host.seen.where((s) => s.startsWith('POST')), isEmpty);
 
     final replaced = l.clients.first;
     await l.useDsh();
     expect(await replaced, same(l.currentClient));
     expect(l.hasDsh, isTrue);
-    expect(host.seen, contains('POST /dsh-go/v1/dsh'));
+    expect(host.seen, contains('POST /kacrai/v1/dsh'));
   });
 
   test('autoStartDsh=false still reuses an already-running DSH', () async {
@@ -442,7 +442,7 @@ void main() {
     road.onBroken!(const GatewayException('closed'));
     await _until(() => phases.contains(HostLinkPhase.reconnecting) && l.status.isConnected);
     expect(l.hasDsh, isTrue);
-    expect(host.seen, contains('POST /dsh-go/v1/dsh'));
+    expect(host.seen, contains('POST /kacrai/v1/dsh'));
   });
 
   test('useDsh re-probes and starts DSH even when initial dshInstalled was false', () async {

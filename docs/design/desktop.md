@@ -1,4 +1,4 @@
-# DSH Go 桌面版
+# KacrAi 桌面版
 
 装上就是一台主机：找到或装好这台电脑上的 DSH、Claude、Codex、agy 等 Agent，手机扫一下码就连上，几台设备上的 Agent 可以进同一个群（[蜂巢](agent-hive.md)）。和手机 App 是同一份 Flutter 代码，当前支持 **Windows（x64）**、**macOS（13 及以上，Apple 芯片与 Intel）** 与 **Linux（x64）**。
 
@@ -16,20 +16,20 @@
 
 `HostKind.computer` 指一台有主机的电脑，`HostRef.computer(id)`。这台电脑的 id 是 `this`，配对过的电脑用它的公钥指纹。两者的区别只在怎样到达：
 
-- 这台电脑：读 `~/.dsh-go/agents/host.json`，直接连 `127.0.0.1`。没装就从 App 自带的文件装上并启动。
+- 这台电脑：读 `~/.kacrai/agents/host.json`，直接连 `127.0.0.1`。没装就从 App 自带的文件装上并启动。
 - 配对的电脑：经过网关的加密连接，在本机开一个转发端口。
 
 到达之后走的是同一套 HTTP 和 WebSocket 接口，所以对话、Agent、蜂巢不区分它们。
 
-DSH 是可选的：`GET /dsh-go/v1/dsh` 说它在不在；`POST {"action":"start"}` 找到并启动（`dsh web --host 127.0.0.1 --port 0 --no-open --patch <数据目录>/dsh/hive.yml`，复用已连接[蜂巢插件](agent-hive.md#webdsh-加入蜂巢)的用户实例），回 `{v:1, installed, version, running, port, token}`；`{"action":"install"}` 装上。没有 DSH 的电脑照样能用其他 Agent。托管 Web 启动不改用户的 DSH 设置和密钥。
+DSH 是可选的：`GET /kacrai/v1/dsh` 说它在不在；`POST {"action":"start"}` 找到并启动（`dsh web --host 127.0.0.1 --port 0 --no-open --patch <数据目录>/dsh/hive.yml`，复用已连接[蜂巢插件](agent-hive.md#webdsh-加入蜂巢)的用户实例），回 `{v:1, installed, version, running, port, token}`；`{"action":"install"}` 装上。没有 DSH 的电脑照样能用其他 Agent。托管 Web 启动不改用户的 DSH 设置和密钥。
 
-[官方 DSH Desktop 加入蜂巢](agent-hive.md#官方-dsh-desktop-加入蜂巢)由用户单独启用。该成员的会话在官方 Desktop 内运行，DSH Go 通过蜂巢收发任务和审批，点击会话会提示到官方 Desktop 中查看。
+[官方 DSH Desktop 加入蜂巢](agent-hive.md#官方-dsh-desktop-加入蜂巢)由用户单独启用。该成员的会话在官方 Desktop 内运行，KacrAi 通过蜂巢收发任务和审批，点击会话会提示到官方 Desktop 中查看。
 
 ## 网关
 
 ### 连接
 
-一条可靠的字节流（局域网 TCP、跨网自建零知识盲中继 [`dsh-go-relay/1`](gateway-relay.md)，或经中继带内协商升级的 WebRTC P2P 数据通道），里面是 `u16` 大端长度加一条 Noise 消息。握手用 `Noise_IK_25519_ChaChaPoly_SHA256`，prologue 是 `dsh-go-gateway/1`：发起方事先知道主机的公钥，双方的长期密钥就是身份，没有账号。普通重连时若同时配置了局域网地址与中继，发起方先给局域网短暂领先窗口再与中继竞速，只允许胜出路径发送激活 ping；一次性配对时严格先试局域网再回落中继，避免双路抢耗配对口令。
+一条可靠的字节流（局域网 TCP、跨网自建零知识盲中继 [`kacrai-relay/1`](gateway-relay.md)，或经中继带内协商升级的 WebRTC P2P 数据通道），里面是 `u16` 大端长度加一条 Noise 消息。握手用 `Noise_IK_25519_ChaChaPoly_SHA256`，prologue 是 `kacrai-gateway/1`：发起方事先知道主机的公钥，双方的长期密钥就是身份，没有账号。普通重连时若同时配置了局域网地址与中继，发起方先给局域网短暂领先窗口再与中继竞速，只允许胜出路径发送激活 ping；一次性配对时严格先试局域网再回落中继，避免双路抢耗配对口令。
 
 握手的两条消息各带一段 JSON：
 
@@ -59,7 +59,7 @@ DSH 是可选的：`GET /dsh-go/v1/dsh` 说它在不在；`POST {"action":"start
 
 主机生成口令，5 分钟有效、只能用一次，二维码和可复制的链接是同一个东西：
 
-`dshgo://pair?v=1&k=<公钥 base64url>&s=<口令 base64url>&n=<名字>&a=<ip:port>,<ip:port>[&r=<中继 URL>]`
+`kacrai://pair?v=1&k=<公钥 base64url>&s=<口令 base64url>&n=<名字>&a=<ip:port>,<ip:port>[&r=<中继 URL>]`
 
 `a` 与 `r` 至少存在其一：局域网配对只带 `a`，开启自建中继后附带规范化 `http(s)://` 地址 `r`（纯中继链接可省略 `a`）。扫码的一方先依次试局域网地址，不通再走 `r` 中继，把口令放进握手（若自建中继启用了 `RELAY_TOKEN`，客户端提示输入访问令牌并仅存于本机安全存储）。成功后双方互相记住公钥（以及可选中继地址），以后只认公钥。任何一方都能移除对方，移除后马上断开并清理对应中继令牌。
 
@@ -73,8 +73,8 @@ DSH 是可选的：`GET /dsh-go/v1/dsh` 说它在不在；`POST {"action":"start
 
 方案（按程序加一条规则，不按端口：端口会变，程序规则也不把别的东西放进来）：
 
-1. **别让系统来问。** 安装包（以后做）安装时加规则；没有安装包时，第一次打开配对页、监听之前，界面用一句话说明：“要让同一个 Wi-Fi 里的手机找到这台电脑，Windows 需要允许 DSH Go 的主机接入局域网，要你确认一次。”同意才提权执行 `netsh advfirewall firewall add rule name="DSH Go 主机" dir=in action=allow program="<安装目录>\data\node\node.exe" profile=private enable=yes`（程序规则同时覆盖 TCP 和 47115 的 UDP 发现）。只放“专用网络”，公用网络（咖啡馆）不放，手机在那里连不上，页面直说原因。
-2. **探测不需要提权，已实现。** 主机在 Windows 上开始监听后读一次防火墙：`GET /dsh-go/v1/gateway` 多一个 `firewall`：`allowed`（有放行规则）、`blocked`（有阻止规则，它压过放行）、`missing`（没有规则）、`null`（不是 Windows、只在回环上监听或查不到）。界面据此：`missing` 显示第 1 点的那句话和按钮；`blocked` 说“Windows 里有一条阻止规则”，同一个提权步骤先删旧规则再加；`allowed` 什么都不说。
+1. **别让系统来问。** 安装包（以后做）安装时加规则；没有安装包时，第一次打开配对页、监听之前，界面用一句话说明：“要让同一个 Wi-Fi 里的手机找到这台电脑，Windows 需要允许 KacrAi 的主机接入局域网，要你确认一次。”同意才提权执行 `netsh advfirewall firewall add rule name="KacrAi 主机" dir=in action=allow program="<安装目录>\data\node\node.exe" profile=private enable=yes`（程序规则同时覆盖 TCP 和 47115 的 UDP 发现）。只放“专用网络”，公用网络（咖啡馆）不放，手机在那里连不上，页面直说原因。
+2. **探测不需要提权，已实现。** 主机在 Windows 上开始监听后读一次防火墙：`GET /kacrai/v1/gateway` 多一个 `firewall`：`allowed`（有放行规则）、`blocked`（有阻止规则，它压过放行）、`missing`（没有规则）、`null`（不是 Windows、只在回环上监听或查不到）。界面据此：`missing` 显示第 1 点的那句话和按钮；`blocked` 说“Windows 里有一条阻止规则”，同一个提权步骤先删旧规则再加；`allowed` 什么都不说。
 3. **拒绝了也能用。** 不同意提权，电脑照常用，只是手机连不上，配对页保留那句话，不反复弹。
 4. **更新和卸载。** 规则按 `node.exe` 的路径，安装目录变了要重加；卸载删规则。
 5. **没选的做法**：全局打开某个端口（范围更大）；让用户自己去防火墙设置里点（会点错）；总是监听回环加中转（局域网直连是这个产品的第一条路）。
@@ -83,26 +83,26 @@ DSH 是可选的：`GET /dsh-go/v1/dsh` 说它在不在；`POST {"action":"start
 
 ### 找回来
 
-电脑换了地址时，App 向局域网广播 `{"dshgo":1,"find":"<公钥 sha256 前 16 位 hex>"}`（UDP 47115），认得自己的主机单播回答 `{"dshgo":1,"here":"…","port":n}`。回答只是线索，身份仍由握手确认。拨号出去的电脑连不上时也这样问（子网广播地址和 255.255.255.255），握手成功后才记下新地址。
+电脑换了地址时，App 向局域网广播 `{"kacrai":1,"find":"<公钥 sha256 前 16 位 hex>"}`（UDP 47115），认得自己的主机单播回答 `{"kacrai":1,"here":"…","port":n}`。回答只是线索，身份仍由握手确认。拨号出去的电脑连不上时也这样问（子网广播地址和 255.255.255.255），握手成功后才记下新地址。
 
 ### 电脑之间
 
-两台电脑配对后直接连一条 `hive` 流（每行一个 JSON 的蜂巢帧，放行规则和经手机时相同：`hive`、`t/…`、`to/…`），手机不在也能一起干活。手机连着两台电脑时可以替它们牵线：向一台要配对链接，交给另一台的 `POST /dsh-go/v1/gateway {"action":"join","link","relayToken?"}`。若对端通过自建中继可达，重连时同样先试局域网与 UDP 发现，失败后自动回落中继。
+两台电脑配对后直接连一条 `hive` 流（每行一个 JSON 的蜂巢帧，放行规则和经手机时相同：`hive`、`t/…`、`to/…`），手机不在也能一起干活。手机连着两台电脑时可以替它们牵线：向一台要配对链接，交给另一台的 `POST /kacrai/v1/gateway {"action":"join","link","relayToken?"}`。若对端通过自建中继可达，重连时同样先试局域网与 UDP 发现，失败后自动回落中继。
 
 ### 接口
 
-`/dsh-go/v1/gateway`，只给持有主机令牌的一方：
+`/kacrai/v1/gateway`，只给持有主机令牌的一方：
 
 - `GET` → `{v:1, id, name, listening, port, addresses, firewall, relay: {enabled, url, hasToken, status: "off"|"connecting"|"connected"|"error", error}, pairing: {link, expires}|null, devices: [{id, name, platform, kind: "app"|"computer", online, path: "lan"|"p2p"|"relay"|null, lastSeen}]}`（`relay` 永不回传令牌明文）
 - `GET ?watch=1` → 同样内容的 SSE，变了就发
 - `POST {"action":"pair"}`、`{"action":"cancel"}`、`{"action":"join","link","relayToken?"}`、`{"action":"rename","name"}`、`{"action":"remove","id"}`、`{"action":"firewall"}`、`{"action":"relay","enabled?","url?","token?"}`（`url`/`token` 传 `null` 或空串清空，省略则保持不变）
 
-命令行（`dsh-go-agents`）：
+命令行（`kacrai-agents`）：
 
-- `dsh-go-agents pair [--relay <url>] [--relay-token <tok>] [--json]` — 生成配对链接（可同时配置中继）
-- `dsh-go-agents join <link> [--relay-token <tok>] [--json]` — 加入另一台电脑（支持 `&r=` 中继链接）
-- `dsh-go-agents relay status | set <url> [--token <tok>] | on | off [--json]` — 查看或配置自建中继
-- `dsh-go-agents devices [--json]` — 列出已配对设备与当前连接路径（`lan` / `relay` / `offline`）
+- `kacrai-agents pair [--relay <url>] [--relay-token <tok>] [--json]` — 生成配对链接（可同时配置中继）
+- `kacrai-agents join <link> [--relay-token <tok>] [--json]` — 加入另一台电脑（支持 `&r=` 中继链接）
+- `kacrai-agents relay status | set <url> [--token <tok>] | on | off [--json]` — 查看或配置自建中继
+- `kacrai-agents devices [--json]` — 列出已配对设备与当前连接路径（`lan` / `relay` / `offline`）
 
 ### 经中继带内 P2P 直连升级
 
@@ -110,15 +110,15 @@ DSH 是可选的：`GET /dsh-go/v1/dsh` 说它在不在；`POST {"action":"start
 
 1. 在既有加密中继会话上打开 `p2p` 流，以按行分隔的 UTF-8 JSON（单行上限 128 KiB，每侧最多 64 条 trickle ICE，默认 15 秒超时）交换 `offer`（附合并后的 `iceServers`，来源依次为中继 `ready`、主机握手回包与默认公共 STUN）、`answer`、`ice` 与出错时的 `abort`。
 2. 协商有序二进制 DataChannel **`dsh-gw`**；通道上采用与远程传输一致的 `RTCH` 12 字节大端分片协议（`<= 8 KiB` 透传，`> 8 KiB` 按 8 KiB 切块重组），将其封装为标准网关字节流。
-3. `dsh-gw` 打开后，在其上重新执行完整的 `dsh-go-gateway/1` Noise IK 握手并发送激活 `ping`；客户端原子切换活跃会话至 `p2p` 并关闭旧中继会话，主机收到首条可解密传输帧后将路径切换为 `p2p`，上层本地转发端口与 `ComputerLink` 在线状态保持不断。
+3. `dsh-gw` 打开后，在其上重新执行完整的 `kacrai-gateway/1` Noise IK 握手并发送激活 `ping`；客户端原子切换活跃会话至 `p2p` 并关闭旧中继会话，主机收到首条可解密传输帧后将路径切换为 `p2p`，上层本地转发端口与 `ComputerLink` 在线状态保持不断。
 4. 任一环节失败、对方未声明 `p2p` 或超时（含无 `flutter_webrtc` 的鸿蒙端）均静默回退并关闭临时 Peer，不中断当前中继连接。
 
 ### 内置 DSH Remote 账号与同密钥统一路由
 
-独立 Agent 主机内置 ds-harness-remote 支持（`/dsh-go/v1/remote-account` GET/POST 与 `?watch=1` SSE）：
+独立 Agent 主机内置 ds-harness-remote 支持（`/kacrai/v1/remote-account` GET/POST 与 `?watch=1` SSE）：
 
 - **同密钥统一身份**：主机默认复用网关的 32 字节 X25519 公钥注册 `role:'host'`（仅在 409 / 吊销时轮换），并注册伴随 `role:'client'`（配对受限模式自动降级为 `hostOnly`）。移动端按 `identityKey` 自动合并同一台电脑的已配对条目与 DSH Remote 列表，不再重复显示。
-- **智能路由回落**：已配对电脑优先走网关路径（局域网 → 自建 `dsh-go-relay/1` + 带内 WebRTC P2P）；离线或离开局域网且未配自建中继返回 `unreachable` 时，若同账号下存在同密钥在线 DSH Remote 主机，自动核验相同 32 字节公钥并回落至 DSH Remote（不绕过 `keyChanged` 校验），且无 DSH 引擎时保持 `hasDsh: false`（agents-only 模式正常工作）。
+- **智能路由回落**：已配对电脑优先走网关路径（局域网 → 自建 `kacrai-relay/1` + 带内 WebRTC P2P）；离线或离开局域网且未配自建中继返回 `unreachable` 时，若同账号下存在同密钥在线 DSH Remote 主机，自动核验相同 32 字节公钥并回落至 DSH Remote（不绕过 `keyChanged` 校验），且无 DSH 引擎时保持 `hasDsh: false`（agents-only 模式正常工作）。
 - **多主机并发蜂巢**：客户端 `RemoteAccount` 按主机 ID 维护并发连接池；手机蜂巢可同时接入多台 DSH Remote 主机，桌面「设备」页登录后可一键让同账号下多台其他电脑并发「加入蜂巢 / 断开」。
 
 ## 界面
@@ -160,11 +160,11 @@ Linux 桌面端与 Windows 共用 `app/lib/desktop/`、独立 Agent 主机和 No
 
 ### 已支持能力与实现要点
 
-- **GTK3 原生宿主（`app/linux/`）**：可执行文件为 `dsh_go`（`BINARY_NAME=dsh_go`），应用 ID 为 `io.github.ccch1mneyyy.dsh_go`（`APPLICATION_ID`，启动时调用 `g_set_prgname` 与 `.desktop` 的 `StartupWMClass` 对齐，并以 `G_APPLICATION_DEFAULT_FLAGS` 维持单实例——二次启动直接拉起/显示既有主窗口，避免重复实例退出时中断共享的本机 Agent Host）。默认窗口 `1180 × 760`、最小 `880 × 600`；启动底色按 GTK 主题偏好匹配深色 `#1C1F28` 或浅色 `#F0F4FD`（同时设置 `GtkWindow` CSS 与 `FlView` 背景，避免首帧绘制前闪烁）；打包圆角 256×256 `app/linux/runner/resources/app_icon.png` 至 `data/flutter_assets/desktop/app_icon.png` 供窗口与托盘共用；支持 `--minimized` 静默启动（跳过 `first-frame` 自动显示，交由 `DesktopWindow.init` 在托盘不可用时再前台拉起）。GNOME/Wayland 下保留 `GtkHeaderBar` 配合 `TitleBarStyle.hidden` 维持 CSD 阴影，非 GNOME X11 窗口管理器跳过 `GtkHeaderBar` 并始终设置 `GtkWindow` 标题以便清除原生装饰。
+- **GTK3 原生宿主（`app/linux/`）**：可执行文件为 `kacrai`（`BINARY_NAME=kacrai`），应用 ID 为 `io.github.ccch1mneyyy.kacrai`（`APPLICATION_ID`，启动时调用 `g_set_prgname` 与 `.desktop` 的 `StartupWMClass` 对齐，并以 `G_APPLICATION_DEFAULT_FLAGS` 维持单实例——二次启动直接拉起/显示既有主窗口，避免重复实例退出时中断共享的本机 Agent Host）。默认窗口 `1180 × 760`、最小 `880 × 600`；启动底色按 GTK 主题偏好匹配深色 `#1C1F28` 或浅色 `#F0F4FD`（同时设置 `GtkWindow` CSS 与 `FlView` 背景，避免首帧绘制前闪烁）；打包圆角 256×256 `app/linux/runner/resources/app_icon.png` 至 `data/flutter_assets/desktop/app_icon.png` 供窗口与托盘共用；支持 `--minimized` 静默启动（跳过 `first-frame` 自动显示，交由 `DesktopWindow.init` 在托盘不可用时再前台拉起）。GNOME/Wayland 下保留 `GtkHeaderBar` 配合 `TitleBarStyle.hidden` 维持 CSD 阴影，非 GNOME X11 窗口管理器跳过 `GtkHeaderBar` 并始终设置 `GtkWindow` 标题以便清除原生装饰。
 - **无边框窗口与主题同步（`app/lib/desktop/ui/desktop_frame.dart`、`app/lib/desktop/window.dart`）**：未最大化时叠加 1px 内描边（`DshSurfaces.chrome.hairline`，缺省回退深色 `white@0.11` / 浅色 `black@0.12`）与 5px 边缘/四角拖拽缩放区（`DragToResizeArea`），最大化时移除以贴齐屏幕边缘且保持子页面状态不重建；`DesktopWindow.syncBrightness` 在 Linux 上将应用明暗主题去重同步至 GTK3（`windowManager.setBrightness`），让 AppIndicator 托盘菜单与系统文件选择框跟随明暗模式。
-- **系统托盘与开机自启（`app/lib/desktop/window.dart`）**：初始化托盘前先经 D-Bus 查询 `org.kde.StatusNotifierWatcher` 的 `IsStatusNotifierHostRegistered`，确认桌面存在活跃托盘宿主后再经 `tray_manager`（AppIndicator / `libayatana-appindicator3`）加载 `desktop/app_icon.png`（跳过 Linux 不支持的 `setToolTip` 并隐藏「检查更新」菜单项）；未检测到活跃托盘宿主时保持未就绪，关闭窗口直接退出且 `--minimized` 前台拉起，避免窗口隐入无法唤回的后台。开机自启写入 XDG Autostart 文件：优先 `$XDG_CONFIG_HOME/autostart/dsh-go.desktop`，未设置时回退 `~/.config/autostart/dsh-go.desktop`，在 AppImage 下优先写入持久化环境变量 `APPIMAGE` 路径而非临时挂载路径，以 `<可执行文件> --minimized` 启动，关闭时幂等删除；AppImage 换了新版本文件后，下次打开时自启项会跟着改到新文件。
+- **系统托盘与开机自启（`app/lib/desktop/window.dart`）**：初始化托盘前先经 D-Bus 查询 `org.kde.StatusNotifierWatcher` 的 `IsStatusNotifierHostRegistered`，确认桌面存在活跃托盘宿主后再经 `tray_manager`（AppIndicator / `libayatana-appindicator3`）加载 `desktop/app_icon.png`（跳过 Linux 不支持的 `setToolTip` 并隐藏「检查更新」菜单项）；未检测到活跃托盘宿主时保持未就绪，关闭窗口直接退出且 `--minimized` 前台拉起，避免窗口隐入无法唤回的后台。开机自启写入 XDG Autostart 文件：优先 `$XDG_CONFIG_HOME/autostart/kacrai.desktop`，未设置时回退 `~/.config/autostart/kacrai.desktop`，在 AppImage 下优先写入持久化环境变量 `APPIMAGE` 路径而非临时挂载路径，以 `<可执行文件> --minimized` 启动，关闭时幂等删除；AppImage 换了新版本文件后，下次打开时自启项会跟着改到新文件。
 - **文件打开与下载目录（`app/lib/desktop/native/files_channel.dart`）**：`dsh/files` 使用 `xdg-open` 打开文件，对可执行脚本、二进制与启动器后缀（`.sh`、`.bash`、`.zsh`、`.ksh`、`.csh`、`.fish`、`.desktop`、`.appimage`、`.run`、`.bin`、`.jar`）以及带可执行权限位（`mode & 0x49 != 0`）的无后缀常规文件改为打开其所在目录，避免直接执行 Agent 生成的文件（目录与带普通后缀的文件不受影响）；非零退出码返回 `open_failed`。`saveToDownloads` 统一使用 `Platform.pathSeparator` 拼装路径，当系统下载目录未返回时回退 `$HOME/Downloads`，保存至 `<Downloads>/DSH-Go`。
-- **随包 Node、一键运行 AppImage 与 CI**：`tooling/build-desktop-linux.sh` 在 Linux `x86_64` 上默认输出单文件 Type 2 AppImage（`dsh-go-linux-x64-<version>.AppImage`，使用静态 FUSE3 `type2-runtime` `20251108`，无需 `libfuse2`，支持 `--format all|appimage|tar`）与便携 `tar.gz`；内置经 SHA-256 校验的 Node.js `22.24.0`（`linux-x64`，位于 `data/node/node`）及非默认插件依赖库（`libayatana-appindicator3`、`libdbusmenu`、`libsecret-1`），并通过 `patchelf` 将插件与随包库统一设为 `$ORIGIN` RPATH（不污染子进程 `LD_LIBRARY_PATH`）。通过 AppImage 启动时，`tooling/desktop/AppRun` 首次会将内置 Node 原子缓存至 `~/.dsh-go/runtime/node-22.24.0/node` 并经 `DSH_BUNDLED_NODE` 交给 `LocalHost`，防止后台独立 Agent 主机锁住 `/tmp/.mount_*` 或重启后自启失效；未检测到内置 Node 时回落 PATH 上 `node >= 22`（与 Windows 便携包一致不额外内置 `npm`，可选的一键安装 npm 生态 CLI/DSH 仍需系统 `PATH` 上具备 `npm`）。便携 `tar.gz` 另附带 `tooling/desktop/dsh-go.desktop`（声明 `StartupWMClass=io.github.ccch1mneyyy.dsh_go`）与 `tooling/desktop/install-linux.sh`。Ubuntu 22.04（glibc 2.35 基线）构建与产物验收由 `.github/workflows/desktop-linux.yml` 负责。
+- **随包 Node、一键运行 AppImage 与 CI**：`tooling/build-desktop-linux.sh` 在 Linux `x86_64` 上默认输出单文件 Type 2 AppImage（`kacrai-linux-x64-<version>.AppImage`，使用静态 FUSE3 `type2-runtime` `20251108`，无需 `libfuse2`，支持 `--format all|appimage|tar`）与便携 `tar.gz`；内置经 SHA-256 校验的 Node.js `22.24.0`（`linux-x64`，位于 `data/node/node`）及非默认插件依赖库（`libayatana-appindicator3`、`libdbusmenu`、`libsecret-1`），并通过 `patchelf` 将插件与随包库统一设为 `$ORIGIN` RPATH（不污染子进程 `LD_LIBRARY_PATH`）。通过 AppImage 启动时，`tooling/desktop/AppRun` 首次会将内置 Node 原子缓存至 `~/.kacrai/runtime/node-22.24.0/node` 并经 `DSH_BUNDLED_NODE` 交给 `LocalHost`，防止后台独立 Agent 主机锁住 `/tmp/.mount_*` 或重启后自启失效；未检测到内置 Node 时回落 PATH 上 `node >= 22`（与 Windows 便携包一致不额外内置 `npm`，可选的一键安装 npm 生态 CLI/DSH 仍需系统 `PATH` 上具备 `npm`）。便携 `tar.gz` 另附带 `tooling/desktop/kacrai.desktop`（声明 `StartupWMClass=io.github.ccch1mneyyy.kacrai`）与 `tooling/desktop/install-linux.sh`。Ubuntu 22.04（glibc 2.35 基线）构建与产物验收由 `.github/workflows/desktop-linux.yml` 负责。
 
 ### Linux 暂不支持项
 
@@ -173,5 +173,5 @@ Linux 桌面端与 Windows 共用 `app/lib/desktop/`、独立 Agent 主机和 No
 - **剪贴板图片与文件粘贴附件**：普通纯文本粘贴正常工作；`DesktopClipboardReader`（粘贴剪贴板图片或复制的文件）只有 Windows 和 macOS 的原生实现（`dsh/desktop` 通道），Linux 请通过文件选择器添加附件。
 - **系统文件拖拽（Drag-and-Drop）**：`DesktopFileDrop` 依赖 Windows 和 macOS 的 `dsh/desktop` 拖拽回调，Linux 暂不支持从文件管理器拖入窗口添加附件。
 - **界面提示音**：`dsh/feel` 在 Windows 上通过 `winmm.dll`、在 macOS 上通过 `AVAudioPlayer` 播放 WAV；Linux 上 `probe` 返回 `{haptics: false, sounds: false}`，设置中的声音分区自动隐藏，无提示音。
-- **Windows 防火墙 UAC 提权**：仅 Windows 适用；Linux 上 `GET /dsh-go/v1/gateway` 返回 `firewall: null`，首次向导与设备页均不显示防火墙卡片（如本机启用了 ufw/firewalld，请按需放行局域网入站）。
+- **Windows 防火墙 UAC 提权**：仅 Windows 适用；Linux 上 `GET /kacrai/v1/gateway` 返回 `firewall: null`，首次向导与设备页均不显示防火墙卡片（如本机启用了 ufw/firewalld，请按需放行局域网入站）。
 - **应用内自更新**：Linux 暂无应用内安装器，`appUpdateProvider` 中 `checkable` 为 `false`，首次向导第 2 步自动更新开关与第 4 步摘要均不展示该项；升级需下载新版便携包覆盖或从源码重新构建。

@@ -5,7 +5,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-en-dark.webp">
-    <img src="docs/assets/hero-en-light.webp" alt="DSH Go：AIエージェントを、ポケットの中に" width="100%">
+    <img src="docs/assets/hero-en-light.webp" alt="KacrAi：AIエージェントを、ポケットの中に" width="100%">
   </picture>
 </p>
 
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ccch1mneyyy/dsh-go/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
+  <a href="https://github.com/ccch1mneyyy/kacrai/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
   <a href="app/ios/README.md"><img alt="iOS 15+" src="https://img.shields.io/badge/iOS-15%2B-4B67B4?style=flat-square&logo=apple&logoColor=white&labelColor=2B3245"></a>
   <a href="app/ohos/README.md"><img alt="HarmonyOS 7+" src="https://img.shields.io/badge/HarmonyOS-7%2B-4B67B4?style=flat-square&labelColor=2B3245"></a>
   <a href="docs/design/desktop.md"><img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-4B67B4?style=flat-square&logo=windows&logoColor=white&labelColor=2B3245"></a>
@@ -26,12 +26,12 @@
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/319451"><img src="https://trendshift.io/api/badge/trendshift/repositories/319451/daily" alt="DSH Go：Trendshift 全言語デイリー1位（2026-10-30）" width="240" height="53"></a>
+  <a href="https://trendshift.io/repositories/319451"><img src="https://trendshift.io/api/badge/trendshift/repositories/319451/daily" alt="KacrAi：Trendshift 全言語デイリー1位（2026-10-30）" width="240" height="53"></a>
 </p>
 
 <a id="download"></a>
 <p align="center">
-  <a href="https://github.com/ccch1mneyyy/dsh-go/releases/latest"><img alt="GitHub Releases からダウンロード" src="https://img.shields.io/badge/GitHub%20Releases-Download-4B67B4?style=for-the-badge&logo=github&logoColor=white&labelColor=2B3245"></a>&emsp;<a href="https://go.chimneys.ai/download"><img alt="go.chimneys.ai からダウンロード" src="https://img.shields.io/badge/go.chimneys.ai-Download%20page-4B67B4?style=for-the-badge&labelColor=2B3245"></a>&emsp;<a href="https://github.com/ccch1mneyyy/dsh-go/stargazers"><img alt="GitHub Star 数" src="https://img.shields.io/github/stars/ccch1mneyyy/dsh-go?style=for-the-badge&logo=github&label=Star&color=4B67B4&labelColor=2B3245"></a>
+  <a href="https://github.com/ccch1mneyyy/kacrai/releases/latest"><img alt="GitHub Releases からダウンロード" src="https://img.shields.io/badge/GitHub%20Releases-Download-4B67B4?style=for-the-badge&logo=github&logoColor=white&labelColor=2B3245"></a>&emsp;<a href="https://go.chimneys.ai/download"><img alt="go.chimneys.ai からダウンロード" src="https://img.shields.io/badge/go.chimneys.ai-Download%20page-4B67B4?style=for-the-badge&labelColor=2B3245"></a>&emsp;<a href="https://github.com/ccch1mneyyy/kacrai/stargazers"><img alt="GitHub Star 数" src="https://img.shields.io/github/stars/ccch1mneyyy/kacrai?style=for-the-badge&logo=github&label=Star&color=4B67B4&labelColor=2B3245"></a>
 </p>
 
 <p align="center">
@@ -118,12 +118,12 @@
 
 ## インストール
 
-- **Android（8.0+）**：[GitHub Releases](https://github.com/ccch1mneyyy/dsh-go/releases/latest) または [go.chimneys.ai](https://go.chimneys.ai/download) から `arm64` APK を入手（アプリ内更新対応）。
+- **Android（8.0+）**：[GitHub Releases](https://github.com/ccch1mneyyy/kacrai/releases/latest) または [go.chimneys.ai](https://go.chimneys.ai/download) から `arm64` APK を入手（アプリ内更新対応）。
 - **iOS（15.0+）**：Releases の `*-ios-unsigned.ipa` を自己署名するか、[app/ios/README.md](app/ios/README.md) に沿ってビルドします。
 - **HarmonyOS（7.0 / API 26+）**：Releases の `*-ohos-unsigned.hap` をサイドロードします（[初回導入ガイド](docs/design/harmonyos/first-device.md) · [app/ohos/README.md](app/ohos/README.md)）。
-- **Windows（x64）**：`dsh-go-windows-x64-*.zip` を展開して起動（Node 22 と VC++ ランタイム同梱。スマホから QR コードを読み取るだけで LAN ペアリングできます）。
-- **macOS（13 以降）**：`dsh-go-macos-arm64-*.dmg`（Apple シリコン）または `dsh-go-macos-x64-*.dmg`（Intel）をダウンロードし、DSH Go を「アプリケーション」へドラッグします。Apple の公証を受けていないため、初回の起動がブロックされたら「システム設定 › プライバシーとセキュリティ」で**このまま開く**を選んでください。Node 22 と npm を同梱し、アプリ内で更新できます。
-- **Linux（x64）**：単一ファイルでそのまま起動できる `dsh-go-linux-x64-*.AppImage`（実行権限を付与してそのまま起動。Node 22 とトレイ・シークレット用ライブラリを同梱し `libfuse2` 不要）、または `dsh-go-linux-x64-*.tar.gz` を展開して `./dsh_go` を起動（任意で `./install-linux.sh` でランチャーとアイコンを登録）。
+- **Windows（x64）**：`kacrai-windows-x64-*.zip` を展開して起動（Node 22 と VC++ ランタイム同梱。スマホから QR コードを読み取るだけで LAN ペアリングできます）。
+- **macOS（13 以降）**：`kacrai-macos-arm64-*.dmg`（Apple シリコン）または `kacrai-macos-x64-*.dmg`（Intel）をダウンロードし、KacrAi を「アプリケーション」へドラッグします。Apple の公証を受けていないため、初回の起動がブロックされたら「システム設定 › プライバシーとセキュリティ」で**このまま開く**を選んでください。Node 22 と npm を同梱し、アプリ内で更新できます。
+- **Linux（x64）**：単一ファイルでそのまま起動できる `kacrai-linux-x64-*.AppImage`（実行権限を付与してそのまま起動。Node 22 とトレイ・シークレット用ライブラリを同梱し `libfuse2` 不要）、または `kacrai-linux-x64-*.tar.gz` を展開して `./kacrai` を起動（任意で `./install-linux.sh` でランチャーとアイコンを登録）。
 
 初回起動時は**この端末で実行**・**リモートホスト接続**・**酒場のみ**から選べ、後者 2 つはローカルランタイム不要です。
 
@@ -134,7 +134,7 @@
 - **Android**（Linux x86_64、前提環境は [CONTRIBUTING.en.md](CONTRIBUTING.en.md) を参照）：
 
 ```bash
-git clone https://github.com/ccch1mneyyy/dsh-go.git && cd dsh-go
+git clone https://github.com/ccch1mneyyy/kacrai.git && cd kacrai
 bash tooling/setup-toolchain.sh && source tooling/env.sh
 bash runtime/build-runtime.sh arm64-v8a
 bash tooling/build-apk.sh -f arm64 --no-companion
@@ -144,7 +144,7 @@ bash tooling/build-apk.sh -f arm64 --no-companion
 - **HarmonyOS**：[app/ohos/README.md](app/ohos/README.md) と[初回導入ガイド](docs/design/harmonyos/first-device.md) を参照。
 - **Windows デスクトップ**：`tooling/build-desktop.ps1` と [docs/design/desktop.md](docs/design/desktop.md) を参照。
 - **macOS デスクトップ**：Flutter 3.47.7 と Xcode を入れて `tooling/build-desktop-macos.sh --out dist` を実行すると、チップごとに `.dmg` ができます（[docs/design/desktop.md](docs/design/desktop.md) 参照）。
-- **Linux デスクトップ（x64）**：[CONTRIBUTING.en.md](CONTRIBUTING.en.md) の GTK3 ビルド依存を導入し、`tooling/build-desktop-linux.sh --out dist` を実行して `dsh-go-linux-x64-*.AppImage` を直接起動（または `.tar.gz` を展開・`./dsh_go` を起動。[docs/design/desktop.md](docs/design/desktop.md) 参照）。
+- **Linux デスクトップ（x64）**：[CONTRIBUTING.en.md](CONTRIBUTING.en.md) の GTK3 ビルド依存を導入し、`tooling/build-desktop-linux.sh --out dist` を実行して `kacrai-linux-x64-*.AppImage` を直接起動（または `.tar.gz` を展開・`./kacrai` を起動。[docs/design/desktop.md](docs/design/desktop.md) 参照）。
 
 </details>
 
@@ -165,7 +165,7 @@ AI の応答やツール実行は誤ることがあり、外部ページやフ�
 
 ## コミュニティと貢献
 
-現在、外部からの Pull Request は受け付けていません。不具合報告や提案は [Issues](https://github.com/ccch1mneyyy/dsh-go/issues) へどうぞ（[CONTRIBUTING.en.md](CONTRIBUTING.en.md)）。プラグイン開発は[ガイド](docs/plugins/en/README.md)と [SDK](sdk/plugin-kit/README.en.md) から始められます。セキュリティ問題は [SECURITY.en.md](SECURITY.en.md) 経由で非公開にご報告ください。
+現在、外部からの Pull Request は受け付けていません。不具合報告や提案は [Issues](https://github.com/ccch1mneyyy/kacrai/issues) へどうぞ（[CONTRIBUTING.en.md](CONTRIBUTING.en.md)）。プラグイン開発は[ガイド](docs/plugins/en/README.md)と [SDK](sdk/plugin-kit/README.en.md) から始められます。セキュリティ問題は [SECURITY.en.md](SECURITY.en.md) 経由で非公開にご報告ください。
 
 <a id="community"></a>
 
@@ -173,14 +173,14 @@ AI の応答やツール実行は誤ることがあり、外部ページやフ�
 - **姉妹プロジェクト：** **[DSH-TUI](https://tui.chimneys.ai/)**（[GitHub](https://github.com/ccch1mneyyy/dsh-TUI)）— 同一作者による DeepSeek Harness 向けターミナル UI。
 
 <p align="center">
-  <a href="https://qm.qq.com/q/OEy2RqZnqY"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/qr-qq-en-dark.webp"><img src="docs/assets/qr-qq-en-light.webp" width="260" alt="QQグループ DSH-Go!! 番号 1132118290"></picture></a>&emsp;&emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/qr-wechat-en-dark.webp"><img src="docs/assets/qr-wechat-en-light.webp" width="260" alt="WeChatグループ DSHGo 2群"></picture>
+  <a href="https://qm.qq.com/q/OEy2RqZnqY"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/qr-qq-en-dark.webp"><img src="docs/assets/qr-qq-en-light.webp" width="260" alt="QQグループ DSH-Go!! 番号 1132118290"></picture></a>&emsp;&emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/qr-wechat-en-dark.webp"><img src="docs/assets/qr-wechat-en-light.webp" width="260" alt="WeChatグループ KacrAi 2群"></picture>
 </p>
 
 ## ライセンスと謝辞
 
 - **コード：** 本体は [AGPL-3.0](LICENSE)、`sdk/` と `examples/` は **MIT**。サードパーティ表記は [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md) にまとめています。
-- **ブランドと素材：** DSH Go の名称・ロゴ・マスコット（Deepy・クジラ娘）は AGPL-3.0 の対象外です。改変版を配布する場合は独自の名称と素材へ差し替えてください（[ASSETS.md](ASSETS.md)）。
-- **派生版の配布：** 学習やセルフホスト目的のフォークは歓迎です。派生プロダクトを公開する際は事前に [Issues](https://github.com/ccch1mneyyy/dsh-go/issues) または[コミュニティ](#community)から [ccch1mneyyy](https://github.com/ccch1mneyyy) へ連絡し、本リポジトリを明記してください。
+- **ブランドと素材：** KacrAi の名称・ロゴ・マスコット（Deepy・クジラ娘）は AGPL-3.0 の対象外です。改変版を配布する場合は独自の名称と素材へ差し替えてください（[ASSETS.md](ASSETS.md)）。
+- **派生版の配布：** 学習やセルフホスト目的のフォークは歓迎です。派生プロダクトを公開する際は事前に [Issues](https://github.com/ccch1mneyyy/kacrai/issues) または[コミュニティ](#community)から [ccch1mneyyy](https://github.com/ccch1mneyyy) へ連絡し、本リポジトリを明記してください。
 - **謝辞：** [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness)、[DSH-TUI](https://github.com/ccch1mneyyy/dsh-TUI)、[ds-harness-remote](https://github.com/liguobao/ds-harness-remote)。
 
-<p align="center"><sub>DSH Go は非公式のコミュニティ製クライアントであり、DeepSeek と提携・承認関係にはありません。</sub></p>
+<p align="center"><sub>KacrAi は非公式のコミュニティ製クライアントであり、DeepSeek と提携・承認関係にはありません。</sub></p>

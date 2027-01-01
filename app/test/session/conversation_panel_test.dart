@@ -171,7 +171,7 @@ void main() {
       tester.view.viewInsets = const FakeViewPadding(bottom: 300);
       await tester.pumpAndSettle();
 
-      const longDraft = '《DSH Go 的 SSH 手册》放进猫窝自己的知识库，归在 05-渠道与运维。总索引和现况总览都已指向新手册。手册写了连接命令、手机换网后怎么更新 IPv6，以及';
+      const longDraft = '《KacrAi 的 SSH 手册》放进猫窝自己的知识库，归在 05-渠道与运维。总索引和现况总览都已指向新手册。手册写了连接命令、手机换网后怎么更新 IPv6，以及';
       final controller = tester.widget<TextField>(find.byType(TextField)).controller!;
       controller.text = longDraft;
       await tester.pumpAndSettle();
@@ -284,7 +284,7 @@ void main() {
       await tester.pumpAndSettle();
       tester.view.viewInsets = const FakeViewPadding(bottom: 300);
       await tester.pumpAndSettle();
-      controller.text = '《DSH Go 的 SSH 手册》放进猫窝自己的知识库，归在 05-渠道与运维。总索引和现况总览都已指向新手册。手册写了连接命令、手机换网后怎么更新 IPv6，以及';
+      controller.text = '《KacrAi 的 SSH 手册》放进猫窝自己的知识库，归在 05-渠道与运维。总索引和现况总览都已指向新手册。手册写了连接命令、手机换网后怎么更新 IPv6，以及';
       await tester.pumpAndSettle();
 
       await tester.tap(find.byKey(const ValueKey('composer-model')));
@@ -821,7 +821,7 @@ void main() {
         harness: _harness(
           extra: [
             nativePanelsProvider.overrideWithValue(const [
-              NativePanel(package: 'toolbox', id: 'about', title: '状态', placement: {DshGoPanel.pluginPage}),
+              NativePanel(package: 'toolbox', id: 'about', title: '状态', placement: {KacrAiPanel.pluginPage}),
             ]),
           ],
         ),
@@ -864,9 +864,9 @@ void main() {
 
     testWidgets('several plugin panels get a row, whichever place they asked for', (tester) async {
       await withPanels(tester, const [
-        NativePanel(package: 'a', id: 'chat', title: '工具', placement: {DshGoPanel.chatPanel}),
-        NativePanel(package: 'a', id: 'tab', title: '统计', placement: {DshGoPanel.sessionTab}),
-        NativePanel(package: 'b', id: 'all', title: '大全', placement: {DshGoPanel.features}),
+        NativePanel(package: 'a', id: 'chat', title: '工具', placement: {KacrAiPanel.chatPanel}),
+        NativePanel(package: 'a', id: 'tab', title: '统计', placement: {KacrAiPanel.sessionTab}),
+        NativePanel(package: 'b', id: 'all', title: '大全', placement: {KacrAiPanel.features}),
       ]);
       expect(find.byKey(const ValueKey('pane-native|a|chat')), findsOneWidget);
       expect(find.byKey(const ValueKey('pane-native|a|tab')), findsOneWidget);
@@ -875,7 +875,7 @@ void main() {
 
     testWidgets('one plugin panel fills it, no row', (tester) async {
       await withPanels(tester, const [
-        NativePanel(package: 'a', id: 'chat', title: '工具', placement: {DshGoPanel.chatPanel}),
+        NativePanel(package: 'a', id: 'chat', title: '工具', placement: {KacrAiPanel.chatPanel}),
       ]);
       expect(find.byKey(const ValueKey('pane-native|a|chat')), findsNothing);
       expect(find.text('这段对话还没有插件面板'), findsNothing);

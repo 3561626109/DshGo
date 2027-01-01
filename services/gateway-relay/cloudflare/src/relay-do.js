@@ -1,4 +1,4 @@
-// Cloudflare Durable Object (WebSocket Hibernation API) implementing dsh-go-relay/1.
+// Cloudflare Durable Object (WebSocket Hibernation API) implementing kacrai-relay/1.
 // One RelayRoom DO instance is addressed per host keyHash (`env.RELAY_ROOM.idFromName(keyHash)`).
 // All durable per-socket state is persisted via `ws.serializeAttachment` so idle hosts survive DO hibernation.
 import {

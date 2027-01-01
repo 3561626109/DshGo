@@ -1,4 +1,4 @@
-// `check`: what the dsh-go app and the bridge will say about a plugin, before
+// `check`: what the kacrai app and the bridge will say about a plugin, before
 // you install it. Manifest problems come from the bridge's own parser
 // (lib/bridge/, copied from runtime/bridge), view problems from a line-by-line
 // twin of the app's parser (lib/view-check.js), with the app's words.
@@ -18,7 +18,7 @@ import { BUDGETS, bindingsIn, checkView, labeled } from './view-check.js'
 
 export { checkView, BUDGETS }
 
-const VIEW_KEY = 'dsh-go/view'
+const VIEW_KEY = 'kacrai/view'
 const ICONS = new Set(JSON.parse(readFileSync(new URL('../schema/view.schema.json', import.meta.url), 'utf8')).$defs.icon.anyOf[0].enum)
 
 // ── words (the check's own; issue texts come from the app / bridge) ─────────
@@ -27,7 +27,7 @@ const WORDS = {
   zh: {
     error: '错误', warn: '提示', note: '提示', fatal: '错误',
     plugin: (name, version) => `${name}${version ? ` ${version}` : ''}`,
-    noDshGo: '没有 dshGo 清单：只有工具卡（presentationMeta）这类零成本扩展',
+    noKacrAi: '没有 dshGo 清单：只有工具卡（presentationMeta）这类零成本扩展',
     manifest: { ok: '原生界面能显示', invalid: '清单无效，原生部分不显示', unsupported: '协议版本不被支持，原生部分不显示', 'needs-app': 'App 版本太低，原生部分不显示', degraded: '已降级' },
     counts: (c) => [
       c['composer.actions'] && `胶囊 ${c['composer.actions']}`,
@@ -85,7 +85,7 @@ const WORDS = {
   en: {
     error: 'error', warn: 'note', note: 'note', fatal: 'error',
     plugin: (name, version) => `${name}${version ? ` ${version}` : ''}`,
-    noDshGo: 'No dshGo manifest: only zero-cost extensions such as tool cards (presentationMeta)',
+    noKacrAi: 'No dshGo manifest: only zero-cost extensions such as tool cards (presentationMeta)',
     manifest: { ok: 'Native UI shows', invalid: 'Invalid manifest; the native part is not shown', unsupported: 'Protocol version not supported; the native part is not shown', 'needs-app': 'App too old; the native part is not shown', degraded: 'Degraded' },
     counts: (c) => [
       c['composer.actions'] && `${c['composer.actions']} capsule(s)`,
@@ -387,7 +387,7 @@ async function loadHostHalf(pkgJson, dir, w) {
   const saved = process.env.DSH_HOME
   const { mkdtempSync, rmSync } = await import('node:fs')
   const { tmpdir } = await import('node:os')
-  const home = mkdtempSync(join(tmpdir(), 'dsh-go-check-'))
+  const home = mkdtempSync(join(tmpdir(), 'kacrai-check-'))
   process.env.DSH_HOME = home
   try {
     return await loadIn(pkgJson, dir, w)
@@ -549,7 +549,7 @@ export async function checkPlugin(dirOrFile, options = {}) {
 
 // ── single view ───────────────────────────────────────────────────────────
 
-/** Check a view file (or a tool result meta `{ "dsh-go/view": … }`). */
+/** Check a view file (or a tool result meta `{ "kacrai/view": … }`). */
 export function checkViewText(text, options = {}) {
   const w = words(options.lang)
   let json
@@ -612,7 +612,7 @@ export function formatReport(report, lang) {
   if (report.kind === 'plugin') {
     out.push(w.plugin(report.name ?? report.target, report.version))
     for (const i of report.package) line(i)
-    if (report.manifest === null) out.push(`  ${w.noDshGo}`)
+    if (report.manifest === null) out.push(`  ${w.noKacrAi}`)
     else if (report.manifest) {
       const m = report.manifest
       const counts = w.counts(m.counts)

@@ -6,8 +6,8 @@ import { mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { test } from 'node:test';
-import { AgentHub } from '../bridge/dsh-go-bridge/lib/agents/hub.js';
-import { createPluginMcpLender, mountAgentHost } from '../bridge/dsh-go-bridge/lib/agents/remote.js';
+import { AgentHub } from '../bridge/kacrai-bridge/lib/agents/hub.js';
+import { createPluginMcpLender, mountAgentHost } from '../bridge/kacrai-bridge/lib/agents/remote.js';
 
 function makeHubFixture(t, getPluginMcpServers) {
   const root = mkdtempSync(join(tmpdir(), 'plugin-mcp-'));
@@ -107,8 +107,8 @@ test('createPluginMcpLender rejects env, reserved names, malformed entries, and 
     { name: 'DSH', command: process.execPath, args: ['a.js'], trusted: false },
     { name: 'ask_dsh', command: process.execPath, args: ['a.js'], trusted: false },
     { name: 'Ask_Dsh', command: process.execPath, args: ['a.js'], trusted: false },
-    { name: 'dsh-go', command: process.execPath, args: ['a.js'], trusted: false },
-    { name: 'DSH-GO', command: process.execPath, args: ['a.js'], trusted: false },
+    { name: 'kacrai', command: process.execPath, args: ['a.js'], trusted: false },
+    { name: 'KacrAi', command: process.execPath, args: ['a.js'], trusted: false },
     { name: '-bad-leading', command: process.execPath, args: ['a.js'], trusted: false },
     { name: 'bad space', command: process.execPath, args: ['a.js'], trusted: false },
     { name: 'has_env', command: process.execPath, args: ['a.js'], env: { SECRET: '1' }, trusted: false },

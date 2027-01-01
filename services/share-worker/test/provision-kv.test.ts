@@ -57,7 +57,7 @@ case "$path" in
   "/zones?name=$ZONE_NAME"|"/zones?name=$ZONE_NAME&account.id=$CF_ACCOUNT_ID") file=zone.json ;;
   "/accounts/$CF_ACCOUNT_ID/workers/scripts"|"/accounts/$CF_ACCOUNT_ID/workers/domains?zone_id=$TEST_ZONE"|"/zones/$TEST_ZONE/workers/routes") file=empty-list.json ;;
   "/zones/$TEST_ZONE/dns_records?name=go.$ZONE_NAME"|"/zones/$TEST_ZONE/dns_records?name=s.$ZONE_NAME"|"/zones/$TEST_ZONE/dns_records?name=*.$ZONE_NAME") file=empty-list.json ;;
-  "/accounts/$CF_ACCOUNT_ID/r2/buckets/dshgo-share") file=bucket.json ;;
+  "/accounts/$CF_ACCOUNT_ID/r2/buckets/kacrai-share") file=bucket.json ;;
   *) deny ;;
 esac
 cat "$TEST_RESPONSES/$file"
@@ -81,7 +81,7 @@ describe('provision.sh check', () => {
       throw new Error(`SETUP_FAILED: bash, jq, cat, dirname, basename and POSIX env/sh interpreters are required.\n${located.stderr ?? ''}`);
     }
 
-    const dir = mkdtempSync(join(tmpdir(), 'dshgo-provision-kv-'));
+    const dir = mkdtempSync(join(tmpdir(), 'kacrai-provision-kv-'));
     const bin = join(dir, 'bin'), responses = join(dir, 'responses');
     try {
       mkdirSync(bin);
@@ -97,14 +97,14 @@ describe('provision.sh check', () => {
         writeFileSync(join(responses, name), JSON.stringify(value) + '\n');
       response('zone.json', { success: true, result: [{ id: account, account: { id: account } }] });
       response('empty-list.json', { success: true, result: [] });
-      response('bucket.json', { success: true, result: { name: 'dshgo-share' } });
+      response('bucket.json', { success: true, result: { name: 'kacrai-share' } });
       // A full first page avoids relying on a short non-final API page.
       const earlier = Array.from({ length: 100 }, (_, i) => ({
         id: (i + 1).toString(16).padStart(32, '0'),
         title: `a-${String(i + 1).padStart(3, '0')}`,
         supports_url_encoding: true,
       }));
-      const target = { id: account, title: 'dshgo-share-quota', supports_url_encoding: true };
+      const target = { id: account, title: 'kacrai-share-quota', supports_url_encoding: true };
       const page = (number: number, result: unknown[]) => ({ success: true, result,
         ...(scenario === 'omitted metadata' ? {} : {
           result_info: { count: result.length, page: number, per_page: 100, total_count: 101 },
@@ -137,7 +137,7 @@ describe('provision.sh check', () => {
       const observed = {
         code: result.code, signal: result.signal,
         forbidden: lines('forbidden.log'), unknown: lines('unknown.log'),
-        kv: result.stdout.split('\n').filter(line => line.startsWith('kv dshgo-share-quota: ')),
+        kv: result.stdout.split('\n').filter(line => line.startsWith('kv kacrai-share-quota: ')),
         pages: requests.filter(line => line.startsWith(`GET /accounts/${account}/storage/kv/namespaces?`))
           .map(line => Number(new URL(line.slice(4), api).searchParams.get('page') ?? '1')),
       };
@@ -145,7 +145,7 @@ describe('provision.sh check', () => {
       expect({ code: observed.code, signal: observed.signal, forbidden: observed.forbidden, unknown: observed.unknown }, detail)
         .toEqual({ code: scenario === 'failed page' ? 1 : 0, signal: null, forbidden: [], unknown: [] });
       const found = scenario === 'first page' || scenario === 'later page';
-      expect(observed.kv, detail).toEqual(scenario === 'failed page' ? [] : [`kv dshgo-share-quota: ${found ? account : 'missing'}`]);
+      expect(observed.kv, detail).toEqual(scenario === 'failed page' ? [] : [`kv kacrai-share-quota: ${found ? account : 'missing'}`]);
       expect(observed.pages, detail).toEqual(scenario === 'first page' ? [1]
         : scenario === 'omitted metadata' ? [1, 2, 3] : [1, 2]);
       if (scenario === 'failed page') expect(result.stderr).toContain('listing KV namespaces failed');

@@ -145,13 +145,13 @@ class AgentConversationPanel extends ConsumerWidget {
     final sessionPanels = hasBridge
         ? [
             for (final p in ref.watch(nativePanelsForBackendProvider(view.backendId)))
-              if (p.placement.contains(DshGoPanel.sessionTab)) p,
+              if (p.placement.contains(KacrAiPanel.sessionTab)) p,
           ]
         : const <NativePanel>[];
     final sessionCanvases = hasBridge
         ? [
             for (final c in ref.watch(nativeCanvasesProvider(view.backendId)))
-              if (c.placement.contains(DshGoPanel.sessionTab)) c,
+              if (c.placement.contains(KacrAiPanel.sessionTab)) c,
           ]
         : const <NativeCanvas>[];
     final panes = [
@@ -867,7 +867,7 @@ class _Basics extends ConsumerWidget {
                     context,
                     ref,
                     action,
-                    scope: DshGoScope(sessionId: extSessionId, backend: view.backendId),
+                    scope: KacrAiScope(sessionId: extSessionId, backend: view.backendId),
                   ),
                 ),
               ),

@@ -7,7 +7,7 @@
 import 'dart:async';
 import 'dart:math' as math;
 
-import 'package:dsh_client/dsh_client.dart' show DshGoScope;
+import 'package:dsh_client/dsh_client.dart' show KacrAiScope;
 import 'package:flutter/material.dart';
 import 'package:flutter_riverpod/flutter_riverpod.dart';
 
@@ -227,7 +227,7 @@ class _ArtifactTileState extends ConsumerState<ArtifactTile> {
       officeToPdf: files.canConvertOffice,
       extraBuilder: (sheet) => NativeContextActionGroups(
         surface: NativeSurface.artifactsActions,
-        scope: DshGoScope(
+        scope: KacrAiScope(
           sessionId: widget.sessionId,
           path: _artifact.path,
           artifactId: nativeArtifactId(_artifact),

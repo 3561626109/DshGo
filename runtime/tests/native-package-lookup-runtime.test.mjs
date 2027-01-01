@@ -4,8 +4,8 @@ import { tmpdir } from 'node:os';
 import { join, resolve } from 'node:path';
 import { pathToFileURL } from 'node:url';
 import test from 'node:test';
-import { NativeCore } from '../bridge/dsh-go-bridge/lib/native/core.js';
-import { LIMITS } from '../bridge/dsh-go-bridge/lib/native/limits.js';
+import { NativeCore } from '../bridge/kacrai-bridge/lib/native/core.js';
+import { LIMITS } from '../bridge/kacrai-bridge/lib/native/limits.js';
 
 const prefix = process.env.DSH_PREFIX;
 

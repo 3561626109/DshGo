@@ -1,7 +1,7 @@
 {
   "format": 1,
-  "title": { "en": "DSH Go plugin market", "zh": "DSH Go 插件市场" },
-  "description": { "en": "Plugins checked for DSH Go", "zh": "为 DSH Go 检查过的插件" },
+  "title": { "en": "KacrAi plugin market", "zh": "KacrAi 插件市场" },
+  "description": { "en": "Plugins checked for KacrAi", "zh": "为 KacrAi 检查过的插件" },
   "metadata": {
     "categories": {
       "media": { "title": { "en": "Media", "zh": "媒体" } },
@@ -15,11 +15,11 @@
   },
   "plugins": [
     {
-      "name": "@dsh-go/media",
+      "name": "@kacrai/media",
       "title": { "en": "Images & video", "zh": "生图生视频" },
       "description": { "en": "Generate images and video in chat", "zh": "在对话里生成图片和视频" },
-      "author": "DSH Go",
-      "homepage": "https://go.dshtui.com/p/%40dsh-go%2Fmedia",
+      "author": "KacrAi",
+      "homepage": "https://go.dshtui.com/p/%40kacrai%2Fmedia",
       "repository": { "url": "https://github.com/ccch1mneyyy/dsh-media" },
       "metadata": { "category": "media", "labels": ["image", "video"], "keywords": ["生图", "视频", "image", "video"] },
       "versions": [
@@ -27,10 +27,10 @@
       ]
     },
     {
-      "name": "@dsh-go/translate",
+      "name": "@kacrai/translate",
       "title": { "en": "Live translate", "zh": "同声翻译" },
       "description": { "en": "Translate replies as they stream", "zh": "回复一边生成一边翻译" },
-      "author": "DSH Go",
+      "author": "KacrAi",
       "metadata": { "category": "tools" },
       "versions": [
         { "version": "1.0.0", "publishTimestamp": 1793350000, "source": { "type": "npm" } }

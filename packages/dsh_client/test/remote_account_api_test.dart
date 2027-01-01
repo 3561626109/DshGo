@@ -333,7 +333,7 @@ void main() {
 
       final connection = DshConnection(
         Uri(scheme: 'http', host: '127.0.0.1', port: server.port),
-        cookie: DshCookie(name: 'dsh-go-agents-auth', value: 'tok', authority: '127.0.0.1:${server.port}'),
+        cookie: DshCookie(name: 'kacrai-agents-auth', value: 'tok', authority: '127.0.0.1:${server.port}'),
       );
       addTearDown(connection.close);
 
@@ -341,8 +341,8 @@ void main() {
       expect(initial.signedIn, isTrue);
       expect(initial.gatewayId, 'gw-self');
       expect(requests.last.method, 'GET');
-      expect(requests.last.path, '/dsh-go/v1/remote-account');
-      expect(requests.last.cookie, 'dsh-go-agents-auth=tok');
+      expect(requests.last.path, '/kacrai/v1/remote-account');
+      expect(requests.last.cookie, 'kacrai-agents-auth=tok');
 
       final providers = await connection.remoteAccountProviders(serverUrl: 'https://remote.example.test');
       expect(providers.supportsPairing, isTrue);
@@ -451,7 +451,7 @@ void main() {
       final connection = DshConnection(
         Uri(scheme: 'http', host: '127.0.0.1', port: server.port),
         hostHeader: '127.0.0.1:${server.port}',
-        cookie: DshCookie(name: 'dsh-go-agents-auth', value: 'sse-tok', authority: '127.0.0.1:${server.port}'),
+        cookie: DshCookie(name: 'kacrai-agents-auth', value: 'sse-tok', authority: '127.0.0.1:${server.port}'),
       );
       addTearDown(connection.close);
 
@@ -464,11 +464,11 @@ void main() {
       }, onError: errors.add);
 
       await twoSeen.future.timeout(const Duration(seconds: 5));
-      expect(seenUri?.path, '/dsh-go/v1/remote-account');
+      expect(seenUri?.path, '/kacrai/v1/remote-account');
       expect(seenUri?.queryParameters, {'watch': '1'});
       expect(seenHeaders['accept'], 'text/event-stream');
       expect(seenHeaders['accept-encoding'], 'identity');
-      expect(seenHeaders['cookie'], 'dsh-go-agents-auth=sse-tok');
+      expect(seenHeaders['cookie'], 'kacrai-agents-auth=sse-tok');
       expect(seenHeaders['host'], '127.0.0.1:${server.port}');
 
       expect(received, hasLength(2));

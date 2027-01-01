@@ -365,7 +365,7 @@ void main() {
       final release = Completer<void>();
       var binds = 0;
       peer.respond = (request, body) async {
-        if (request.uri.path == '/dsh-go/v1/companion/phone-memory/bind') {
+        if (request.uri.path == '/kacrai/v1/companion/phone-memory/bind') {
           binds++;
           expect(body, {
             'sessionId': 'ordinary-http-room',
@@ -415,7 +415,7 @@ void main() {
       await entered.future.timeout(const Duration(seconds: 5));
       expect(room.sessions.ofCharacter(HostRef.local, companionBundledCharacterKey), isNull);
       expect(platform.bindingWrites, 0);
-      expect(peer.calls.where((call) => call.uri.path == '/dsh-go/v1/companion/prompt-context'), isEmpty);
+      expect(peer.calls.where((call) => call.uri.path == '/kacrai/v1/companion/prompt-context'), isEmpty);
       release.complete();
       final result = await work.timeout(const Duration(seconds: 5));
       expect(result, isA<CompanionBinding>());
@@ -427,7 +427,7 @@ void main() {
       expect((await platform.getAll()).containsKey('flutter.companion_sessions'), bindFails);
       final cached = jsonDecode((await SharedPreferences.getInstance()).getString('companion_sessions')!) as Map;
       expect((cached['local:local'] as Map)['id'], binding.sessionId);
-      expect(peer.calls.where((call) => call.uri.path == '/dsh-go/v1/companion/prompt-context'), isEmpty);
+      expect(peer.calls.where((call) => call.uri.path == '/kacrai/v1/companion/prompt-context'), isEmpty);
     });
   }
 
@@ -1038,7 +1038,7 @@ void main() {
   // after coming back used to archive her session and open a new one.
   group('her full room keeps one session across visits', () {
     const archive = 'phone-archive';
-    const rebind = '/dsh-go/v1/companion/phone-memory/rebind';
+    const rebind = '/kacrai/v1/companion/phone-memory/rebind';
     void saved(String id) => SharedPreferences.setMockInitialValues({
       'companion_sessions': jsonEncode({
         'local:local': {
@@ -1155,7 +1155,7 @@ class _BridgeHost {
   _BridgeHost._(this.peer, {required (int, String)? refuseRebind}) {
     peer.respond = (request, body) async {
       final path = request.uri.path;
-      if (path.startsWith('/dsh-go/v1/companion/phone-memory/')) {
+      if (path.startsWith('/kacrai/v1/companion/phone-memory/')) {
         if (path.endsWith('/rebind')) await beforeRebind?.call();
         if (refuseRebind case (final status, final code) when path.endsWith('/rebind')) {
           await NotesPeer.json(request, {

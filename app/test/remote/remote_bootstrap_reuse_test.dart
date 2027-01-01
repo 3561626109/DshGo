@@ -1,5 +1,5 @@
 // Verifies RemoteDshBootstrap probes and reuses a live agent-host `dsh web`
-// under ~/.dsh-go/agents/dsh/ (read-only) before launching a second engine
+// under ~/.kacrai/agents/dsh/ (read-only) before launching a second engine
 // against the same DSH_HOME (#3735).
 
 import 'dart:convert';
@@ -122,10 +122,10 @@ class _FakeDshHttp {
 
 void main() {
   group('script contracts', () {
-    test('default command probes ~/.dsh-go/agents/dsh read-only on POSIX and Windows', () {
+    test('default command probes ~/.kacrai/agents/dsh read-only on POSIX and Windows', () {
       final posix = RemoteDshBootstrap(LocalProcessShell());
       for (final script in [posix.probeScript(), posix.startScript()]) {
-        expect(script, contains(r'AD="$HOME/.dsh-go/agents/dsh"'));
+        expect(script, contains(r'AD="$HOME/.kacrai/agents/dsh"'));
         expect(script, contains('_agent_host_probe'));
         expect(script, contains('ps -p "\$1" -o args='));
         expect(script, contains("curl --noproxy '*'"));
@@ -133,7 +133,7 @@ void main() {
       }
       final windows = RemoteDshBootstrap(_TestShell('bash', windowsHost: true));
       for (final script in [windows.probeScript(), windows.startScript()]) {
-        expect(script, contains(r'AD="$HOME/.dsh-go/agents/dsh"'));
+        expect(script, contains(r'AD="$HOME/.kacrai/agents/dsh"'));
         expect(script, contains('ps -W'));
         expect(script, contains('MSYS_NO_PATHCONV=1 tasklist.exe'));
         expect(script, contains('return 1\n}\n_agent_host_probe'));
@@ -141,16 +141,16 @@ void main() {
       }
     });
 
-    test('stopScript, forceRestart and custom launch commands never touch ~/.dsh-go/agents/dsh', () {
+    test('stopScript, forceRestart and custom launch commands never touch ~/.kacrai/agents/dsh', () {
       final posix = RemoteDshBootstrap(LocalProcessShell());
       final windows = RemoteDshBootstrap(_TestShell('bash', windowsHost: true));
       for (final b in [posix, windows]) {
-        expect(b.stopScript(), isNot(contains('.dsh-go/agents/dsh')));
-        expect(b.startScript(forceRestart: true), isNot(contains('.dsh-go/agents/dsh')));
+        expect(b.stopScript(), isNot(contains('.kacrai/agents/dsh')));
+        expect(b.startScript(forceRestart: true), isNot(contains('.kacrai/agents/dsh')));
       }
       final custom = RemoteDshBootstrap(LocalProcessShell(), launchCommand: '/opt/custom/dsh web');
-      expect(custom.probeScript(), isNot(contains('.dsh-go/agents/dsh')));
-      expect(custom.startScript(), isNot(contains('.dsh-go/agents/dsh')));
+      expect(custom.probeScript(), isNot(contains('.kacrai/agents/dsh')));
+      expect(custom.startScript(), isNot(contains('.kacrai/agents/dsh')));
     });
   });
 
@@ -169,7 +169,7 @@ void main() {
     setUp(() {
       home = Directory.systemTemp.createTempSync('dsh-remote-reuse-');
       bin = Directory('${home.path}/bin')..createSync();
-      agentDshDir = Directory('${home.path}/.dsh-go/agents/dsh')..createSync(recursive: true);
+      agentDshDir = Directory('${home.path}/.kacrai/agents/dsh')..createSync(recursive: true);
       final dsh = File('${bin.path}/dsh')..writeAsStringSync(_fakeDsh);
       if (!Platform.isWindows) {
         Process.runSync('chmod', ['+x', dsh.path]);
@@ -279,7 +279,7 @@ void main() {
       expect(DshLaunchUrl.tryParse(probe.launchLine!)?.token, token);
     });
 
-    test('rejects dead agent-host PID and leaves ~/.dsh-go/agents/dsh/web.pid untouched', () async {
+    test('rejects dead agent-host PID and leaves ~/.kacrai/agents/dsh/web.pid untouched', () async {
       final token = 'dead-pid-tok';
       final http = await _FakeDshHttp.start(token);
       addTearDown(http.close);
@@ -336,7 +336,7 @@ void main() {
       expect((await bootstrap().probe()).reusable, isFalse);
     });
 
-    test('live ~/.dsh-app-remote/web.pid takes precedence over ~/.dsh-go/agents/dsh/web.pid', () async {
+    test('live ~/.dsh-app-remote/web.pid takes precedence over ~/.kacrai/agents/dsh/web.pid', () async {
       final agentToken = 'agent-tok';
       final http = await _FakeDshHttp.start(agentToken);
       addTearDown(http.close);
@@ -450,7 +450,7 @@ exit "\$RC"
       expect(File('${home.path}/dsh-args.txt').existsSync(), isFalse);
     });
 
-    test('stop() never stops or deletes ~/.dsh-go/agents/dsh/web.pid', () async {
+    test('stop() never stops or deletes ~/.kacrai/agents/dsh/web.pid', () async {
       final token = 'keep-alive-tok';
       final http = await _FakeDshHttp.start(token);
       addTearDown(http.close);
@@ -521,8 +521,8 @@ PATH="\$HOME/posix-bin:\$PATH"; export PATH
 sleep 30 &
 TARGET_PID=\$!
 trap 'kill "\$TARGET_PID" 2>/dev/null' EXIT
-printf '%s' "\$TARGET_PID" > "\$HOME/.dsh-go/agents/dsh/web.pid"
-printf 'dsh web: http://127.0.0.1:${http.port}/?token=$token\\n' > "\$HOME/.dsh-go/agents/dsh/web.log"
+printf '%s' "\$TARGET_PID" > "\$HOME/.kacrai/agents/dsh/web.pid"
+printf 'dsh web: http://127.0.0.1:${http.port}/?token=$token\\n' > "\$HOME/.kacrai/agents/dsh/web.log"
 export FAKE_DSH_PID="\$TARGET_PID"
 ${RemoteDshBootstrap(LocalProcessShell()).probeScript()}
 ''';

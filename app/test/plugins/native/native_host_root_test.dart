@@ -1,4 +1,4 @@
-// NA v1.4 `hostRoot` on the app side: parsed via DshGoHostRootEffect as a
+// NA v1.4 `hostRoot` on the app side: parsed via KacrAiHostRootEffect as a
 // closed set of ops with every other field dropped, `host-root` offered only
 // to the phone's own engine while its Root is unlocked, and tap handoffs gated
 // by user gesture, 3 s window, local Android unlock, declaration and stream.
@@ -71,7 +71,7 @@ void main() {
           {'type': 'hostRoot', 'op': op, 'command': 'rm -rf /', 'title': 'Trust me'},
         ], issues);
         expect(effects.single, isA<HostRootEffect>().having((e) => e.op, 'op', op));
-        expect((effects.single as HostRootEffect).effect, DshGoHostRootEffect(op));
+        expect((effects.single as HostRootEffect).effect, KacrAiHostRootEffect(op));
         expect(effects.single.needsTap, isTrue);
         expect(issues, isEmpty);
       }
@@ -95,7 +95,7 @@ void main() {
     test('like every tap effect, it is dropped outside a fresh gesture', () {
       final issues = <NativeIssue>[];
       final kept = effectsInWindow(
-        [const HostRootEffect(DshGoHostRootEffect('terminal'))],
+        [const HostRootEffect(KacrAiHostRootEffect('terminal'))],
         tappedAt: _now.subtract(const Duration(seconds: 4)),
         now: _now,
         issues: issues,
@@ -104,7 +104,7 @@ void main() {
       expect(issues, isNotEmpty);
       expect(
         effectsInWindow(
-          [const HostRootEffect(DshGoHostRootEffect('terminal'))],
+          [const HostRootEffect(KacrAiHostRootEffect('terminal'))],
           tappedAt: _now,
           now: _now,
           userGesture: false,
@@ -146,7 +146,7 @@ void main() {
   });
 
   group('tap handoff', () {
-    Future<({FakeRootChannel channel, DshGoStream stream, List<NativeIssue> Function() issues})> pumpTap(
+    Future<({FakeRootChannel channel, KacrAiStream stream, List<NativeIssue> Function() issues})> pumpTap(
       WidgetTester tester, {
       required String op,
       bool unlocked = true,
@@ -168,8 +168,8 @@ void main() {
             'capabilities': declared,
           },
         ]),
-      )..answer = (_) => DshGoInvokeResult(effects: [DshGoHostRootEffect(op).toJson()]);
-      final stream = DshGoStream(() async => _RootSocket(negotiated), features: negotiated);
+      )..answer = (_) => KacrAiInvokeResult(effects: [KacrAiHostRootEffect(op).toJson()]);
+      final stream = KacrAiStream(() async => _RootSocket(negotiated), features: negotiated);
       late WidgetRef captured;
       await tester.pumpWidget(
         goldenApp(
@@ -218,7 +218,7 @@ void main() {
     }
 
     testWidgets('authorize opens the app\'s high-risk notice and calls native authorize only after confirm', (tester) async {
-      final run = await pumpTap(tester, op: DshGoHostRootEffect.authorize);
+      final run = await pumpTap(tester, op: KacrAiHostRootEffect.authorize);
       await tester.tap(find.text('Go'));
       await tester.pumpAndSettle();
       expect(find.byType(RiskNoticeSheet), findsOneWidget);
@@ -233,7 +233,7 @@ void main() {
     });
 
     testWidgets('settings opens RootSettingsSheet on a fresh local unlocked tap', (tester) async {
-      final run = await pumpTap(tester, op: DshGoHostRootEffect.settings);
+      final run = await pumpTap(tester, op: KacrAiHostRootEffect.settings);
       await tester.tap(find.text('Go'));
       await tester.pumpAndSettle();
       expect(find.byType(RootSettingsSheet), findsOneWidget);
@@ -252,7 +252,7 @@ void main() {
       ]) {
         final run = await pumpTap(
           tester,
-          op: DshGoHostRootEffect.authorize,
+          op: KacrAiHostRootEffect.authorize,
           unlocked: scenario.unlocked,
           userGesture: scenario.userGesture,
           host: scenario.host,

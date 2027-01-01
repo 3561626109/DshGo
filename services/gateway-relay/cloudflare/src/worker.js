@@ -1,4 +1,4 @@
-// Cloudflare Worker entry for dsh-go-relay/1.
+// Cloudflare Worker entry for kacrai-relay/1.
 // Routes `/healthz` at the edge and forwards `/v1/{host,dial,attach}?id=<keyHash>` to the per-host RelayRoom DO.
 import { PROTOCOL, isKeyHash } from './crypto.js';
 import { RelayRoom, normalizeBasePath, stripBasePath } from './relay-do.js';

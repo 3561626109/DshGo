@@ -929,13 +929,13 @@ Future<List<Directory>> _snapshotDirectories(Directory workspace) async {
   final entries = await workspace.list(followLinks: false).toList();
   return entries
       .whereType<Directory>()
-      .where((entity) => entity.uri.pathSegments.any((part) => part.startsWith('.dshgo-tavern-backup-')))
+      .where((entity) => entity.uri.pathSegments.any((part) => part.startsWith('.kacrai-tavern-backup-')))
       .toList();
 }
 
 Future<List<FileSystemEntity>> _restoreArtifacts(Directory workspace) async {
   final entries = await workspace.list(followLinks: false).toList();
-  return entries.where((entity) => entity.uri.pathSegments.any((part) => part.startsWith('.dshgo-restore-'))).toList();
+  return entries.where((entity) => entity.uri.pathSegments.any((part) => part.startsWith('.kacrai-restore-'))).toList();
 }
 
 Future<void> _makeArchive(
@@ -955,7 +955,7 @@ Future<void> _makeArchive(
   }
   final orderedDirectories = directories.toList()..sort();
   final manifest = <String, Object?>{
-    'format': 'dshgo-tavern-backup',
+    'format': 'kacrai-tavern-backup',
     'version': 1,
     'createdAt': _createdAt.toIso8601String(),
     'sqliteUserVersion': sqliteVersion,
@@ -1008,7 +1008,7 @@ Future<({File file, Directory work})> _journal(
     rootKey = rootKey.toLowerCase();
   }
   final id = sha256.convert(utf8.encode(rootKey)).toString().substring(0, 16);
-  final workName = '.dshgo-restore-$id-testrecord';
+  final workName = '.kacrai-restore-$id-testrecord';
   final work = await Directory('${root.parent.path}/$workName').create();
   if (incoming != null) {
     await _identity(Directory('${work.path}/incoming'), incoming);
@@ -1016,10 +1016,10 @@ Future<({File file, Directory work})> _journal(
   if (previous != null) {
     await _identity(Directory('${work.path}/previous'), previous);
   }
-  final file = File('${root.parent.path}/.dshgo-restore-$id.json');
+  final file = File('${root.parent.path}/.kacrai-restore-$id.json');
   await file.writeAsString(
     jsonEncode({
-      'format': 'dshgo-tavern-restore',
+      'format': 'kacrai-tavern-restore',
       'version': 1,
       'root': rootKey,
       'workName': workName,

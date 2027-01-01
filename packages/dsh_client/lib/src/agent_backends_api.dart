@@ -1,11 +1,11 @@
 /// External agent backends on a Host — Claude Code, Codex and agents that
 /// speak ACP (Antigravity, OpenCode, Gemini CLI…) — served by the bridge next
-/// to DSH (`runtime/bridge/dsh-go-bridge/lib/agents/`).
+/// to DSH (`runtime/bridge/kacrai-bridge/lib/agents/`).
 ///
-/// * `GET /dsh-go/v1/agent-backends`: every backend with what detection found
+/// * `GET /kacrai/v1/agent-backends`: every backend with what detection found
 ///   on the Host, and the sessions running there ([AgentBackendsSnapshot]).
-/// * `GET /dsh-go/v1/agent-backends/sessions`: a backend's saved sessions.
-/// * `WS  /dsh-go/v1/agent-backends/channel`: open or attach a session, its
+/// * `GET /kacrai/v1/agent-backends/sessions`: a backend's saved sessions.
+/// * `WS  /kacrai/v1/agent-backends/channel`: open or attach a session, its
 ///   events ([AgentChannelPush]), input, cancel and decisions ([AgentChannel]).
 /// * Remote carriers use `agentBackends/call` and the read-only
 ///   `agentBackends/watch` stream through the same [AgentChannel] API.
@@ -39,7 +39,7 @@ part 'agent_backends_wsl.dart';
 part 'agent_host_ops.dart';
 part 'hive_watch.dart';
 
-const agentBackendsPath = '/dsh-go/v1/agent-backends';
+const agentBackendsPath = '/kacrai/v1/agent-backends';
 const agentBackendsChannelPath = '$agentBackendsPath/channel';
 const agentBackendsCallEndpoint = 'agentBackends/call';
 const agentBackendsWatchEndpoint = 'agentBackends/watch';
@@ -1129,7 +1129,7 @@ class AgentChannel {
   Future<void> saveInstructionFile(String key, String path, String text) =>
       request('instruction-file-save', {'key': key, 'path': path, 'text': text});
 
-  /// Puts a file into the session's folder on the Host (its `.dsh-go/uploads`)
+  /// Puts a file into the session's folder on the Host (its `.kacrai/uploads`)
   /// and returns its path there, for the agent to read. Sent in chunks a
   /// channel frame carries.
   Future<String> putFile(String key, String name, Uint8List bytes) async {

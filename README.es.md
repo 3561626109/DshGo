@@ -5,7 +5,7 @@
 <p align="center">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="docs/assets/hero-en-dark.webp">
-    <img src="docs/assets/hero-en-light.webp" alt="DSH Go: tus agentes de IA, en tu bolsillo" width="100%">
+    <img src="docs/assets/hero-en-light.webp" alt="KacrAi: tus agentes de IA, en tu bolsillo" width="100%">
   </picture>
 </p>
 
@@ -14,7 +14,7 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/ccch1mneyyy/dsh-go/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
+  <a href="https://github.com/ccch1mneyyy/kacrai/releases/latest"><img alt="Android 8+" src="https://img.shields.io/badge/Android-8%2B-4B67B4?style=flat-square&logo=android&logoColor=white&labelColor=2B3245"></a>
   <a href="app/ios/README.md"><img alt="iOS 15+" src="https://img.shields.io/badge/iOS-15%2B-4B67B4?style=flat-square&logo=apple&logoColor=white&labelColor=2B3245"></a>
   <a href="app/ohos/README.md"><img alt="HarmonyOS 7+" src="https://img.shields.io/badge/HarmonyOS-7%2B-4B67B4?style=flat-square&labelColor=2B3245"></a>
   <a href="docs/design/desktop.md"><img alt="Windows x64" src="https://img.shields.io/badge/Windows-x64-4B67B4?style=flat-square&logo=windows&logoColor=white&labelColor=2B3245"></a>
@@ -26,12 +26,12 @@
 </p>
 
 <p align="center">
-  <a href="https://trendshift.io/repositories/319451"><img src="https://trendshift.io/api/badge/trendshift/repositories/319451/daily" alt="DSH Go: #1 en el ranking diario global de Trendshift (2026-10-30)" width="240" height="53"></a>
+  <a href="https://trendshift.io/repositories/319451"><img src="https://trendshift.io/api/badge/trendshift/repositories/319451/daily" alt="KacrAi: #1 en el ranking diario global de Trendshift (2026-10-30)" width="240" height="53"></a>
 </p>
 
 <a id="download"></a>
 <p align="center">
-  <a href="https://github.com/ccch1mneyyy/dsh-go/releases/latest"><img alt="Descargar desde GitHub Releases" src="https://img.shields.io/badge/GitHub%20Releases-Download-4B67B4?style=for-the-badge&logo=github&logoColor=white&labelColor=2B3245"></a>&emsp;<a href="https://go.chimneys.ai/download"><img alt="Descargar desde go.chimneys.ai" src="https://img.shields.io/badge/go.chimneys.ai-Download%20page-4B67B4?style=for-the-badge&labelColor=2B3245"></a>&emsp;<a href="https://github.com/ccch1mneyyy/dsh-go/stargazers"><img alt="Estrellas en GitHub" src="https://img.shields.io/github/stars/ccch1mneyyy/dsh-go?style=for-the-badge&logo=github&label=Star&color=4B67B4&labelColor=2B3245"></a>
+  <a href="https://github.com/ccch1mneyyy/kacrai/releases/latest"><img alt="Descargar desde GitHub Releases" src="https://img.shields.io/badge/GitHub%20Releases-Download-4B67B4?style=for-the-badge&logo=github&logoColor=white&labelColor=2B3245"></a>&emsp;<a href="https://go.chimneys.ai/download"><img alt="Descargar desde go.chimneys.ai" src="https://img.shields.io/badge/go.chimneys.ai-Download%20page-4B67B4?style=for-the-badge&labelColor=2B3245"></a>&emsp;<a href="https://github.com/ccch1mneyyy/kacrai/stargazers"><img alt="Estrellas en GitHub" src="https://img.shields.io/github/stars/ccch1mneyyy/kacrai?style=for-the-badge&logo=github&label=Star&color=4B67B4&labelColor=2B3245"></a>
 </p>
 
 <p align="center">
@@ -118,12 +118,12 @@
 
 ## Instalación
 
-- **Android (8.0+):** descarga el APK `arm64` en [GitHub Releases](https://github.com/ccch1mneyyy/dsh-go/releases/latest) o [go.chimneys.ai](https://go.chimneys.ai/download) (actualización integrada).
+- **Android (8.0+):** descarga el APK `arm64` en [GitHub Releases](https://github.com/ccch1mneyyy/kacrai/releases/latest) o [go.chimneys.ai](https://go.chimneys.ai/download) (actualización integrada).
 - **iOS (15.0+):** descarga `*-ios-unsigned.ipa` y fírmalo por tu cuenta, o compila siguiendo [app/ios/README.md](app/ios/README.md).
 - **HarmonyOS (7.0 / API 26+):** descarga `*-ohos-unsigned.hap` e instálalo manualmente ([guía inicial](docs/design/harmonyos/first-device.md) · [app/ohos/README.md](app/ohos/README.md)).
-- **Windows (x64):** descomprime `dsh-go-windows-x64-*.zip` y ejecútalo (trae Node 22 y el runtime de VC++; escanea el QR desde el móvil para emparejar en red local).
-- **macOS (13+):** descarga `dsh-go-macos-arm64-*.dmg` (Apple silicon) o `dsh-go-macos-x64-*.dmg` (Intel) y arrastra DSH Go a Aplicaciones. No está notarizado por Apple: cuando se bloquee la primera apertura, elige **Abrir igualmente** en Ajustes del Sistema › Privacidad y seguridad. Incluye Node 22 y npm; se actualiza desde la app.
-- **Linux (x64):** descarga el ejecutable único `dsh-go-linux-x64-*.AppImage` (`chmod +x` o permitir ejecución y abrir directamente — incluye Node 22 y bibliotecas de bandeja/llavero, sin `libfuse2`) o descomprime `dsh-go-linux-x64-*.tar.gz` y ejecuta `./dsh_go` (opcional `./install-linux.sh` para lanzador e icono).
+- **Windows (x64):** descomprime `kacrai-windows-x64-*.zip` y ejecútalo (trae Node 22 y el runtime de VC++; escanea el QR desde el móvil para emparejar en red local).
+- **macOS (13+):** descarga `kacrai-macos-arm64-*.dmg` (Apple silicon) o `kacrai-macos-x64-*.dmg` (Intel) y arrastra KacrAi a Aplicaciones. No está notarizado por Apple: cuando se bloquee la primera apertura, elige **Abrir igualmente** en Ajustes del Sistema › Privacidad y seguridad. Incluye Node 22 y npm; se actualiza desde la app.
+- **Linux (x64):** descarga el ejecutable único `kacrai-linux-x64-*.AppImage` (`chmod +x` o permitir ejecución y abrir directamente — incluye Node 22 y bibliotecas de bandeja/llavero, sin `libfuse2`) o descomprime `kacrai-linux-x64-*.tar.gz` y ejecuta `./kacrai` (opcional `./install-linux.sh` para lanzador e icono).
 
 Al abrirla por primera vez puedes elegir **Este teléfono**, **Host remoto** o **Solo Taberna**; las dos últimas opciones no instalan el entorno local.
 
@@ -134,7 +134,7 @@ Al abrirla por primera vez puedes elegir **Este teléfono**, **Host remoto** o *
 - **Android** (Linux x86_64; requisitos en [CONTRIBUTING.en.md](CONTRIBUTING.en.md)):
 
 ```bash
-git clone https://github.com/ccch1mneyyy/dsh-go.git && cd dsh-go
+git clone https://github.com/ccch1mneyyy/kacrai.git && cd kacrai
 bash tooling/setup-toolchain.sh && source tooling/env.sh
 bash runtime/build-runtime.sh arm64-v8a
 bash tooling/build-apk.sh -f arm64 --no-companion
@@ -144,7 +144,7 @@ bash tooling/build-apk.sh -f arm64 --no-companion
 - **HarmonyOS**: consulta [app/ohos/README.md](app/ohos/README.md) y la [guía inicial](docs/design/harmonyos/first-device.md).
 - **Windows Escritorio**: consulta `tooling/build-desktop.ps1` y [docs/design/desktop.md](docs/design/desktop.md).
 - **macOS Escritorio**: con Flutter 3.47.7 y Xcode instalados, ejecuta `tooling/build-desktop-macos.sh --out dist` y obtendrás un `.dmg` por chip (ver [docs/design/desktop.md](docs/design/desktop.md)).
-- **Linux Escritorio (x64)**: instala las dependencias GTK3 indicadas en [CONTRIBUTING.en.md](CONTRIBUTING.en.md), ejecuta `tooling/build-desktop-linux.sh --out dist` y abre `dsh-go-linux-x64-*.AppImage` directamente (o descomprime el `.tar.gz` y ejecuta `./dsh_go`; ver [docs/design/desktop.md](docs/design/desktop.md)).
+- **Linux Escritorio (x64)**: instala las dependencias GTK3 indicadas en [CONTRIBUTING.en.md](CONTRIBUTING.en.md), ejecuta `tooling/build-desktop-linux.sh --out dist` y abre `kacrai-linux-x64-*.AppImage` directamente (o descomprime el `.tar.gz` y ejecuta `./kacrai`; ver [docs/design/desktop.md](docs/design/desktop.md)).
 
 </details>
 
@@ -165,7 +165,7 @@ Las respuestas de la IA y las herramientas pueden equivocarse o ser engañadas p
 
 ## Comunidad y contribuciones
 
-Por ahora no se aceptan Pull Requests externos; puedes reportar errores o proponer ideas en [Issues](https://github.com/ccch1mneyyy/dsh-go/issues) ([CONTRIBUTING.en.md](CONTRIBUTING.en.md)). Para crear plugins consulta las [guías](docs/plugins/en/README.md) y el [SDK](sdk/plugin-kit/README.en.md). Los fallos de seguridad se reportan en privado vía [SECURITY.en.md](SECURITY.en.md).
+Por ahora no se aceptan Pull Requests externos; puedes reportar errores o proponer ideas en [Issues](https://github.com/ccch1mneyyy/kacrai/issues) ([CONTRIBUTING.en.md](CONTRIBUTING.en.md)). Para crear plugins consulta las [guías](docs/plugins/en/README.md) y el [SDK](sdk/plugin-kit/README.en.md). Los fallos de seguridad se reportan en privado vía [SECURITY.en.md](SECURITY.en.md).
 
 <a id="community"></a>
 
@@ -173,14 +173,14 @@ Por ahora no se aceptan Pull Requests externos; puedes reportar errores o propon
 - **Proyecto hermano:** **[DSH-TUI](https://tui.chimneys.ai/)** ([GitHub](https://github.com/ccch1mneyyy/dsh-TUI)) — interfaz de terminal para DeepSeek Harness del mismo autor.
 
 <p align="center">
-  <a href="https://qm.qq.com/q/OEy2RqZnqY"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/qr-qq-en-dark.webp"><img src="docs/assets/qr-qq-en-light.webp" width="260" alt="Grupo QQ DSH-Go!!, número 1132118290"></picture></a>&emsp;&emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/qr-wechat-en-dark.webp"><img src="docs/assets/qr-wechat-en-light.webp" width="260" alt="Grupo WeChat DSHGo 2群"></picture>
+  <a href="https://qm.qq.com/q/OEy2RqZnqY"><picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/qr-qq-en-dark.webp"><img src="docs/assets/qr-qq-en-light.webp" width="260" alt="Grupo QQ DSH-Go!!, número 1132118290"></picture></a>&emsp;&emsp;<picture><source media="(prefers-color-scheme: dark)" srcset="docs/assets/qr-wechat-en-dark.webp"><img src="docs/assets/qr-wechat-en-light.webp" width="260" alt="Grupo WeChat KacrAi 2群"></picture>
 </p>
 
 ## Licencia y créditos
 
 - **Código:** núcleo bajo [AGPL-3.0](LICENSE); `sdk/` y `examples/` bajo **MIT**. Avisos de terceros en [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md).
-- **Marca y recursos:** el nombre DSH Go, el logotipo y las mascotas (Deepy y la chica ballena) no están cubiertos por AGPL-3.0; usa tu propio nombre y recursos al publicar versiones modificadas ([ASSETS.md](ASSETS.md)).
-- **Derivados:** puedes hacer fork para aprender o alojarlo por tu cuenta. Antes de publicar un producto derivado, avisa a [ccch1mneyyy](https://github.com/ccch1mneyyy) por [Issues](https://github.com/ccch1mneyyy/dsh-go/issues) o la [comunidad](#community) y enlaza al repositorio original.
+- **Marca y recursos:** el nombre KacrAi, el logotipo y las mascotas (Deepy y la chica ballena) no están cubiertos por AGPL-3.0; usa tu propio nombre y recursos al publicar versiones modificadas ([ASSETS.md](ASSETS.md)).
+- **Derivados:** puedes hacer fork para aprender o alojarlo por tu cuenta. Antes de publicar un producto derivado, avisa a [ccch1mneyyy](https://github.com/ccch1mneyyy) por [Issues](https://github.com/ccch1mneyyy/kacrai/issues) o la [comunidad](#community) y enlaza al repositorio original.
 - **Créditos:** [DeepSeek Harness](https://github.com/deepseek-ai/deepseek-harness), [DSH-TUI](https://github.com/ccch1mneyyy/dsh-TUI) y [ds-harness-remote](https://github.com/liguobao/ds-harness-remote).
 
-<p align="center"><sub>DSH Go es un cliente comunitario no oficial y no está afiliado ni respaldado por DeepSeek.</sub></p>
+<p align="center"><sub>KacrAi es un cliente comunitario no oficial y no está afiliado ni respaldado por DeepSeek.</sub></p>

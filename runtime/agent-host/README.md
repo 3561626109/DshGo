@@ -1,22 +1,22 @@
-# dsh-go-agent-host
+# kacrai-agent-host
 
-DSH Go 的独立外部 agent 主机，常驻管理 Claude Code、Codex 和 ACP 会话。
+KacrAi 的独立外部 agent 主机，常驻管理 Claude Code、Codex 和 ACP 会话。
 观察者断开只取消订阅，会话继续运行；重新连接后可以附着到同一会话。
 运行需要 Node.js 22 或更新版本，包本身没有 npm 运行时依赖。
 
 ## 安装和启动
 
 ```sh
-npm install -g dsh-go-agent-host
-dsh-go-agents --version
-dsh-go-agents serve
+npm install -g kacrai-agent-host
+kacrai-agents --version
+kacrai-agents serve
 ```
 
-默认只监听 `127.0.0.1`，端口由系统分配，数据存放在 `~/.dsh-go/agents`。
+默认只监听 `127.0.0.1`，端口由系统分配，数据存放在 `~/.kacrai/agents`。
 可以显式指定监听地址、端口和数据目录：
 
 ```sh
-dsh-go-agents serve --host 127.0.0.1 --port 0 --data /path/to/agents
+kacrai-agents serve --host 127.0.0.1 --port 0 --data /path/to/agents
 ```
 
 启动后 stdout 输出一行 `http://127.0.0.1:<port>/?token=<token>`，供本机或 SSH
@@ -26,9 +26,9 @@ SIGTERM 和 SIGINT 会关闭连接、释放会话及后端进程，再退出。
 ### 后台运行
 
 ```sh
-dsh-go-agents start    # 放到后台运行；已经在跑就直接给出它的地址
-dsh-go-agents status   # 是否在运行，没有运行时退出码为 1
-dsh-go-agents stop     # 结束它和它管理的 agent
+kacrai-agents start    # 放到后台运行；已经在跑就直接给出它的地址
+kacrai-agents status   # 是否在运行，没有运行时退出码为 1
+kacrai-agents stop     # 结束它和它管理的 agent
 ```
 
 `start` 接受和 `serve` 相同的参数。关掉终端不影响它，但重启电脑后要重新启动。
@@ -42,13 +42,13 @@ dsh-go-agents stop     # 结束它和它管理的 agent
 
 ## 连接
 
-访问启动 URL 会返回 303，并设置 HttpOnly cookie `dsh-go-agents-auth`。
+访问启动 URL 会返回 303，并设置 HttpOnly cookie `kacrai-agents-auth`。
 HTTP 和 WebSocket 同时支持该 cookie 或 `Authorization: Bearer <token>`。
 WebSocket 接受同源或没有 Origin 的请求；SSH 客户端使用自己的端口转发地址。
 
-接口为 `/dsh-go/v1/agent-backends`，会话目录与图片分别在 `/sessions`、`/image`，
+接口为 `/kacrai/v1/agent-backends`，会话目录与图片分别在 `/sessions`、`/image`，
 WebSocket 在 `/channel`。channel 首帧为 `{op:'ready',v:1}`，操作和事件沿用
-DSH Go 的外部 agent 协议。输入不会自动重发。
+KacrAi 的外部 agent 协议。输入不会自动重发。
 
 agent-host 可以在没有安装或启动 DSH 的主机上独立使用。DSH 是可选对端，
 不负责 agent-host 的启动、鉴权或数据目录。
@@ -62,8 +62,8 @@ agent-host 可以在没有安装或启动 DSH 的主机上独立使用。DSH 是
 
 ## 可选的 DSH 对端
 
-每次打开新的 agent 进程时，host 读取 `$DSH_HOME/dsh-go/ask.json`；未设置
-`DSH_HOME` 时使用 `~/.dsh/dsh-go/ask.json`。描述文件由 DSH 的桥发布，只有
+每次打开新的 agent 进程时，host 读取 `$DSH_HOME/kacrai/ask.json`；未设置
+`DSH_HOME` 时使用 `~/.dsh/kacrai/ask.json`。描述文件由 DSH 的桥发布，只有
 `url` 和 `token`。读取不到可用描述时，会话仍正常打开。
 
 读到描述的新会话获得 stdio MCP 服务 `dsh`，工具为 `ask_dsh`。DSH 可以晚于

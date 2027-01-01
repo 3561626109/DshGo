@@ -1,11 +1,11 @@
-import { effects, checkEffects, type Capability, type DshGoService, type InvokeHostRoot, type McpServerSpec } from '../../types/index.js'
+import { effects, checkEffects, type Capability, type KacrAiService, type InvokeHostRoot, type McpServerSpec } from '../../types/index.js'
 import { createTestHost } from '../../types/testing.js'
 
 const feature: Capability = 'host-root'
 const effect: InvokeHostRoot = effects.hostRoot('authorize')
 checkEffects(effect, { userGesture: true, capabilities: { declared: [feature], features: [feature] } })
 
-declare const service: DshGoService
+declare const service: KacrAiService
 const spec: McpServerSpec = {
   name: 'root',
   args: ['./lib/mcp.mjs'],

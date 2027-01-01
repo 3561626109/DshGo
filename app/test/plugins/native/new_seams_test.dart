@@ -53,8 +53,8 @@ void main() {
     });
 
     test('caps ask for the new places, the first four stay', () {
-      expect(DshGoSurfaces.all, containsAll(DshGoSurfaces.v1));
-      expect(DshGoSurfaces.all, containsAll(['composer.tools', 'session.actions', 'turn.note', 'plugin']));
+      expect(KacrAiSurfaces.all, containsAll(KacrAiSurfaces.v1));
+      expect(KacrAiSurfaces.all, containsAll(['composer.tools', 'session.actions', 'turn.note', 'plugin']));
     });
 
     test('labels are cut, unready ones and turn notes without a registration are left out', () {
@@ -265,7 +265,7 @@ void main() {
       package: 'p',
       surface: NativeSurface.turnNote,
       id: 'cost',
-      scope: DshGoScope(sessionId: 's1'),
+      scope: KacrAiScope(sessionId: 's1'),
     );
 
     /// A note showing on turn 3, from revision 1.

@@ -114,7 +114,7 @@ Future<bool> _walk() async {
 
   await step('the app starts and the first run opens', () async {
     _facts['bundled node'] = LocalHostPlace.ofThisComputer().bundledNode;
-    await _until(() => _texts().contains('欢迎使用 DSH Go'), 60, 'the welcome of the first run');
+    await _until(() => _texts().contains('欢迎使用 KacrAi'), 60, 'the welcome of the first run');
     return {'language': Platform.localeName};
   });
 
@@ -250,7 +250,7 @@ Future<DshConnection> _startSecond() async {
   final node = LocalHostPlace.ofThisComputer().bundledNode ?? 'node';
   final process = _second = await Process.start(
     node,
-    ['$repo/runtime/agent-host/bin/dsh-go-agents.js', 'serve', '--data', '$spare/data', '--host', '127.0.0.1'],
+    ['$repo/runtime/agent-host/bin/kacrai-agents.js', 'serve', '--data', '$spare/data', '--host', '127.0.0.1'],
     environment: {
       'HOME': home.path,
       'USERPROFILE': home.path,

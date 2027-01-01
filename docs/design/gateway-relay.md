@@ -1,11 +1,11 @@
-# 网关盲中继（`dsh-go-relay/1`）
+# 网关盲中继（`kacrai-relay/1`）
 
 当手机与电脑不在同一局域网时，中继服务替双方牵线并盲转发加密字节流。中继不参与配对、不掌握设备身份密钥、也看不到任何明文：端到端的 `Noise_IK_25519_ChaChaPoly_SHA256` 握手、会话令牌和业务流（见 [桌面版](desktop.md)）全部装在二进制 WebSocket 帧里穿透。
 
 实现位于 `services/gateway-relay/`：
 
 - **Node 22 / Docker（自建）**：`services/gateway-relay/`，纯 Node 22 ESM，零第三方依赖，可离线运行并直接打成 `node:22-alpine` 镜像。
-- **Cloudflare Workers + Durable Objects（无服务器免费层）**：`services/gateway-relay/cloudflare/`，零依赖纯 ESM + Web Crypto + WebSocket Hibernation API，与 Node 实现逐字节共享 `dsh-go-relay/1` 协议。
+- **Cloudflare Workers + Durable Objects（无服务器免费层）**：`services/gateway-relay/cloudflare/`，零依赖纯 ESM + Web Crypto + WebSocket Hibernation API，与 Node 实现逐字节共享 `kacrai-relay/1` 协议。
 
 ## 标识与路由
 
@@ -14,7 +14,7 @@
 
 | 方法 | 路径 | 用途 |
 |---|---|---|
-| `GET` | `<base>/healthz` | 健康检查，返回 `200` + `{"ok":true,"protocol":"dsh-go-relay/1"}`（`cache-control: no-store`） |
+| `GET` | `<base>/healthz` | 健康检查，返回 `200` + `{"ok":true,"protocol":"kacrai-relay/1"}`（`cache-control: no-store`） |
 | `WS` | `<base>/v1/host?id=<keyHash>` | 主机控制长连接：注册、心跳、接收来电通知 |
 | `WS` | `<base>/v1/dial?id=<keyHash>` | 拨号端数据连接：发起呼叫并等待主机接入 |
 | `WS` | `<base>/v1/attach?id=<keyHash>` | 主机数据连接：持一次性票据与拨号端配对 |
@@ -35,7 +35,7 @@
    `{"type":"challenge","nonce":"<32B base64url>","serverPublicKey":"<32B base64url>"}`
 3. **主机 → 中继**：
    主机计算 `shared = X25519(hostPriv, serverPub)`（拒绝全零）与
-   `proof = base64urlNoPad(HMAC-SHA256(shared, "dsh-go-relay/1:register:" + nonce + ":" + publicKey))`，发送：
+   `proof = base64urlNoPad(HMAC-SHA256(shared, "kacrai-relay/1:register:" + nonce + ":" + publicKey))`，发送：
    `{"type":"prove","proof":"<32B base64url>"}`
 4. **中继 → 主机**：
    - 常量时间校验 `proof`；失败回 `{"type":"error","code":"auth-failed","message":"..."}` 并以 `4001` 关闭。
@@ -111,7 +111,7 @@
 
 ```bash
 cd services/gateway-relay
-RELAY_TOKEN=<随机密钥> BASE_PATH=/relay PORT=8787 node bin/dsh-go-relay.js
+RELAY_TOKEN=<随机密钥> BASE_PATH=/relay PORT=8787 node bin/kacrai-relay.js
 # 或：
 RELAY_TOKEN=<随机密钥> docker compose up -d
 ```
@@ -134,7 +134,7 @@ npx wrangler secret put TURN_SECRET   # 可选：搭配 wrangler.toml 中 TURN_U
 架构与运行时映射：
 
 1. **Worker 入口分流（`src/worker.js`）**：
-   - 支持可选 `BASE_PATH`；`GET`/`HEAD <base>/healthz` 直接在边缘返回 `200 {"ok":true,"protocol":"dsh-go-relay/1"}`（`cache-control: no-store`）。
+   - 支持可选 `BASE_PATH`；`GET`/`HEAD <base>/healthz` 直接在边缘返回 `200 {"ok":true,"protocol":"kacrai-relay/1"}`（`cache-control: no-store`）。
    - `/v1/host`、`/v1/dial`、`/v1/attach` 校验 WebSocket 升级（非升级返回 `426`）与 `?id=<keyHash>`（43 位 base64url，非法返回 `400`），随后按 `env.RELAY_ROOM.get(env.RELAY_ROOM.idFromName(id))` 路由至对应主机的 `RelayRoom` Durable Object。
 2. **每主机 Durable Object 与 Hibernation API（`src/relay-do.js`）**：
    - `wrangler.toml` 使用 `[[migrations]]` + `new_sqlite_classes = ["RelayRoom"]`，满足 Cloudflare Workers Free 套餐对 SQLite Durable Objects 的要求。

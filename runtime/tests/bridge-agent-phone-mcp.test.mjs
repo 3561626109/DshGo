@@ -9,8 +9,8 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { createInterface } from 'node:readline';
 import { test } from 'node:test';
-import { AgentHub } from '../bridge/dsh-go-bridge/lib/agents/hub.js';
-import { isAndroidPhoneHost, PhoneMcpProxy } from '../bridge/dsh-go-bridge/lib/agents/phone-mcp.js';
+import { AgentHub } from '../bridge/kacrai-bridge/lib/agents/hub.js';
+import { isAndroidPhoneHost, PhoneMcpProxy } from '../bridge/kacrai-bridge/lib/agents/phone-mcp.js';
 
 const DIRECT_SYMBOL = Symbol.for('dsh.go.direct');
 
@@ -25,7 +25,7 @@ function createMockPhoneBridge(t, {
   onNotification,
   capabilities = {
     tools: { listChanged: false },
-    experimental: { 'dsh-go/phone-caller': { v: 1, taskIsolation: 1, parallelLimit: 1, runLifecycle: 1 } },
+    experimental: { 'kacrai/phone-caller': { v: 1, taskIsolation: 1, parallelLimit: 1, runLifecycle: 1 } },
   },
 } = {}) {
   const calls = [];
@@ -90,7 +90,7 @@ function createMockPhoneBridge(t, {
             if (result && 'error' in result) send({ id, error: result.error });
             else send({ id, result });
           });
-        } else if (method === 'dsh-go/phone-run-end') {
+        } else if (method === 'kacrai/phone-run-end') {
           runEnds.push(params);
           Promise.resolve(onRunEnd ? onRunEnd(params, { id, socket, send }) : {}).then(result => {
             if (result === undefined) return;
@@ -332,19 +332,19 @@ test('PhoneMcpProxy translates Direct toHost paths, injects caller meta, preserv
   const listed = await shim1.request('tools/list');
   assert.deepEqual(listed.result.tools.map(tool => tool.name), ['screen', 'handoff']);
 
-  // Start turn 1 on session 1 and invoke screen with a forged _meta['dsh-go/phone-caller'].
+  // Start turn 1 on session 1 and invoke screen with a forged _meta['kacrai/phone-caller'].
   sessions[0].emit([{ type: 'turn.start', turn: 1 }]);
   const screenReply = await shim1.request('tools/call', {
     name: 'screen',
     arguments: { image: true },
-    _meta: { 'dsh-go/phone-caller': { v: 1, sessionId: 'forged', runId: 'forged', callId: 'forged' } },
+    _meta: { 'kacrai/phone-caller': { v: 1, sessionId: 'forged', runId: 'forged', callId: 'forged' } },
   });
   assert.equal(screenReply.result.isError, false);
   assert.deepEqual(screenReply.result.content, [
     { type: 'text', text: 'Screen captured (1080x2400)' },
     { type: 'image', data: pngBytes, mimeType: 'image/png' },
   ]);
-  const injected = bridge.calls[0]._meta['dsh-go/phone-caller'];
+  const injected = bridge.calls[0]._meta['kacrai/phone-caller'];
   assert.equal(injected.v, 1);
   assert.equal(injected.sessionId, 'ext:codex/s1');
   assert.equal(injected.runLifecycle, 1);
@@ -425,7 +425,7 @@ test('PhoneMcpProxy sends phone-run-end on turn.end/cancel/close only for phone-
   // update bridge.json to bridge2 and verify retry delivers exact idempotent run-end.
   sessions[0].emit([{ type: 'turn.start', turn: 2 }]);
   await shim.request('tools/call', { name: 'screen', arguments: {} });
-  const turn2RunId = bridge1.calls[0]._meta['dsh-go/phone-caller'].runId;
+  const turn2RunId = bridge1.calls[0]._meta['kacrai/phone-caller'].runId;
   writeFileSync(cfgFile, JSON.stringify({ tcpPort: port2, token: bridge2.token }));
   sessions[0].emit([{ type: 'turn.end', turn: 2, reason: { kind: 'completed' } }]);
 
@@ -441,7 +441,7 @@ test('PhoneMcpProxy sends phone-run-end on turn.end/cancel/close only for phone-
   // Turn 3: calls phone tool, then cancelled via hub.cancel -> sends completion: 'other' once (no duplicate on turn.end).
   sessions[0].emit([{ type: 'turn.start', turn: 3 }]);
   await shim.request('tools/call', { name: 'screen', arguments: {} });
-  const turn3RunId = bridge2.calls[0]._meta['dsh-go/phone-caller'].runId;
+  const turn3RunId = bridge2.calls[0]._meta['kacrai/phone-caller'].runId;
   const live = hub.liveSessions()[0];
   await hub.cancel(key, 'user', { instanceId: live.instanceId, turnToken: live.activeTurn.turnToken });
   await waitFor(() => bridge2.runEnds.length === 2, 2_000, 'cancel run-end');
@@ -458,7 +458,7 @@ test('PhoneMcpProxy sends phone-run-end on turn.end/cancel/close only for phone-
   // Turn 4: calls phone tool, then session closes mid-turn -> sends completion: 'other'.
   sessions[0].emit([{ type: 'turn.start', turn: 4 }]);
   await shim.request('tools/call', { name: 'screen', arguments: {} });
-  const turn4RunId = bridge2.calls[1]._meta['dsh-go/phone-caller'].runId;
+  const turn4RunId = bridge2.calls[1]._meta['kacrai/phone-caller'].runId;
   await hub.close(key);
   await waitFor(() => bridge2.runEnds.length === 3, 2_000, 'close run-end');
   assert.deepEqual(bridge2.runEnds[2], {
@@ -499,7 +499,7 @@ test('PhoneMcpProxy treats explicit JSON-RPC refusal on phone-run-end as final w
 });
 
 test('phone-mcp-shim connects directly over node:http, ignores proxy env vars, and reports unavailable proxy cleanly', async t => {
-  const shimSource = readFileSync(new URL('../bridge/dsh-go-bridge/lib/agents/phone-mcp-shim.js', import.meta.url), 'utf8');
+  const shimSource = readFileSync(new URL('../bridge/kacrai-bridge/lib/agents/phone-mcp-shim.js', import.meta.url), 'utf8');
   assert.equal(/\bfetch\s*\(/.test(shimSource), false, 'shim must not use global fetch() (300s undici headersTimeout / proxy interception)');
   assert.match(shimSource, /from\s+['"]node:http['"]/);
 

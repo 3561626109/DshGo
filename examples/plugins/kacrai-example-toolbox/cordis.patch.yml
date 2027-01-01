@@ -1,0 +1,6 @@
+# Applied when a profile selects this bundle:
+#   dsh plugin --profile web add /path/to/kacrai-example-toolbox
+# A plain insert (id + name) mounts without a restart.
+- insert:
+    - id: kacrai-example-toolbox
+      name: kacrai-example-toolbox

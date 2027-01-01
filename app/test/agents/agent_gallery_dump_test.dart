@@ -146,7 +146,7 @@ final _piEndpoints = AgentApiKeys.fromJson({
   'backend': 'acp:pi',
   'keys': [
     {
-      'id': 'dsh-go-siliconflow',
+      'id': 'kacrai-siliconflow',
       'name': 'SiliconFlow',
       'baseUrl': 'https://api.siliconflow.cn/v1',
       'model': 'deepseek-ai/DeepSeek-V3, Qwen/Qwen3-Coder',

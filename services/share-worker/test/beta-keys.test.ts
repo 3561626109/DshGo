@@ -23,7 +23,7 @@ function fixture(generator: 'real' | 'missing' | 'failed' = 'real', existing = f
       paths.some(path => !isAbsolute(path) || !existsSync(path))) {
     throw new Error('Bash, Python and the beta CLI filesystem commands are required');
   }
-  const directory = mkdtempSync(join(tmpdir(), 'dshgo-beta-keys-'));
+  const directory = mkdtempSync(join(tmpdir(), 'kacrai-beta-keys-'));
   directories.push(directory);
   const bin = join(directory, 'bin'), localWorker = join(directory, 'worker');
   mkdirSync(bin); mkdirSync(join(localWorker, 'scripts'), { recursive: true });

@@ -95,7 +95,7 @@ await test('profile without workshop keeps existing subtitle and groups unchange
       v: 1,
       kind: 'profile',
       name: '基础配置',
-      plugins: [{ name: '@dsh-go/media', source: 'npm', spec: '@dsh-go/media@1.0.0', version: '1.0.0', title: '媒体' }],
+      plugins: [{ name: '@kacrai/media', source: 'npm', spec: '@kacrai/media@1.0.0', version: '1.0.0', title: '媒体' }],
     },
     'zh-CN',
   );
@@ -111,7 +111,7 @@ await test('profile with workshop renders workshop items in zh with kind, title/
       v: 1,
       kind: 'profile',
       name: '桌搭合集',
-      plugins: [{ name: '@dsh-go/media', source: 'npm', spec: '@dsh-go/media@1.0.0', version: '1.0.0', title: '媒体' }],
+      plugins: [{ name: '@kacrai/media', source: 'npm', spec: '@kacrai/media@1.0.0', version: '1.0.0', title: '媒体' }],
       workshop: [
         { kind: 'pet', id: 'deepy-whale', title: '大肥鱼', author: '林小满' },
         { kind: 'theme', id: 'claude-paper', author: 'YOUNG-FELIX' },
@@ -158,7 +158,7 @@ await test('profile titles keep Unicode characters intact at the display limit',
     ]) {
       const { document, nodes } = await runSharePage({ v: 1, kind: 'profile', name }, language);
       assert.equal(nodes.title.textContent, expected, language);
-      assert.equal(document.title, expected + ' · dsh-go', language);
+      assert.equal(document.title, expected + ' · kacrai', language);
     }
   }
 });
@@ -174,10 +174,10 @@ await test('browsers without raw decompression retain the inline app link', asyn
   const payload = { v: 1, kind: 'profile', name: '基础配置', settings: { locale: { language: 'zh' } } };
   for (const decompressionStream of [undefined, NoRawDecompressionStream]) {
     const { nodes } = await runSharePage(payload, 'zh-CN', { DecompressionStream: decompressionStream });
-    assert.equal(nodes.title.textContent, 'dsh-go 分享');
-    assert.equal(nodes.sub.textContent, '在 dsh-go 里查看内容');
+    assert.equal(nodes.title.textContent, 'kacrai 分享');
+    assert.equal(nodes.sub.textContent, '在 kacrai 里查看内容');
     assert.equal(nodes.open.hidden, false);
-    assert.equal(nodes.open.href, 'dshgo://share/plugin?p=' + encodeShareCode(payload));
+    assert.equal(nodes.open.href, 'kacrai://share/plugin?p=' + encodeShareCode(payload));
   }
 });
 
@@ -188,10 +188,10 @@ await test('browsers without raw decompression retain the Gist app link without 
     DecompressionStream: NoRawDecompressionStream,
     location: { hash: `#gist=${gist}&c=${sum}` },
   });
-  assert.equal(nodes.title.textContent, 'dsh-go share');
-  assert.equal(nodes.sub.textContent, 'View this in dsh-go');
+  assert.equal(nodes.title.textContent, 'kacrai share');
+  assert.equal(nodes.sub.textContent, 'View this in kacrai');
   assert.equal(nodes.open.hidden, false);
-  assert.equal(nodes.open.href, `dshgo://share/profile?gist=${gist}&c=${sum}`);
+  assert.equal(nodes.open.href, `kacrai://share/profile?gist=${gist}&c=${sum}`);
 });
 
 await test('a damaged checksum still hides the app link when raw decompression is supported', async () => {
@@ -237,7 +237,7 @@ await test('Gist request failures use the existing Gist message in both language
       assert.deepEqual(calls, [`https://api.github.com/gists/${gistId}`]);
       assert.equal(nodes.title.textContent, message, `${language}: ${mode}`);
       assert.equal(nodes.open.hidden, true);
-      assert.equal(nodes.open.href, `dshgo://share/profile?gist=${gistId}&c=AbCdEf12`);
+      assert.equal(nodes.open.href, `kacrai://share/profile?gist=${gistId}&c=AbCdEf12`);
     }
   }
 });
@@ -246,7 +246,7 @@ await test('Gist response and raw-file failures stay in the retrieval stage', as
   const code = encodeShareCode({ v: 1, kind: 'profile', name: 'Raw Gist profile' });
   const sum = code.split('.')[1];
   const apiUrl = `https://api.github.com/gists/${gistId}`;
-  const rawUrl = 'https://gist.githubusercontent.com/example/raw/share.dshgo';
+  const rawUrl = 'https://gist.githubusercontent.com/example/raw/share.kacrai';
   const brokenBody = () => new Response(new ReadableStream({
     start(controller) { controller.error(new TypeError('connection reset')); },
   }));
@@ -264,19 +264,19 @@ await test('Gist response and raw-file failures stay in the retrieval stage', as
             if (mode === 'metadata-body') return brokenBody();
             if (mode === 'metadata-json') return new Response('{');
             return Response.json({ files: {
-              'share.dshgo': { filename: 'share.dshgo', truncated: true, raw_url: rawUrl },
+              'share.kacrai': { filename: 'share.kacrai', truncated: true, raw_url: rawUrl },
             } });
           }
           if (mode === 'raw-network') throw new TypeError('offline');
           if (mode === 'raw-body') return brokenBody();
           if (mode === 'raw-http') return new Response('Unavailable', { status: 503 });
-          return new Response(JSON.stringify({ dshgo: 1, code }));
+          return new Response(JSON.stringify({ kacrai: 1, code }));
         },
       });
       assert.deepEqual(calls, mode.startsWith('metadata-') ? [apiUrl] : [apiUrl, rawUrl]);
       assert.equal(nodes.title.textContent, mode === 'raw-ok' ? 'Raw Gist profile' : message, `${language}: ${mode}`);
       assert.equal(nodes.open.hidden, mode !== 'raw-ok');
-      assert.equal(nodes.open.href, `dshgo://share/profile?gist=${gistId}&c=${sum}`);
+      assert.equal(nodes.open.href, `kacrai://share/profile?gist=${gistId}&c=${sum}`);
     }
   }
 });
@@ -288,12 +288,12 @@ await test('retrieved Gist codes keep their checksum and version classifications
   for (const [code, title, hidden] of [
     [valid, 'Gist profile', false],
     [bad, 'This share code is incomplete or damaged', true],
-    [encodeShareCode({ ...payload, v: 2 }), 'Update dsh-go to open this', true],
+    [encodeShareCode({ ...payload, v: 2 }), 'Update kacrai to open this', true],
   ]) {
     const { nodes } = await runSharePage({}, 'en-US', {
       location: { hash: `#gist=${gistId}&c=${code.split('.')[1]}` },
       fetch: async () => Response.json({ files: {
-        'share.dshgo': { filename: 'share.dshgo', content: JSON.stringify({ dshgo: 1, code }) },
+        'share.kacrai': { filename: 'share.kacrai', content: JSON.stringify({ kacrai: 1, code }) },
       } }),
     });
     assert.equal(nodes.title.textContent, title);

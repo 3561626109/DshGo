@@ -4,7 +4,7 @@
 import 'dart:convert' show jsonEncode, utf8;
 
 import 'package:dsh_client/dsh_client.dart'
-    show DshGoAttachEffect, DshGoHostRootEffect, DshGoPromptEffect, dshGoValidId;
+    show KacrAiAttachEffect, KacrAiHostRootEffect, KacrAiPromptEffect, dshGoValidId;
 import 'package:flutter/foundation.dart' show immutable;
 
 import '../../l10n/l10n.dart';
@@ -52,7 +52,7 @@ final class OpenEffect extends NativeEffect {
 /// active composer draft tray (never auto-sent).
 final class AttachEffect extends NativeEffect {
   const AttachEffect(this.effect);
-  final DshGoAttachEffect effect;
+  final KacrAiAttachEffect effect;
   String get src => effect.src;
   String get name => effect.name;
   String? get mediaType => effect.mediaType;
@@ -60,11 +60,11 @@ final class AttachEffect extends NativeEffect {
 }
 
 /// v1.5 `prompt`: opens a lightweight 1–3 field modal sheet and posts the
-/// user's values back to the plugin via `POST /dsh-go/v1/invoke` with `promptId`.
+/// user's values back to the plugin via `POST /kacrai/v1/invoke` with `promptId`.
 /// Allowed only on immediate invoke answers (never static/deferred/nested).
 final class PromptEffect extends NativeEffect {
   const PromptEffect(this.effect);
-  final DshGoPromptEffect effect;
+  final KacrAiPromptEffect effect;
 }
 
 /// An https page in the browser, after a confirmation naming its host.
@@ -118,7 +118,7 @@ final class PickFileEffect extends NativeEffect {
 /// plugin that declared and negotiated `host-root`; never static or deferred.
 final class HostRootEffect extends NativeEffect {
   const HostRootEffect(this.effect);
-  final DshGoHostRootEffect effect;
+  final KacrAiHostRootEffect effect;
   String get op => effect.op;
 }
 
@@ -294,14 +294,14 @@ List<NativeEffect> parseNativeEffects(List<Map<String, Object?>> effects, List<N
           issues.add(NativeIssue('$pointer/page', l10n.plugslotsIssueUnknownPage(page)));
         }
       case 'attach':
-        final parsed = DshGoAttachEffect.fromJson(raw);
+        final parsed = KacrAiAttachEffect.fromJson(raw);
         if (parsed != null) {
           out.add(AttachEffect(parsed));
         } else {
           issues.add(NativeIssue(pointer, nativeIssueText('bad-effect'), code: 'bad-effect'));
         }
       case 'prompt':
-        final parsed = DshGoPromptEffect.fromJson(raw);
+        final parsed = KacrAiPromptEffect.fromJson(raw);
         if (parsed != null) {
           out.add(PromptEffect(parsed));
         } else {
@@ -342,7 +342,7 @@ List<NativeEffect> parseNativeEffects(List<Map<String, Object?>> effects, List<N
         }
       case 'hostRoot':
         // Strict `type: "hostRoot"` wire shape only (no short form); extra fields are dropped.
-        final parsed = DshGoHostRootEffect.fromJson(raw);
+        final parsed = KacrAiHostRootEffect.fromJson(raw);
         if (parsed != null) {
           out.add(HostRootEffect(parsed));
         } else {

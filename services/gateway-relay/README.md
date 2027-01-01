@@ -1,4 +1,4 @@
-# dsh-Go Gateway Relay (`dsh-go-relay/1`)
+# dsh-Go Gateway Relay (`kacrai-relay/1`)
 
 Zero-knowledge blind WebSocket relay for dsh-Go gateways. Pure Node 22 ESM with zero external dependencies.
 
@@ -7,23 +7,23 @@ Full protocol and Cloudflare Worker Durable Object mapping: [`docs/design/gatewa
 ## Quick Start (Node 22+)
 
 ```bash
-node bin/dsh-go-relay.js
+node bin/kacrai-relay.js
 # or with options / env:
-RELAY_TOKEN=your-secret BASE_PATH=/relay PORT=8787 node bin/dsh-go-relay.js
+RELAY_TOKEN=your-secret BASE_PATH=/relay PORT=8787 node bin/kacrai-relay.js
 ```
 
 Verify health:
 
 ```bash
 curl -s http://127.0.0.1:8787/healthz
-# {"ok":true,"protocol":"dsh-go-relay/1"}
+# {"ok":true,"protocol":"kacrai-relay/1"}
 ```
 
 ## Docker / Docker Compose
 
 ```bash
-docker build -t dsh-go-gateway-relay .
-docker run --rm -p 8787:8787 -e RELAY_TOKEN=your-secret dsh-go-gateway-relay
+docker build -t kacrai-gateway-relay .
+docker run --rm -p 8787:8787 -e RELAY_TOKEN=your-secret kacrai-gateway-relay
 ```
 
 Or with Compose:

@@ -60,7 +60,7 @@ def daily_query(first, last, span, source="chat_log"):
 FROM (
   SELECT blob1 AS day, blob2 AS device, max(_sample_interval) AS sample_step,
     {joined_fields}
-  FROM dshgo_usage_v4
+  FROM kacrai_usage_v4
   WHERE timestamp >= NOW() - INTERVAL '{span}' DAY AND blob1 >= '{first}' AND blob1 <= '{last}'
     AND blob3 IN ('base', '{source}_counts', '{source}_values')
   GROUP BY day, device
@@ -74,7 +74,7 @@ def operations_query(first, last, span):
     return f"""SELECT day, kind, max(sample_step) AS max_sample_interval, {totals}
 FROM (
   SELECT blob1 AS day, blob2 AS device, blob3 AS kind, max(_sample_interval) AS sample_step, {maxima}
-  FROM dshgo_usage_v4
+  FROM kacrai_usage_v4
   WHERE timestamp >= NOW() - INTERVAL '{span}' DAY AND blob1 >= '{first}' AND blob1 <= '{last}'
     AND blob3 IN ({names})
   GROUP BY day, device, kind
@@ -91,7 +91,7 @@ FROM (
     max(if(blob1 = '{cohort}' AND double2 = 1, 1, 0)) AS first_day,
     max(if(blob1 = '{d1}' AND double1 = 1, 1, 0)) AS d1,
     max(if(blob1 = '{d7}' AND double1 = 1, 1, 0)) AS d7
-  FROM dshgo_usage_v4
+  FROM kacrai_usage_v4
   WHERE timestamp >= NOW() - INTERVAL '{span}' DAY AND blob3 = 'base'
     AND blob1 IN ('{cohort}', '{d1}', '{d7}')
   GROUP BY device

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { mountDshPeer } from './agents/dsh-peer.js';
 import { createLink } from './web-hive-link.js';
 
-export const name = 'dsh-go-hive';
+export const name = 'kacrai-hive';
 
 function localEndpoint(ctx) {
   const web = ctx.get('webServer');
@@ -22,12 +22,12 @@ function localEndpoint(ctx) {
 
 export function apply(ctx, config) {
   const agentId = config?.desktop ? 'dsh-desktop' : 'dsh';
-  const dataRoot = config?.dataRoot ?? join(homedir(), '.dsh-go', 'agents');
+  const dataRoot = config?.dataRoot ?? join(homedir(), '.kacrai', 'agents');
   const file = join(dataRoot, 'dsh', 'hive.json');
   const joined = new Map();
   let socket, link, timer, disposed = false;
   const snapshot = () => link?.notify('sessions', driver.sessions());
-  const offline = () => { throw new Error('DSH Go hive is offline'); };
+  const offline = () => { throw new Error('KacrAi hive is offline'); };
   const reports = {
     knows: key => joined.has(key),
     asking: snapshot,
@@ -120,6 +120,6 @@ export function apply(ctx, config) {
       disposed = true;
       clearTimeout(timer);
       socket?.close();
-    }, 'dsh-go-hive: local agent host');
+    }, 'kacrai-hive: local agent host');
   });
 }

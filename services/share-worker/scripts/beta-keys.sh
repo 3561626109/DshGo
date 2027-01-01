@@ -22,8 +22,8 @@
 set -euo pipefail
 
 cd "$(dirname "$0")/.."
-SECRET_FILE=${BETA_SECRET_FILE:-$HOME/keys/dshgo-beta-secret}
-TOKEN_FILE=${BETA_TOKEN_FILE:-$HOME/keys/dshgo-beta-channel.token}
+SECRET_FILE=${BETA_SECRET_FILE:-$HOME/keys/kacrai-beta-secret}
+TOKEN_FILE=${BETA_TOKEN_FILE:-$HOME/keys/kacrai-beta-channel.token}
 ALPHABET=abcdefghjkmnpqrstuvwxyz23456789
 
 die() { echo "beta-keys: $*" >&2; exit 1; }

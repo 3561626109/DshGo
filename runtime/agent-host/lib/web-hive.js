@@ -119,7 +119,7 @@ export function createWebHive(dataRoot) {
     await mkdir(dir, { recursive: true, mode: 0o700 });
     const installed = existsSync(patch);
     const plugin = fileURLToPath(new URL('./web-hive-plugin.js', import.meta.url)).replaceAll('\\', '/');
-    const overlay = [{ insert: [{ id: 'dsh-go-hive', name: plugin, config: { dataRoot } }] }];
+    const overlay = [{ insert: [{ id: 'kacrai-hive', name: plugin, config: { dataRoot } }] }];
     await writeFile(patch, JSON.stringify(overlay) + '\n', { mode: 0o600 });
     server.listen(0, '127.0.0.1');
     await once(server, 'listening');
